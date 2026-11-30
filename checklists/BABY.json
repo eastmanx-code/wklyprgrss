@@ -4061,6 +4061,37 @@
           ]
         },
         {
+          "title": "Line Spot Check - Enter Temp Of the First Item",
+          "section": "Transition Daily",
+          "detail": [
+            "Wipe the probe with an alcohol wipe. Pick two items on the line, whichever have been sitting out longest. Push the probe into the middle of the food, not the air above it. Air reads cold and will lie to you. Hold it about fifteen seconds until the number stops moving."
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The probe in the food with the number showing"
+            },
+            {
+              "kind": "note",
+              "prompt": "The number"
+            }
+          ]
+        },
+        {
+          "title": "Line Spot Check - Enter Temp Of the Second Item",
+          "section": "Transition Daily",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The probe in the food with the number showing"
+            },
+            {
+              "kind": "note",
+              "prompt": "The number"
+            }
+          ]
+        },
+        {
           "title": "Lock storage door, make sure lock is fully engaged & door will not open.",
           "section": "Security - Lock Storage Door",
           "proof": [
@@ -4182,37 +4213,6 @@
             {
               "kind": "video",
               "prompt": "Storage"
-            }
-          ]
-        },
-        {
-          "title": "Line Spot Check - Enter Temp Of the First Item",
-          "section": "Hourly: MOD Check In",
-          "detail": [
-            "Wipe the probe with an alcohol wipe. Pick two items on the line, whichever have been sitting out longest. Push the probe into the middle of the food, not the air above it. Air reads cold and will lie to you. Hold it about fifteen seconds until the number stops moving."
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The probe in the food with the number showing"
-            },
-            {
-              "kind": "note",
-              "prompt": "The number"
-            }
-          ]
-        },
-        {
-          "title": "Line Spot Check - Enter Temp Of the Second Item",
-          "section": "Hourly: MOD Check In",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The probe in the food with the number showing"
-            },
-            {
-              "kind": "note",
-              "prompt": "The number"
             }
           ]
         },
