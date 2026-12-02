@@ -3117,6 +3117,113 @@
     },
     {
       "house": "FOH",
+      "role": "Bar prep weekly clean",
+      "role_es": "Limpieza semanal de prep de barra",
+      "phase": "mid",
+      "phase_label": "MON WED FRI",
+      "room": "Seneca",
+      "menu_group": "Seneca Bar",
+      "items": [
+        {
+          "title": "ENSURE CITRUS JUICER IS SCRUBBED CLEAN, LEFT DRY, AND NOT STICKY",
+          "title_es": "ASEGÚRATE DE QUE EL EXPRIMIDOR DE CÍTRICOS QUEDE TALLADO, LIMPIO, SECO Y SIN NADA PEGAJOSO",
+          "days": [
+            "MONDAY",
+            "WEDNESDAY",
+            "FRIDAY"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The citrus juicer scrubbed clean and dry."
+            }
+          ]
+        },
+        {
+          "title": "ENSURE WORK STATION IS SCRUBBED CLEAN, DRY, NOT STICKY",
+          "title_es": "ASEGÚRATE DE QUE LA ESTACIÓN DE TRABAJO QUEDE TALLADA, LIMPIA, SECA Y SIN NADA PEGAJOSO",
+          "days": [
+            "MONDAY",
+            "WEDNESDAY",
+            "FRIDAY"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The bar prep work station scrubbed clean and dry."
+            }
+          ]
+        },
+        {
+          "title": "ENSURE LEGS OF THE METAL CART ARE SCRUBBED CLEAN AND NOT STICKY. (WHERE EMPTY BATCH BOTTLES ARE STORED)",
+          "title_es": "ASEGÚRATE DE QUE LAS PATAS DEL CARRITO DE METAL QUEDEN TALLADAS, LIMPIAS Y SIN NADA PEGAJOSO. (DONDE SE GUARDAN LAS BOTELLAS VACÍAS DE BATCH)",
+          "days": [
+            "MONDAY",
+            "WEDNESDAY",
+            "FRIDAY"
+          ]
+        },
+        {
+          "title": "ENSURE LONG FREEZER IS SCRUBBED CLEAN AT END OF PREP DAY, USE SCRUBBER TO WIPE CLEAN AND ENSURE NO STICKY RESIDUE",
+          "title_es": "ASEGÚRATE DE QUE EL CONGELADOR LARGO QUEDE TALLADO Y LIMPIO AL FINAL DEL DÍA DE PREP. USA LA FIBRA PARA LIMPIARLO Y QUE NO QUEDE RESIDUO PEGAJOSO",
+          "days": [
+            "MONDAY",
+            "WEDNESDAY",
+            "FRIDAY"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The long freezer scrubbed clean, no sticky residue."
+            }
+          ]
+        },
+        {
+          "title": "ENSURE FILTER OF LONG FREEZER IS SCRUBBED CLEAN OF ANY RESIDUE",
+          "title_es": "ASEGÚRATE DE QUE EL FILTRO DEL CONGELADOR LARGO QUEDE TALLADO Y SIN RESIDUOS",
+          "days": [
+            "MONDAY",
+            "WEDNESDAY",
+            "FRIDAY"
+          ]
+        },
+        {
+          "title": "ENSURE AREA IN FRIDGE WHERE SYRUP CONTAINERS LIVE IS WIPED CLEAN AND NOT STICKY.",
+          "title_es": "ASEGÚRATE DE QUE EL ÁREA DEL REFRI DONDE VAN LOS ENVASES DE JARABE QUEDE LIMPIA Y SIN NADA PEGAJOSO.",
+          "days": [
+            "MONDAY",
+            "WEDNESDAY",
+            "FRIDAY"
+          ]
+        },
+        {
+          "title": "SWEEP UNDER LONG FREEZER",
+          "title_es": "BARRE DEBAJO DEL CONGELADOR LARGO",
+          "days": [
+            "MONDAY",
+            "WEDNESDAY",
+            "FRIDAY"
+          ]
+        },
+        {
+          "title": "ENSURE THERE IS NO TRASH LEFT ON THE FLOOR OF BAR PREP AREA",
+          "title_es": "ASEGÚRATE DE QUE NO QUEDE BASURA EN EL PISO DEL ÁREA DE PREP DE BARRA",
+          "days": [
+            "MONDAY",
+            "WEDNESDAY",
+            "FRIDAY"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The bar prep area floor swept, no trash left."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "house": "FOH",
       "role": "Bar weekly cleaning",
       "role_es": "Limpieza semanal (barra)",
       "phase": "mid",
@@ -6520,32 +6627,6 @@
           ]
         },
         {
-          "title": "COMMUNICATE ANY TRANSFERS, ENSURING ALL OPEN TABS ARE ACCURATE",
-          "section": "OPENER UPON DEPARTURE"
-        },
-        {
-          "title": "CLOSE OUT CHECKS AND HAND REPORT TO MOD",
-          "section": "OPENER UPON DEPARTURE"
-        },
-        {
-          "title": "CONDUCT PRODUCE ORDER, ENSURING TO FOLLOW THE ORDER GUIDE",
-          "section": "OPENER UPON DEPARTURE"
-        },
-        {
-          "title": "CHECK OUT WITH TEAM AND MOD",
-          "section": "OPENER UPON DEPARTURE"
-        }
-      ]
-    },
-    {
-      "house": "FOH",
-      "role": "Bar (well)",
-      "role_es": "Barra (pozo)",
-      "phase": "close",
-      "room": "Bar",
-      "menu_group": "Seneca Bar",
-      "items": [
-        {
           "title": "RESTOCK SERVICE STATION (PLATES, SILVERWARE, LINEN)",
           "section": "TRANSITION"
         },
@@ -6574,23 +6655,74 @@
           "section": "TRANSITION"
         },
         {
+          "title": "COMMUNICATE ANY TRANSFERS, ENSURING ALL OPEN TABS ARE ACCURATE",
+          "section": "OPENER UPON DEPARTURE"
+        },
+        {
+          "title": "CLOSE OUT CHECKS AND HAND REPORT TO MOD",
+          "section": "OPENER UPON DEPARTURE"
+        },
+        {
           "title": "CONDUCT PRODUCE ORDER, ENSURING TO FOLLOW THE ORDER GUIDE",
+          "section": "OPENER UPON DEPARTURE"
+        },
+        {
+          "title": "CHECK OUT WITH TEAM AND MOD",
+          "section": "OPENER UPON DEPARTURE"
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Bar (well)",
+      "role_es": "Barra (pozo)",
+      "phase": "close",
+      "room": "Bar",
+      "menu_group": "Seneca Bar",
+      "items": [
+        {
+          "title": "CONDUCT PRODUCE ORDER, ENSURING TO FOLLOW THE ORDER GUIDE",
+          "days": [
+            "FRIDAY",
+            "SATURDAY",
+            "SUNDAY"
+          ],
           "section": "MID UPON DEPARTURE"
         },
         {
           "title": "RESTOCK BEER AND NA BEV",
+          "days": [
+            "FRIDAY",
+            "SATURDAY",
+            "SUNDAY"
+          ],
           "section": "MID UPON DEPARTURE"
         },
         {
           "title": "RESTOCK BTG WINES",
+          "days": [
+            "FRIDAY",
+            "SATURDAY",
+            "SUNDAY"
+          ],
           "section": "MID UPON DEPARTURE"
         },
         {
           "title": "Conduct bottle pull, ensuring all back up bottles are well stocked",
+          "days": [
+            "FRIDAY",
+            "SATURDAY",
+            "SUNDAY"
+          ],
           "section": "MID UPON DEPARTURE"
         },
         {
           "title": "Organize backup bottle rack, ensuring both top and bottom shelves look presentable",
+          "days": [
+            "FRIDAY",
+            "SATURDAY",
+            "SUNDAY"
+          ],
           "section": "MID UPON DEPARTURE",
           "proof": [
             {
@@ -6601,6 +6733,11 @@
         },
         {
           "title": "CHECK OUT WITH MOD",
+          "days": [
+            "FRIDAY",
+            "SATURDAY",
+            "SUNDAY"
+          ],
           "section": "MID UPON DEPARTURE"
         },
         {
