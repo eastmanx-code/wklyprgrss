@@ -552,16 +552,7 @@
         {
           "title": "Admin & Reporting",
           "detail": [
-            "Phone office cleaned, and food and trash taken out.",
-            "Arrivals report run to set up Expedia's room and tax.",
-            "Newsletter completed, glitch report updated, and action items created.",
-            "End-of-shift update created and overnight report sent to mgmt team if needed."
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "completed newsletter and glitch report"
-            }
+            "Lobby cleaned, and trash taken out."
           ]
         },
         {
@@ -570,12 +561,11 @@
             "Dish pit checked, and dishes ran at lobby bar.",
             "Ice bins burned off with hot water and sanitize wiped.",
             "Used microfibers to dirty hamper, and new microfibers restocked in cabinet.",
-            "Mineragua and tonic water restocked in back up fridge.",
-            "All green cabinet exteriors sprayed and wiped.",
+            "All brown cabinet exteriors sprayed and wiped.",
             "Tea bag quantities checked (5 of each).",
             "All trash cans cleaned and sanitized.",
             "Simple syrup checked, and more made as needed.",
-            "Pastries restocked and waste log updated."
+            "Espresso and latte cups and saucers restocked, polished and organized."
           ],
           "proof": [
             {
@@ -613,7 +603,7 @@
           "detail": [
             "All departures checked out and notes left on 'open balance' reservations.",
             "Room moves, back-to-backs, early departures and extensions communicated to housekeeping and noted on each reservation.",
-            "Before 4PM: queued guests texted about room ready status."
+            "Before 3PM: queued guests texted about room ready status."
           ]
         }
       ]
@@ -645,6 +635,19 @@
           "title": "Shift Change Handoff",
           "detail": [
             "Coverage arrival confirmed and pertinent info communicated."
+          ]
+        },
+        {
+          "title": "Admin & Reporting",
+          "detail": [
+            "Newsletter completed, glitch report updated, and action items created.",
+            "End-of-shift update created and overnight report sent to mgmt team if needed."
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "completed newsletter and glitch report"
+            }
           ]
         }
       ]
