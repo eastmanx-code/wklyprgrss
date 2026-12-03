@@ -83,7 +83,8 @@
             "Place settings complete.",
             "Cafe lights on, set to daytime.",
             "Lamps polished, dusted and wiped.",
-            "Music on, volume set per daytime spec."
+            "Music on, volume set per daytime spec.",
+            "If you are using Spotify, ensure it is on shuffle, but NOT ON SMART SHUFFLE."
           ],
           "proof": [
             {
@@ -463,6 +464,7 @@
           "title": "Lobby Volume & Lighting Set for the Day",
           "detail": [
             "Ambiance music on, volume set to 34 (lobby spec).",
+            "If you are using Spotify, ensure it is on shuffle, but NOT ON SMART SHUFFLE.",
             "All lobby lights on, set to daytime mode.",
             "All room lights off in unoccupied rooms, front desk verified."
           ],
@@ -959,6 +961,7 @@
           "title": "Lobby Volume & Lighting",
           "detail": [
             "Ambiance music on, volume set per daytime spec.",
+            "If you are using Spotify, ensure it is on shuffle, but NOT ON SMART SHUFFLE.",
             "All lobby lights on, set to daytime mode."
           ]
         },
@@ -1005,6 +1008,7 @@
             "Pool patio lights off and cleared of people no later than 11PM.",
             "Candles blown out in lobby by 1AM, pool patio by 11PM, and candle fluid refilled when out.",
             "Music playlist changed by 2AM, lowered at midnight, and restored to 'light' setting at 6AM.",
+            "If you are using Spotify, ensure it is on shuffle, but NOT ON SMART SHUFFLE.",
             "Break taken before 5HR mark if scheduled 6+ HRs."
           ]
         },
@@ -2731,6 +2735,7 @@
           "detail": [
             "Ensure iPad is upstairs and ready for service.",
             "Turn on lights and music for service.",
+            "If you are using Spotify, ensure it is on shuffle, but NOT ON SMART SHUFFLE.",
             "Walk the bar and check for gaps in menus, well spirits, and ice..",
             "Remove bug zappers from bar top at the very last minute.",
             "Confirm all wells have ice and are ready for service."
@@ -3941,6 +3946,7 @@
           "section": "Transition Daily",
           "detail": [
             "Music to evening playlist, volume set",
+            "If you are using Spotify, ensure it is on shuffle, but NOT ON SMART SHUFFLE.",
             "Lighting set to evening",
             "Before lighting any fire: fire pits empty and clear, all guests safely away",
             "At sunset: lanterns out/on, fireplaces on, fire pits lit, tiki torches and waterfall fire lit",
@@ -4128,6 +4134,7 @@
             "Lighting on the correct scene for the daypart, all rooms.",
             "All lamps on and matched, no mismatched bulbs or shades, if present.",
             "Music on the correct playlist, volume per the sticker on the control at the host stand.",
+            "If you are using Spotify, ensure it is on shuffle, but NOT ON SMART SHUFFLE.",
             "Climate and thermostats in range, no rogue settings, ensure Fallen is temperate. (Nothing below 70°, no hot rooms, no frigid rooms)"
           ],
           "proof": [

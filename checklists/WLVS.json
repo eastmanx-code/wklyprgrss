@@ -17,6 +17,9 @@
           "title": "I CONFIRMED THE VOLUME WAS RIGHT FOR THE TIME OF DAY AND THE R.B.A.T. PLAYLIST WAS PLAYING."
         },
         {
+          "title": "IF YOU ARE USING SPOTIFY, ENSURE IT IS ON SHUFFLE, BUT NOT ON SMART SHUFFLE."
+        },
+        {
           "title": "I CHECKED THAT THERE WAS NO DEBRIS ON THE FLOOR THROUGHOUT THE SPACE."
         },
         {
@@ -1186,6 +1189,10 @@
         },
         {
           "title": "I TURNED ON THE MUSIC, THE SPOTIFY R.B.W.A.T. PLAYLIST.",
+          "section": "DAILY"
+        },
+        {
+          "title": "IF YOU ARE USING SPOTIFY, ENSURE IT IS ON SHUFFLE, BUT NOT ON SMART SHUFFLE.",
           "section": "DAILY"
         },
         {
