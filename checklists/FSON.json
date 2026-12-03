@@ -663,24 +663,8 @@
           "title_es": "Abra la puerta principal para las entregas"
         },
         {
-          "title": "Review the Prep List",
-          "title_es": "Revise la lista de preparación"
-        },
-        {
-          "title": "Identify the most urgent prep items",
-          "title_es": "Identifique los artículos de preparación más urgentes"
-        },
-        {
-          "title": "Create a plan with the team and assign priorities",
-          "title_es": "Cree un plan con el equipo y asigne prioridades"
-        },
-        {
           "title": "Communicate any concerns or shortages to the Chef",
           "title_es": "Comunique cualquier inquietud o escasez al Chef"
-        },
-        {
-          "title": "Check all deliveries when they arrive",
-          "title_es": "Revise todas las entregas cuando lleguen"
         },
         {
           "title": "Verify items and quantities against the order/invoice",
@@ -691,36 +675,16 @@
           "title_es": "Notifique al Chef inmediatamente si falta algo, está dañado o es incorrecto"
         },
         {
-          "title": "Check that all team members are wearing the proper uniform",
-          "title_es": "Verifique que todos los miembros del equipo lleven el uniforme adecuado"
-        },
-        {
           "title": "Make sure breaks are being taken on time",
           "title_es": "Asegúrese de que los descansos se tomen a tiempo"
-        },
-        {
-          "title": "please make sure the team do their checklist",
-          "title_es": "por favor asegúrese de que el equipo haga su lista de verificación"
         },
         {
           "title": "Follow FIFO – older product in front, newer product in back",
           "title_es": "Siga FIFO: el producto más antiguo al frente, el producto más nuevo atrás"
         },
         {
-          "title": "Make sure the team is maintaining cleanliness and organization throughout the shift",
-          "title_es": "Asegúrese de que el equipo mantenga la limpieza y organización durante todo el turno"
-        },
-        {
-          "title": "Review completed Prep List",
-          "title_es": "Revise la lista de preparación completada"
-        },
-        {
-          "title": "Communicate with the PM Lead or Chef about anything that was not completed",
-          "title_es": "Comunique al Líder de la Tarde o al Chef sobre cualquier cosa que no se haya completado"
-        },
-        {
-          "title": "Communicate any issues, shortages, equipment problems, or other incidents before leaving",
-          "title_es": "Comunique cualquier problema, escasez, problema de equipo u otros incidentes antes de salir"
+          "title": "Review the completed Prep List and communicate with the PM Lead or Chef about anything that was not completed",
+          "title_es": "Revise la lista de preparación completada y comunique al Líder de la Tarde o al Chef cualquier cosa que no se haya completado"
         },
         {
           "title": "Set up station with sani bucket, service towels, and untensils needed for day",
@@ -731,82 +695,16 @@
           "title_es": "Tengo una redecilla para el cabello"
         },
         {
-          "title": "Check and log cooler temps (alert chef on duty if temps sre off)",
-          "title_es": "Revisar y registrar la temperatura de los refrigeradores (alertar al chef a cargo si las temperaturas no son correctas).",
-          "proof": [
-            {
-              "kind": "note",
-              "prompt": "Cooler temps logged"
-            }
-          ]
-        },
-        {
-          "title": "Check with chef on duty to prioritize prep list",
-          "title_es": "Consultar con el chef a cargo para priorizar la lista de preparaciones."
-        },
-        {
-          "title": "Communicate with other prep cooks and develope a plan to complete the days tasks",
-          "title_es": "Comunicarme con otros cocineros de prep y desarrollar un plan para completar las tareas del día"
-        },
-        {
-          "title": "Take break before 5th hour",
-          "title_es": "Tomar un descanso antes de la quinta hora."
-        },
-        {
           "title": "I stored all product off of the floor. Boxes of eggs need to be kept on dunnage rack if not enough room on the shelves.",
           "title_es": "Guardé todos los productos fuera del piso. Las cajas de huevos deben mantenerse en el estante de dunnage si no hay suficiente espacio en las repisas."
-        },
-        {
-          "title": "I wiped tables and counters of my prep area with sanitizer solution.",
-          "title_es": "Limpié mesas y encimeras de mi área de prep con solución desinfectante.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Prep area tables and counters wiped with sanitizer"
-            }
-          ]
         },
         {
           "title": "I took all boxes and trash from the walk in and my prep area and placed directly into the large blue bin in the backyard.",
           "title_es": "Saqué todas las cajas y basura del refrigerador y de mi área de prep y las coloqué directamente en el contenedor azul grande del patio trasero."
         },
         {
-          "title": "I broke down all product in boxes, removed from boxes, placed product on shelves following FIFO",
-          "title_es": "Desempaqué todos los productos de las cajas, los coloqué en las repisas siguiendo FIFO"
-        },
-        {
-          "title": "I consolidated prepped product into smaller sized containers, labeled and dated accordingly",
-          "title_es": "Consolidé productos preparados en contenedores más pequeños, etiquetados y fechados correctamente.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Prepped product consolidated, labeled and dated"
-            }
-          ]
-        },
-        {
-          "title": "I kept BOH items off the floor in the back area, made hallways and walkways clean and clear.",
-          "title_es": "Mantuve los artículos del BOH fuera del piso en el área trasera, manteniendo pasillos y caminos limpios y despejados."
-        },
-        {
-          "title": "Replace sanitation buckets as needed (at least every 4 hours)",
-          "title_es": "Reemplacé los baldes de desinfección según fuera necesario (al menos cada 4 horas)"
-        },
-        {
-          "title": "I remove items in open bags or boxes and replaced into appropriate containers.",
-          "title_es": "Saqué artículos de bolsas o cajas abiertas y los volví a colocar en contenedores apropiados."
-        },
-        {
-          "title": "I took all boxes and trash from garage and placed directly into the trash room.",
-          "title_es": "Saqué todas las cajas y basura del garaje y las llevé directamente al cuarto de basura."
-        },
-        {
           "title": "I made sure to properly place back the broom in it's designated spot",
           "title_es": "Me aseguré de colocar correctamente la escoba en su lugar designado."
-        },
-        {
-          "title": "Sanitize countertops and sinks between projects to prevent cross contamination.",
-          "title_es": "Desinfecté encimeras y fregaderos entre tareas para prevenir contaminación cruzada."
         },
         {
           "title": "Small kitchen appliances are properly cleaned and sanitized after use and should be free of debris/ food residues",
@@ -815,32 +713,6 @@
         {
           "title": "Clean/sanitize counters, sweep and mop floor hourly, remove dirty towels, and empty trash bins when full",
           "title_es": "Limpiar/desinfectar encimeras, barrer y trapear el piso cada hora, retirar toallas sucias y vaciar los botes de basura cuando estén llenos."
-        },
-        {
-          "title": "I Make sure to clean bins,tables,windows and walls",
-          "title_es": "Me aseguro de limpiar contenedores, mesas, ventanas y paredes.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Bins, tables, windows and walls clean"
-            }
-          ]
-        },
-        {
-          "title": "I HAVE FINISHED THE PREP LIST. ANYTHING NOT DONE HAS BEEN COMMUNICATED TO THE CHEF.",
-          "title_es": "He terminado la lista de preparaciones. Todo lo que no se haya completado se ha comunicado al chef."
-        },
-        {
-          "title": "Labeled and stored all prepped product in properly sized containers",
-          "title_es": "Etiqueté y almacené todos los productos preparados en contenedores de tamaño adecuado."
-        },
-        {
-          "title": "Consolidated all product in dry storage and walkin into properly sized containers",
-          "title_es": "Consolidé todos los productos en almacenamiento seco y en el refrigerador en contenedores de tamaño adecuado."
-        },
-        {
-          "title": "I make sure to wash the heand sink",
-          "title_es": "Me aseguro de lavar el lavabo de manos."
         }
       ]
     },
