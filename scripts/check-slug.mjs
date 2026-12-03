@@ -18,6 +18,7 @@
 import {
   listName,
   matchSlug,
+  onlyListOf,
   roleSlug,
   slugFor,
 } from "../.slug-check/slug.js";
@@ -150,6 +151,30 @@ is("case does not matter", roleSlug("bar deep clean"), "bar-deep-clean");
       row.id,
   );
   is("every list is reachable by its own address", unreachable, []);
+}
+
+// ------------------------------------------------- a position with one list
+//
+// Picking a position opens a screen naming its lists. With one list that
+// screen is a single row reading "Open" or "Close", and a kitchen whose one
+// list runs the whole shift took it as a question. One list, straight to it.
+{
+  const rows = [
+    { id: "prep", house: "HOH", role: "Prep", phase: "open", room: null },
+    { id: "srv-o", house: "FOH", role: "Server", phase: "open", room: null },
+    { id: "srv-c", house: "FOH", role: "Server", phase: "close", room: null },
+    { id: "dc-h", house: "FOH", role: "Deep clean", phase: "mid", room: "Hood" },
+    { id: "dc-n", house: "FOH", role: "Deep clean", phase: "mid", room: "Noble" },
+    { id: "lead-f", house: "FOH", role: "Lead", phase: "open", room: null },
+    { id: "lead-h", house: "HOH", role: "Lead", phase: "close", room: null },
+  ];
+  is("one list is the only list", onlyListOf(rows, "HOH", "Prep")?.id, "prep");
+  is("open and close is a choice", onlyListOf(rows, "FOH", "Server"), null);
+  is("two rooms is a choice", onlyListOf(rows, "FOH", "Deep clean"), null);
+  is("the other house does not count", onlyListOf(rows, "HOH", "Lead")?.id, "lead-h");
+  is("the house is not case sensitive", onlyListOf(rows, "hoh", "Prep")?.id, "prep");
+  is("a role written two ways is one position", onlyListOf(rows, "FOH", "deep  clean"), null);
+  is("no such position", onlyListOf(rows, "HOH", "Wok"), null);
 }
 
 // -------------------------------------------------------- naming one on screen

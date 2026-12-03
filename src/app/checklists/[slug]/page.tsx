@@ -7,6 +7,7 @@ import { T } from "@/components/Lang";
 import {
   PHASE_ES,
   matchSlug,
+  onlyListOf,
   type House,
   phaseName,
   roleSlug,
@@ -80,6 +81,15 @@ export default async function ChecklistPage({
     slug,
   );
   if (!list) notFound();
+
+  // Whether this is the only list its position owns. Decides where back goes.
+  const aloneInPosition = Boolean(
+    onlyListOf(
+      (listRows ?? []) as { house: string; role: string; phase: string }[],
+      list.house,
+      list.role,
+    ),
+  );
 
   const { data: itemRows } = await db()
     .from("close_items")
@@ -188,12 +198,21 @@ export default async function ChecklistPage({
     <main className="close-flow mx-auto max-w-2xl pb-4">
       {/* Back to the position, not to the top. Three steps in, "all
           checklists" threw away both of them and made the way back to the
-          sibling list a fresh trip down the tree. */}
-      <BackLink
-        href={`/checklists/position/${list.house.toLowerCase()}/${roleSlug(list.role)}`}
-      >
-        <T en={list.role} es={list.role_es ?? list.role} />
-      </BackLink>
+          sibling list a fresh trip down the tree.
+
+          A position with this one list has no screen of its own, the chip
+          opens the list directly, so back is the list of positions. */}
+      {aloneInPosition ? (
+        <BackLink href="/checklists/do">
+          <T en="All positions" es="Todos los puestos" />
+        </BackLink>
+      ) : (
+        <BackLink
+          href={`/checklists/position/${list.house.toLowerCase()}/${roleSlug(list.role)}`}
+        >
+          <T en={list.role} es={list.role_es ?? list.role} />
+        </BackLink>
+      )}
 
       {/* The room is the headline where there is one.
           Three deep cleans share a role, a house and a phase, so this page
