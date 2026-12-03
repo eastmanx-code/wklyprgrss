@@ -6,7 +6,9 @@ import { NewChecklistForm } from "@/components/checklists/NewChecklistForm";
 import {
   HOUSE_ES,
   houseName,
+  onlyListOf,
   roleSlug,
+  slugFor,
   type House,
   type Phase,
 } from "@/lib/checklists";
@@ -171,6 +173,16 @@ export default async function DoChecklistsPage() {
     };
   };
 
+  // Where a position's chip leads. One list, straight to it: the screen in
+  // between would be a single row saying "Open" or "Close", which reads as a
+  // question to a station whose one list covers the whole shift.
+  const positionHref = (house: House, role: string) => {
+    const only = onlyListOf(lists, house, role);
+    return only
+      ? `/checklists/${slugFor(only.house, only.role, only.phase, only.room)}`
+      : `/checklists/position/${house.toLowerCase()}/${roleSlug(role)}`;
+  };
+
   // The venues in a house, then the roles in each. A house with no rooms —
   // the kitchen, run as one — comes back as a single group with no name, which
   // renders exactly as the flat list always did. The nameless group (positions
@@ -275,7 +287,7 @@ export default async function DoChecklistsPage() {
                         return (
                           <li key={`${group.room ?? ""}-${role}`}>
                             <Link
-                              href={`/checklists/position/${house.toLowerCase()}/${roleSlug(role)}`}
+                              href={positionHref(house, role)}
                               className={`flex min-h-14 items-center justify-between gap-3 rounded px-4 py-3 ${
                                 done
                                   ? "bg-inset text-muted ring-divider ring-1 ring-inset"

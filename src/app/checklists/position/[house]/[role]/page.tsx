@@ -70,6 +70,15 @@ export default async function PositionPage({
   );
   if (lists.length === 0) notFound();
 
+  // One list is not a choice. Anyone who lands here anyway, from an old link
+  // or a bookmark, goes on to the list instead of a screen with one row on it.
+  if (lists.length === 1) {
+    const only = lists[0];
+    redirect(
+      `/checklists/${slugFor(only.house, only.role, only.phase, only.room)}`,
+    );
+  }
+
   const role = lists[0].role;
 
   // Which of these has anything in it. Not shown as a number — the count is

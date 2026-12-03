@@ -130,7 +130,13 @@ export const PHASE_ORDER: Phase[] = PHASES.map((p) => p.key);
  * Re-exported here because every caller already reaches for this module and a
  * second import path would be the only thing that changed.
  */
-export { matchSlug, roleSlug, slugFor, type Addressable } from "./slug";
+export {
+  matchSlug,
+  onlyListOf,
+  roleSlug,
+  slugFor,
+  type Addressable,
+} from "./slug";
 
 /** The one rule about roles: it has to be something, and not an essay. */
 export const MAX_ROLE_LENGTH = 40;

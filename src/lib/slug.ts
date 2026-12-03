@@ -58,6 +58,32 @@ export function roleSlug(role: string): string {
 }
 
 /**
+ * The one list a position owns, when it owns exactly one.
+ *
+ * Picking a position always opened a second screen naming its lists. Where
+ * there is only one, that screen is a single row reading "Open" or "Close",
+ * and a kitchen whose one list covers the whole shift read it as a question
+ * about which half of the day it was in. So a position with one list goes
+ * straight to it, and a position with several still gets the choice.
+ *
+ * Matched on house and role slug, the same way the position screen finds its
+ * lists, so the link and the screen cannot disagree about the count.
+ */
+export function onlyListOf<T extends Addressable>(
+  rows: T[],
+  house: string,
+  role: string,
+): T | null {
+  const wanted = roleSlug(role);
+  const mine = rows.filter(
+    (row) =>
+      row.house.toUpperCase() === house.toUpperCase() &&
+      roleSlug(row.role) === wanted,
+  );
+  return mine.length === 1 ? mine[0] : null;
+}
+
+/**
  * Which of a venue's lists a slug is asking for.
  *
  * Comparing built addresses cannot drift, because the same function writes
