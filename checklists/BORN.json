@@ -94,6 +94,10 @@
           "title_es": "PARA LAS 2:45 PM ESTAMOS LISTOS PARA HAPPY HOUR: EL BARTOP DE ABAJO SIN VENTILADORES, SOLO SE SIENTAN LAS MESAS 22 A 25, TODAS LAS SILLAS ABAJO, LA MÚSICA CORRECTA PUESTA."
         },
         {
+          "title": "IF YOU ARE USING SPOTIFY, ENSURE IT IS ON SHUFFLE, BUT NOT ON SMART SHUFFLE.",
+          "title_es": "SI USAS SPOTIFY, ASEGÚRATE DE QUE ESTÉ EN ALEATORIO (SHUFFLE), PERO NO EN SMART SHUFFLE."
+        },
+        {
           "title": "I WAS AVAILABLE AT 3:00 PM TO ASSIST AND SUPPORT HAPPY HOUR.",
           "title_es": "ESTUVE DISPONIBLE A LAS 3:00 PM PARA APOYAR EL HAPPY HOUR."
         },
@@ -3128,6 +3132,10 @@
           ]
         },
         {
+          "title": "IF YOU ARE USING SPOTIFY, ENSURE IT IS ON SHUFFLE, BUT NOT ON SMART SHUFFLE.",
+          "title_es": "SI USAS SPOTIFY, ASEGÚRATE DE QUE ESTÉ EN ALEATORIO (SHUFFLE), PERO NO EN SMART SHUFFLE."
+        },
+        {
           "title": "IF THE ICE WAS NOT YET DONE, I FILLED MY WELLS WITH ICE.",
           "title_es": "SI EL HIELO NO ESTABA LISTO, LLENÉ MIS WELLS CON HIELO."
         },
@@ -3283,6 +3291,10 @@
               "prompt": "The downstairs bar set for service: wells stocked, decanters out, menus ready"
             }
           ]
+        },
+        {
+          "title": "IF YOU ARE USING SPOTIFY, ENSURE IT IS ON SHUFFLE, BUT NOT ON SMART SHUFFLE.",
+          "title_es": "SI USAS SPOTIFY, ASEGÚRATE DE QUE ESTÉ EN ALEATORIO (SHUFFLE), PERO NO EN SMART SHUFFLE."
         },
         {
           "title": "I COLLECTED THE FOOD AND DRINK MENUS FROM THE HOST.",
