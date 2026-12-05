@@ -5577,6 +5577,56 @@
               "prompt": "Cleaned and emptied back area"
             }
           ]
+        },
+        {
+          "title": "Expo Pass Detail",
+          "section": "Close: Expo Pass Detail",
+          "detail": [
+            "Counter space and mini fridge wiped.",
+            "Heat lamps and ceiling above pass wiped and polished.",
+            "Walls and frontand sides of kitchen pass wiped.",
+            "Drain cleaner poured down on each individual drain.",
+            "Video: 30-second panning view of the expo pass area."
+          ],
+          "proof": [
+            {
+              "kind": "video",
+              "prompt": "Expo Pass Detail"
+            }
+          ]
+        },
+        {
+          "title": "Restock for AM Complete",
+          "section": "Close: Restock For AM",
+          "detail": [
+            "Chili oil and plate wipes restocked for AM crew.",
+            "Chili flakes, salt, and pepper shakers refilled.",
+            "Server stations restocked with utensils, glassware, and plates.",
+            "Birthday candles restocked, domes wiped, and linen replaced underneath.",
+            "Helped Support restock fridges and to-go items, including containers, lids, ramekins, and bags."
+          ]
+        },
+        {
+          "title": "Strips and Supplies",
+          "section": "Close: Restock For AM",
+          "detail": [
+            "Confirm by pressing “Yes” that following items are on hand and that they are not expired.",
+            "You can check the expiration date printed on each strip bottle.",
+            "Select “No” if any of the items are missing or expired.",
+            "<p><strong>Chlorine Strips</strong></p>",
+            "<p><strong>Multi-Quat Strips</strong></p>",
+            "<p><strong>Alcohol Wipes</strong></p>"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Of the bottles with dates showing"
+            }
+          ]
+        },
+        {
+          "title": "Confirm that you have working temperature probe on hand.",
+          "section": "Close: Restock For AM"
         }
       ]
     },
