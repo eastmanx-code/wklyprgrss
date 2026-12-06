@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 
 import { Card } from "./Card";
 import { tierOf } from "@/lib/status";

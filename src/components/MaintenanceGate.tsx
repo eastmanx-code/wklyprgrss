@@ -10,8 +10,19 @@ type State = { locked: boolean; message: string | null; admin: boolean };
 const CLEAR: State = { locked: false, message: null, admin: false };
 
 /** Idle poll cadence, and the quicker one while a hold is up so it lifts fast. */
-const POLL_OPEN_MS = 30_000;
+const POLL_OPEN_MS = 60_000;
 const POLL_HELD_MS = 5_000;
+/**
+ * The cadence on a screen nobody has touched for a while, and how long that is.
+ *
+ * A showing tab is not a person. A dashboard left up on an office computer
+ * asked this question every thirty seconds, all day, to an empty room, and it
+ * was the single busiest address on the site. Five minutes is still soon
+ * enough to put a hold in front of whoever comes back, and the first touch
+ * asks at once anyway.
+ */
+const POLL_UNWATCHED_MS = 300_000;
+const UNWATCHED_AFTER_MS = 300_000;
 /** How long one ask may hang before it is dropped and the next one scheduled. */
 const POLL_TIMEOUT_MS = 8_000;
 /** After a miss, ask again sooner, so the page knows quickly when it is back. */
@@ -64,6 +75,9 @@ export function MaintenanceGate() {
     // after a reply already knows whether a hold is up.
     let locked = stateRef.current.locked;
     let misses = 0;
+    // When this screen was last touched. See POLL_UNWATCHED_MS.
+    let touched = Date.now();
+    const unwatched = () => Date.now() - touched > UNWATCHED_AFTER_MS;
 
     // A miss with no signal is the phone's, not the server's, and the list
     // page already says "offline" for that. Only a miss while online counts.
@@ -102,7 +116,9 @@ export function MaintenanceGate() {
         ? POLL_HELD_MS
         : misses > 0
           ? POLL_RETRY_MS
-          : POLL_OPEN_MS;
+          : unwatched()
+            ? POLL_UNWATCHED_MS
+            : POLL_OPEN_MS;
       timer = window.setTimeout(poll, wait);
     }
 
@@ -148,18 +164,38 @@ export function MaintenanceGate() {
     // loop. Both events arrive together on a wake; the in-flight guard makes
     // the second one a no-op.
     function onWake() {
-      if (document.hidden) clearTimer();
-      else void poll();
+      if (document.hidden) {
+        clearTimer();
+        return;
+      }
+      touched = Date.now();
+      void poll();
+    }
+
+    // The first touch on a screen that had gone unwatched asks at once and
+    // puts the loop back on its ordinary cadence. Every other touch only
+    // resets the clock, so tapping through a list costs nothing extra.
+    function onTouch() {
+      const was = unwatched();
+      touched = Date.now();
+      if (was) void poll();
     }
 
     void poll();
     document.addEventListener("visibilitychange", onWake);
     window.addEventListener("focus", onWake);
+    const quiet = { passive: true } as const;
+    window.addEventListener("pointerdown", onTouch, quiet);
+    window.addEventListener("keydown", onTouch, quiet);
+    window.addEventListener("scroll", onTouch, quiet);
     return () => {
       alive = false;
       clearTimer();
       document.removeEventListener("visibilitychange", onWake);
       window.removeEventListener("focus", onWake);
+      window.removeEventListener("pointerdown", onTouch);
+      window.removeEventListener("keydown", onTouch);
+      window.removeEventListener("scroll", onTouch);
     };
     // Mount once; the loop reschedules itself and tracks the lock locally.
   }, []);

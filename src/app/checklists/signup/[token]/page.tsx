@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 
 import { ManagerSignupForm } from "@/components/checklists/ManagerSignupForm";
 import { APP_NAME } from "@/lib/app";

@@ -147,6 +147,12 @@ const slotKey = (itemId: string, shot: number) => `${itemId}:${shot}`;
  * legible afterwards — four people work a close, and "who did the restrooms"
  * has to have an answer.
  */
+
+/** How often an open list asks the server what the other devices did. */
+const REFRESH_EVERY_MS = 30_000;
+/** How long after the last touch a list keeps asking. Then it waits. */
+const REFRESH_IDLE_AFTER_MS = 120_000;
+
 /**
  * What a row still owes, as one plain instruction.
  *
@@ -584,25 +590,54 @@ export function CloseChecklist({
    *
    * A wake fires two events at once, so anything inside four seconds of the
    * last refresh is the same wake and is dropped.
+   *
+   * And only while somebody is using the screen. "In front of someone" was
+   * taken to mean the tab is showing, and a tab can show for a day with nobody
+   * there: on 2026-12-05 one list left up on an office computer asked for
+   * itself 3,897 times, one in every fourteen requests the whole site served,
+   * and the next afternoon the host paused the site for the month's allowance.
+   * So the loop stops two minutes after the last touch, and the first touch
+   * after that pulls at once, which is the moment the answer matters. Thirty
+   * seconds rather than fifteen: still inside the walk to the next thing.
    */
   useEffect(() => {
     let last = 0;
+    let touched = Date.now();
+    const idle = () => Date.now() - touched > REFRESH_IDLE_AFTER_MS;
     const pull = () => {
       if (typeof navigator !== "undefined" && !navigator.onLine) return;
       if (document.visibilityState !== "visible") return;
       if (!serverLooksUp()) return;
+      if (idle()) return;
       const now = Date.now();
       if (now - last < 4_000) return;
       last = now;
       router.refresh();
     };
-    const id = window.setInterval(pull, 15_000);
-    document.addEventListener("visibilitychange", pull);
-    window.addEventListener("focus", pull);
+    // Looking at the screen again counts as using it.
+    const wake = () => {
+      touched = Date.now();
+      pull();
+    };
+    const touch = () => {
+      const wasIdle = idle();
+      touched = Date.now();
+      if (wasIdle) pull();
+    };
+    const id = window.setInterval(pull, REFRESH_EVERY_MS);
+    document.addEventListener("visibilitychange", wake);
+    window.addEventListener("focus", wake);
+    const quiet = { passive: true } as const;
+    window.addEventListener("pointerdown", touch, quiet);
+    window.addEventListener("keydown", touch, quiet);
+    window.addEventListener("scroll", touch, quiet);
     return () => {
       window.clearInterval(id);
-      document.removeEventListener("visibilitychange", pull);
-      window.removeEventListener("focus", pull);
+      document.removeEventListener("visibilitychange", wake);
+      window.removeEventListener("focus", wake);
+      window.removeEventListener("pointerdown", touch);
+      window.removeEventListener("keydown", touch);
+      window.removeEventListener("scroll", touch);
     };
   }, [router]);
 
