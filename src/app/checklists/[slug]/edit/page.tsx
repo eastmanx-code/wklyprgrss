@@ -10,6 +10,7 @@ import {
   RestoreChecklist,
   RetireChecklist,
 } from "@/components/checklists/RetireChecklist";
+import { RenameChecklist } from "@/components/checklists/RenameChecklist";
 import { RoleSpanish } from "@/components/checklists/RoleSpanish";
 import { BackLink } from "@/components/ui";
 import {
@@ -148,6 +149,12 @@ export default async function EditChecklistPage({
           {retired.length > 0 ? ` · ${retired.length} retired` : ""}
         </p>
       </header>
+
+      <RenameChecklist
+        checklistId={list.id}
+        role={list.role}
+        roleEs={list.role_es}
+      />
 
       <RoleSpanish house={list.house} role={list.role} current={list.role_es} />
 
