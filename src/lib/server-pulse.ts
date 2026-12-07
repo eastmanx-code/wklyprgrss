@@ -29,3 +29,28 @@ export function serverDidNotAnswer(): void {
 export function serverLooksUp(): boolean {
   return lastSilentAt <= lastAnsweredAt;
 }
+
+/**
+ * A way for anything that asks the server something to say "ask about the
+ * hold now", and for the one loop that owns that question to hear it.
+ *
+ * The hold check went from once a minute to once every five, because it was
+ * the busiest address on the site and nearly every answer was "no". On its own
+ * that would leave a phone on a list five minutes behind a hold, and five
+ * minutes behind noticing the server had gone quiet. The list already asks the
+ * server something small while somebody is using it, so when that ask goes
+ * unanswered, or comes back saying a hold is up, it nudges here and the hold
+ * check runs at once instead of waiting out its clock.
+ */
+const nudged = new Set<() => void>();
+
+export function onNudge(listener: () => void): () => void {
+  nudged.add(listener);
+  return () => {
+    nudged.delete(listener);
+  };
+}
+
+export function nudgeHoldCheck(): void {
+  for (const listener of nudged) listener();
+}

@@ -3,32 +3,78 @@
 import { useEffect, useRef, useState } from "react";
 
 import { useT } from "@/components/Lang";
-import { serverAnswered, serverDidNotAnswer } from "@/lib/server-pulse";
+import {
+  onNudge,
+  serverAnswered,
+  serverDidNotAnswer,
+} from "@/lib/server-pulse";
 
 type State = { locked: boolean; message: string | null; admin: boolean };
 
 const CLEAR: State = { locked: false, message: null, admin: false };
 
-/** Idle poll cadence, and the quicker one while a hold is up so it lifts fast. */
-const POLL_OPEN_MS = 60_000;
-const POLL_HELD_MS = 5_000;
 /**
- * The cadence on a screen nobody has touched for a while, and how long that is.
+ * How often an open screen asks whether a hold is up.
  *
- * A showing tab is not a person. A dashboard left up on an office computer
- * asked this question every thirty seconds, all day, to an empty room, and it
- * was the single busiest address on the site. Five minutes is still soon
- * enough to put a hold in front of whoever comes back, and the first touch
- * asks at once anyway.
+ * Once every five minutes, per device, and that is all. It was every thirty
+ * seconds from every showing tab and once more on every page load, which made
+ * it the single busiest address on the site: 6,130 asks in a day, nearly all
+ * answered "no", each one a server function the host bills for. On 2026-12-06
+ * the host paused the whole site for the month's allowance.
+ *
+ * The list nudges this to ask at once when it has reason to (see
+ * nudgeHoldCheck), so a crew on a list still gets a hold inside a minute.
  */
-const POLL_UNWATCHED_MS = 300_000;
-const UNWATCHED_AFTER_MS = 300_000;
+const POLL_OPEN_MS = 300_000;
+/** While a hold is up, so it lifts soon after the switch goes back off. */
+const POLL_HELD_MS = 30_000;
 /** How long one ask may hang before it is dropped and the next one scheduled. */
 const POLL_TIMEOUT_MS = 8_000;
-/** After a miss, ask again sooner, so the page knows quickly when it is back. */
-const POLL_RETRY_MS = 10_000;
+/**
+ * After a miss, back off: thirty seconds, then a minute, two, four, and never
+ * slower than the ordinary five. A server that is struggling does not need
+ * every open phone asking it faster than usual whether it is struggling.
+ */
+const BACKOFF_FIRST_MS = 30_000;
+const BACKOFF_MAX_MS = 300_000;
 /** Misses in a row before the page says so. One slow reply is not an outage. */
 const MISSES_BEFORE_SAYING = 2;
+/** A nudge inside this long of the last ask is the same news and is dropped. */
+const NUDGE_GAP_MS = 5_000;
+
+/**
+ * The last answer, kept where every tab and every page load on this device can
+ * read it.
+ *
+ * The loop below lives and dies with the page, and a full page load starts a
+ * new one that used to ask straight away. Somebody opening six lists in a row
+ * asked six times in a minute. With the answer kept here, the new page reads
+ * what the last one learned and waits out the rest of the five minutes, and
+ * two tabs open side by side share one ask between them.
+ *
+ * Only ever an "all clear". A hold is never trusted from here: while one is
+ * up, every page asks for itself.
+ */
+const SHARED_KEY = "ww-hold-asked";
+
+function readShared(): number {
+  try {
+    const at = Number(window.localStorage.getItem(SHARED_KEY));
+    return Number.isFinite(at) ? at : 0;
+  } catch {
+    // Private mode, or storage switched off. The page asks for itself.
+    return 0;
+  }
+}
+
+function writeShared(at: number | null): void {
+  try {
+    if (at === null) window.localStorage.removeItem(SHARED_KEY);
+    else window.localStorage.setItem(SHARED_KEY, String(at));
+  } catch {
+    // Nothing to do: the next page simply asks.
+  }
+}
 
 /**
  * The site-wide maintenance hold, watched from every open device.
@@ -75,9 +121,8 @@ export function MaintenanceGate() {
     // after a reply already knows whether a hold is up.
     let locked = stateRef.current.locked;
     let misses = 0;
-    // When this screen was last touched. See POLL_UNWATCHED_MS.
-    let touched = Date.now();
-    const unwatched = () => Date.now() - touched > UNWATCHED_AFTER_MS;
+    // When this device last asked, by this page or by another one.
+    let askedAt = 0;
 
     // A miss with no signal is the phone's, not the server's, and the list
     // page already says "offline" for that. Only a miss while online counts.
@@ -91,6 +136,13 @@ export function MaintenanceGate() {
     function clearTimer() {
       if (timer !== undefined) window.clearTimeout(timer);
       timer = undefined;
+    }
+
+    function every(): number {
+      if (locked) return POLL_HELD_MS;
+      if (misses > 0)
+        return Math.min(BACKOFF_FIRST_MS * 2 ** (misses - 1), BACKOFF_MAX_MS);
+      return POLL_OPEN_MS;
     }
 
     /**
@@ -107,25 +159,40 @@ export function MaintenanceGate() {
      *
      * So: the pending timer is always cleared before another is set, a second
      * ask never starts while one is out, and a page nobody is looking at does
-     * not ask at all. It asks once the moment it is looked at again.
+     * not ask at all. The next ask is timed from the last one, not from now,
+     * so waking a phone does not ask again unless the five minutes are up.
      */
     function schedule() {
       clearTimer();
       if (!alive || document.hidden) return;
-      const wait = locked
-        ? POLL_HELD_MS
-        : misses > 0
-          ? POLL_RETRY_MS
-          : unwatched()
-            ? POLL_UNWATCHED_MS
-            : POLL_OPEN_MS;
-      timer = window.setTimeout(poll, wait);
+      timer = window.setTimeout(
+        poll,
+        Math.max(0, askedAt + every() - Date.now()),
+      );
+    }
+
+    /**
+     * Whether another page on this device already has a fresh all-clear.
+     * Never while a hold is up or the server is missing: those ask directly.
+     */
+    function alreadyAsked(): boolean {
+      if (locked || misses > 0) return false;
+      const at = readShared();
+      if (at <= askedAt || Date.now() - at >= POLL_OPEN_MS) return false;
+      askedAt = at;
+      return true;
     }
 
     async function poll() {
-      if (!alive || inFlight) return;
-      inFlight = true;
+      // Hidden pages do not ask. The wake handler picks the loop back up.
+      if (!alive || inFlight || document.hidden) return;
       clearTimer();
+      if (alreadyAsked()) {
+        schedule();
+        return;
+      }
+      inFlight = true;
+      askedAt = Date.now();
       // A server that has stopped answering must not leave this hanging for
       // half a minute, holding a connection the crew's own taps need.
       const giveUp = new AbortController();
@@ -140,12 +207,14 @@ export function MaintenanceGate() {
           locked = next.locked;
           misses = 0;
           serverAnswered();
+          // Only an all-clear is shared. See SHARED_KEY.
+          writeShared(next.locked ? null : askedAt);
           if (alive) {
             setState(next);
             setSilent(false);
           }
         } else {
-          // Not ok: keep the last known state and try again sooner.
+          // Not ok: keep the last known state and back off.
           missed();
         }
       } catch {
@@ -159,43 +228,37 @@ export function MaintenanceGate() {
       }
     }
 
-    // A phone coming back to the foreground checks at once rather than waiting
-    // out the interval it slept through. Going to the background stops the
-    // loop. Both events arrive together on a wake; the in-flight guard makes
-    // the second one a no-op.
+    // A phone coming back to the foreground picks the loop up where it was:
+    // at once if the five minutes ran out while it slept, otherwise when they
+    // do. Going to the background stops the loop. Both events arrive together
+    // on a wake; clearing the timer first makes the second one a no-op.
     function onWake() {
       if (document.hidden) {
         clearTimer();
         return;
       }
-      touched = Date.now();
-      void poll();
+      schedule();
     }
 
-    // The first touch on a screen that had gone unwatched asks at once and
-    // puts the loop back on its ordinary cadence. Every other touch only
-    // resets the clock, so tapping through a list costs nothing extra.
-    function onTouch() {
-      const was = unwatched();
-      touched = Date.now();
-      if (was) void poll();
+    // Something else on the page has reason to think the answer changed.
+    function onNudged() {
+      if (!alive || inFlight || document.hidden) return;
+      if (Date.now() - askedAt < NUDGE_GAP_MS) return;
+      // Asked directly, whatever another page learned a minute ago.
+      writeShared(null);
+      void poll();
     }
 
     void poll();
     document.addEventListener("visibilitychange", onWake);
     window.addEventListener("focus", onWake);
-    const quiet = { passive: true } as const;
-    window.addEventListener("pointerdown", onTouch, quiet);
-    window.addEventListener("keydown", onTouch, quiet);
-    window.addEventListener("scroll", onTouch, quiet);
+    const offNudge = onNudge(onNudged);
     return () => {
       alive = false;
       clearTimer();
+      offNudge();
       document.removeEventListener("visibilitychange", onWake);
       window.removeEventListener("focus", onWake);
-      window.removeEventListener("pointerdown", onTouch);
-      window.removeEventListener("keydown", onTouch);
-      window.removeEventListener("scroll", onTouch);
     };
     // Mount once; the loop reschedules itself and tracks the lock locally.
   }, []);

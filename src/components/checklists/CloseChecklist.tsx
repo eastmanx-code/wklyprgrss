@@ -24,7 +24,12 @@ import {
 } from "@/lib/outbox";
 import { noteTrouble, flushTrouble, words, type Trouble } from "@/lib/trouble";
 import { shouldCompleteOnBlur } from "@/lib/close-tick";
-import { serverLooksUp } from "@/lib/server-pulse";
+import {
+  nudgeHoldCheck,
+  serverAnswered,
+  serverDidNotAnswer,
+  serverLooksUp,
+} from "@/lib/server-pulse";
 import { useSpanish, useT } from "@/components/Lang";
 import { SHIFT_WORDS, type Phase } from "@/lib/checklists";
 import {
@@ -148,10 +153,12 @@ const slotKey = (itemId: string, shot: number) => `${itemId}:${shot}`;
  * has to have an answer.
  */
 
-/** How often an open list asks the server what the other devices did. */
-const REFRESH_EVERY_MS = 30_000;
+/** How often an open list asks the server whether anything changed. */
+const CHECK_EVERY_MS = 60_000;
 /** How long after the last touch a list keeps asking. Then it waits. */
-const REFRESH_IDLE_AFTER_MS = 120_000;
+const CHECK_IDLE_AFTER_MS = 120_000;
+/** How long one ask may hang before it is dropped. */
+const CHECK_TIMEOUT_MS = 8_000;
 
 /**
  * What a row still owes, as one plain instruction.
@@ -193,6 +200,7 @@ function owedWords(
 
 export function CloseChecklist({
   slug,
+  stamp,
   phase,
   items,
   night,
@@ -203,6 +211,12 @@ export function CloseChecklist({
   satisfiedEarlier,
 }: {
   slug: string;
+  /**
+   * A fingerprint of the rows this page was drawn from: the items, tonight's
+   * ticks, proof and signatures. The list asks the server for the current one
+   * and fetches a fresh page only when it differs from this.
+   */
+  stamp: string;
   /** Open, mid or close. The words a person signs their name to come from it. */
   phase: Phase;
   items: CloseItem[];
@@ -597,34 +611,92 @@ export function CloseChecklist({
    * itself 3,897 times, one in every fourteen requests the whole site served,
    * and the next afternoon the host paused the site for the month's allowance.
    * So the loop stops two minutes after the last touch, and the first touch
-   * after that pulls at once, which is the moment the answer matters. Thirty
-   * seconds rather than fifteen: still inside the walk to the next thing.
+   * after that asks at once, which is the moment the answer matters.
+   *
+   * And it no longer asks for the page. It asks one small question, "is this
+   * still the stamp?", and fetches the page only when the answer is no. Nearly
+   * every ask used to come back with a page identical to the one on screen,
+   * at about a second of server time each. Once a minute rather than every
+   * fifteen seconds, because every tick this person makes already comes back
+   * carrying the whole night; the ask is only for somebody looking and not
+   * ticking, and it is skipped when a fresh page arrived inside the minute.
    */
+  const stampRef = useRef(stamp);
+  const freshAt = useRef(0);
   useEffect(() => {
+    // A new page from the server, whoever asked for it: a tick, a signature,
+    // or the refresh below.
+    stampRef.current = stamp;
+    freshAt.current = Date.now();
+  }, [stamp, saved]);
+
+  useEffect(() => {
+    let alive = true;
     let last = 0;
+    let asking = false;
     let touched = Date.now();
-    const idle = () => Date.now() - touched > REFRESH_IDLE_AFTER_MS;
-    const pull = () => {
+    const idle = () => Date.now() - touched > CHECK_IDLE_AFTER_MS;
+
+    const check = async (soon: boolean) => {
+      if (asking) return;
       if (typeof navigator !== "undefined" && !navigator.onLine) return;
       if (document.visibilityState !== "visible") return;
-      if (!serverLooksUp()) return;
       if (idle()) return;
       const now = Date.now();
+      // A wake fires two events at once; and a page that just arrived from
+      // the server already is the answer.
       if (now - last < 4_000) return;
+      if (now - freshAt.current < (soon ? 4_000 : CHECK_EVERY_MS - 5_000))
+        return;
       last = now;
-      router.refresh();
+      asking = true;
+      const giveUp = new AbortController();
+      const hung = window.setTimeout(() => giveUp.abort(), CHECK_TIMEOUT_MS);
+      try {
+        const res = await fetch(
+          `/api/list-state?slug=${encodeURIComponent(slug)}`,
+          { cache: "no-store", signal: giveUp.signal },
+        );
+        if (!alive) return;
+        if (res.ok) {
+          serverAnswered();
+          const body = (await res.json()) as { stamp?: string; held?: boolean };
+          if (body.held) nudgeHoldCheck();
+          if (body.stamp && body.stamp !== stampRef.current) router.refresh();
+        } else if (res.status === 401 || res.status === 404) {
+          // Signed out, or the list was renamed or switched off. The server
+          // answered; the page is what knows where to send people, exactly as
+          // it did when this loop asked for the page every time.
+          serverAnswered();
+          router.refresh();
+        } else {
+          serverDidNotAnswer();
+          nudgeHoldCheck();
+        }
+      } catch {
+        // Timed out or failed with signal showing. Say so, and let the hold
+        // check confirm it; never fetch the page off the back of a miss.
+        if (alive && (typeof navigator === "undefined" || navigator.onLine)) {
+          serverDidNotAnswer();
+          nudgeHoldCheck();
+        }
+      } finally {
+        window.clearTimeout(hung);
+        asking = false;
+      }
     };
+
     // Looking at the screen again counts as using it.
     const wake = () => {
       touched = Date.now();
-      pull();
+      void check(true);
     };
     const touch = () => {
       const wasIdle = idle();
       touched = Date.now();
-      if (wasIdle) pull();
+      if (wasIdle) void check(true);
     };
-    const id = window.setInterval(pull, REFRESH_EVERY_MS);
+    const id = window.setInterval(() => void check(false), CHECK_EVERY_MS);
     document.addEventListener("visibilitychange", wake);
     window.addEventListener("focus", wake);
     const quiet = { passive: true } as const;
@@ -632,6 +704,7 @@ export function CloseChecklist({
     window.addEventListener("keydown", touch, quiet);
     window.addEventListener("scroll", touch, quiet);
     return () => {
+      alive = false;
       window.clearInterval(id);
       document.removeEventListener("visibilitychange", wake);
       window.removeEventListener("focus", wake);
@@ -639,7 +712,7 @@ export function CloseChecklist({
       window.removeEventListener("keydown", touch);
       window.removeEventListener("scroll", touch);
     };
-  }, [router]);
+  }, [router, slug]);
 
   /**
    * Server state, merged in.
