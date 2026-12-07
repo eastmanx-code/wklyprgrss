@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 
 import {
   MAX_ROLE_LENGTH,
@@ -373,6 +374,115 @@ export async function setCarryInitials(
 
   revalidateFor(list);
   return { error: null, ok: true };
+}
+
+/**
+ * Renames a list: the position it sits under, and what the crew taps to
+ * reach it.
+ *
+ * There was no way to do this short of asking. A chef at Morning Glory wanted
+ * her AM Prep list called AM Chef so a real prep list could take the name,
+ * found nothing on the edit screen that would do it, and emailed. The list
+ * keeps its id, so every night it was signed, every tick and every photograph
+ * stays with it under the new name. Only the address changes.
+ *
+ * Not while somebody is walking it. The address is what an open phone asks
+ * about, and renaming a list out from under a person halfway down it would
+ * leave them on a page that no longer exists. A tick in the last twenty
+ * minutes on a night not yet signed means wait.
+ *
+ * The Spanish name follows the position: typed here if given, otherwise taken
+ * from a list already under the new name, otherwise left for the English.
+ */
+export async function renameChecklist(
+  _prev: ManageState,
+  formData: FormData,
+): Promise<ManageState> {
+  if (!(await mayEdit())) return { error: NOT_YOURS };
+
+  const list = await ownedChecklist(String(formData.get("checklistId") ?? ""));
+  if (!list) return { error: "That list is not available." };
+
+  const role = String(formData.get("role") ?? "")
+    .replace(/\s+/g, " ")
+    .trim();
+  const said = String(formData.get("roleEs") ?? "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!role) return { error: "Type the new name." };
+  if (role.length > MAX_ROLE_LENGTH || said.length > MAX_ROLE_LENGTH)
+    return { error: "That name is too long." };
+  if (!roleSlug(role)) return { error: "Use letters or numbers in the name." };
+  if (role === list.role && !said) return { error: "That is already its name." };
+
+  const { data: rows } = await db()
+    .from("close_checklists")
+    .select("id, house, role, role_es, phase, room")
+    .eq("venue_id", list.venue_id);
+  const others = ((rows ?? []) as {
+    id: string;
+    house: House;
+    role: string;
+    role_es: string | null;
+    phase: Phase;
+    room: string | null;
+  }[]).filter((row) => row.id !== list.id);
+
+  // Compared by address, retired lists included: a retired list still holds
+  // its address, and the database refuses two lists in one slot.
+  const wanted = slugFor(list.house, role, list.phase, list.room);
+  if (
+    others.some(
+      (row) => slugFor(row.house, row.role, row.phase, row.room) === wanted,
+    )
+  )
+    return {
+      error:
+        "Another list already has that name for this part of the day. Pick a different name, or edit that list instead.",
+    };
+
+  // Somebody on it right now?
+  const { data: nights } = await db()
+    .from("close_nights")
+    .select("id")
+    .eq("checklist_id", list.id)
+    .is("certified_at", null);
+  const open = ((nights ?? []) as { id: string }[]).map((n) => n.id);
+  if (open.length > 0) {
+    const { count } = await db()
+      .from("close_ticks")
+      .select("night_id", { count: "exact", head: true })
+      .in("night_id", open)
+      .gte("created_at", new Date(Date.now() - 20 * 60_000).toISOString());
+    if (count)
+      return {
+        error:
+          "Somebody is working this list right now. Rename it after they sign it, or in twenty minutes.",
+      };
+  }
+
+  const roleEs =
+    said ||
+    others
+      .find(
+        (row) =>
+          row.house === list.house &&
+          roleSlug(row.role) === roleSlug(role) &&
+          row.role_es?.trim(),
+      )
+      ?.role_es?.trim() ||
+    null;
+
+  const { error } = await db()
+    .from("close_checklists")
+    .update({ role, role_es: roleEs })
+    .eq("id", list.id);
+  if (error) return { error: "Could not save that. Try again." };
+
+  revalidateFor(list);
+  revalidateFor({ ...list, role });
+  revalidatePath("/checklists/do");
+  redirect(`/checklists/${wanted}/edit`);
 }
 
 /** Hides a list from tonight. Every night it was part of stays intact. */

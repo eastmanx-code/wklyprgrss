@@ -1,5 +1,5 @@
 import { headers } from "next/headers";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { redirect } from "next/navigation";
 
 import { masterGradeConfigured } from "@/app/admin/actions";

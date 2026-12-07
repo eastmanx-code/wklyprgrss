@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 
 import { SectionNav } from "./SectionNav";
 import { ThemeToggle } from "./ThemeToggle";

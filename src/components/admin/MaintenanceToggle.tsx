@@ -1,12 +1,13 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 
 import {
   setMaintenanceLock,
   type MaintenanceState,
 } from "@/app/admin/actions";
 import { MAINTENANCE_MESSAGE_MAX } from "@/lib/maintenance-limits";
+import { nudgeHoldCheck } from "@/lib/server-pulse";
 
 /**
  * The switch, on the one screen only an admin reaches.
@@ -33,6 +34,13 @@ export function MaintenanceToggle({
   >(setMaintenanceLock, { error: null, ...current });
 
   const locked = state.locked ?? current.locked;
+
+  // This screen's own banner follows the switch at once. The hold check asks
+  // only every five minutes now, and the person who just threw the switch
+  // should not wait that long to see that it took.
+  useEffect(() => {
+    nudgeHoldCheck();
+  }, [locked]);
   const message = state.message ?? current.message ?? "";
 
   return (
@@ -50,10 +58,11 @@ export function MaintenanceToggle({
       </div>
 
       <p className="note text-muted leading-relaxed">
-        Turn this on right before a deploy. Every open phone drops a
-        &ldquo;back in a moment&rdquo; screen over its list and lifts it on its
-        own when you turn the hold off. Nothing is lost — the ticks save
-        themselves — and you stay let through while it is on.
+        Turn this on five minutes before a deploy. A phone on a list drops a
+        &ldquo;back in a moment&rdquo; screen over it within a minute; a screen
+        sitting anywhere else can take up to five. Each lifts on its own within
+        half a minute of you turning the hold off. Nothing is lost — the ticks
+        save themselves — and you stay let through while it is on.
       </p>
 
       <label className="block">

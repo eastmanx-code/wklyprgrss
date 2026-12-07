@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { ReviewState, WeekStatus } from "@/lib/types";
 
 export function StatusPill({ status }: { status: WeekStatus }) {

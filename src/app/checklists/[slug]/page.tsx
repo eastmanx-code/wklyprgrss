@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { notFound, redirect } from "next/navigation";
 
 import { CloseChecklist } from "@/components/checklists/CloseChecklist";
@@ -13,9 +13,9 @@ import {
   roleSlug,
   type Phase,
 } from "@/lib/checklists";
-import type { CloseItem, Reference, Shot } from "@/lib/close-checklist";
-import { activeNight } from "@/lib/active-night";
+import type { CloseItem } from "@/lib/close-checklist";
 import { satisfiedEarlierThisPeriod } from "@/lib/close-cadence";
+import { readListNight, stampOf } from "@/lib/list-night";
 import { formatNight, formatNightEs } from "@/lib/night";
 import { signedUrls } from "@/lib/photos";
 import { closeVenueId } from "@/lib/close-venue";
@@ -23,18 +23,6 @@ import { getSession, mayManage } from "@/lib/session";
 import { db } from "@/lib/supabase";
 
 export const dynamic = "force-dynamic";
-
-type Row = {
-  id: string;
-  position: number;
-  title: string;
-  title_es: string | null;
-  detail: string[];
-  proof: Shot[] | null;
-  reference: Reference[] | null;
-  section: string | null;
-  days: string[] | null;
-};
 
 /** One checklist, off the clipboard — read from the table, night and all. */
 export default async function ChecklistPage({
@@ -91,16 +79,10 @@ export default async function ChecklistPage({
     ),
   );
 
-  const { data: itemRows } = await db()
-    .from("close_items")
-    .select(
-      "id, position, title, title_es, detail, proof, reference, section, days",
-    )
-    .eq("checklist_id", list.id)
-    .eq("active", true)
-    .order("position");
-
-  const rows = (itemRows ?? []) as Row[];
+  // The items and tonight's record, read together. The same read the open
+  // list's "anything changed?" check makes, so the two cannot disagree.
+  const read = await readListNight(list.id);
+  const { rows, night, tonight, ticks, proof } = read;
 
   const items: CloseItem[] = rows.map((row) => ({
     id: row.id,
@@ -123,75 +105,30 @@ export default async function ChecklistPage({
       row.reference && row.reference.length > 0 ? row.reference : undefined,
   }));
 
-  // The night this list is on, which between four and seven in the morning is
-  // not the same as the night the calendar is on. Read-only here — the actions
-  // create the row.
-  const night = await activeNight(list.id);
-  const { data: nightRow } = await db()
-    .from("close_nights")
-    .select(
-      "id, certified_at, certified_by, open_reason, history, verified_at, verified_by, closed_alone_at",
-    )
-    .eq("checklist_id", list.id)
-    .eq("night", night)
-    .maybeSingle();
-  const tonight = nightRow as {
-    id: string;
-    certified_at: string | null;
-    certified_by: string | null;
-    open_reason: string | null;
-    verified_at: string | null;
-    verified_by: string | null;
-    closed_alone_at: string | null;
-    history:
-      | { certified_by?: string; certified_at?: string; reason?: string }[]
-      | null;
-  } | null;
-
-  let ticks: { item_id: string; initials: string }[] = [];
-  let proof: {
-    item_id: string;
-    shot_index: number;
-    kind: string;
-    storage_path: string | null;
-    body: string | null;
-  }[] = [];
-
-  if (tonight) {
-    const [t, p] = await Promise.all([
-      db()
-        .from("close_ticks")
-        .select("item_id, initials")
-        .eq("night_id", tonight.id),
-      db()
-        .from("close_proof")
-        .select("item_id, shot_index, kind, storage_path, body")
-        .eq("night_id", tonight.id),
-    ]);
-    ticks = (t.data ?? []) as typeof ticks;
-    proof = (p.data ?? []) as typeof proof;
-  }
-
   // Weekly and monthly items are owed every night until done once this period,
   // then they clear. Whether each was already done is worked out on the server,
   // where the earlier nights of the week live, and handed to the list so the
   // screen stops asking for it.
-  const satisfiedEarlier = await satisfiedEarlierThisPeriod(
-    list.id,
-    night,
-    items.map((it) => ({ id: it.id, section: it.section })),
-  );
-
-  const urls = await signedUrls([
-    ...proof
-      .map((row) => row.storage_path)
-      .filter((path): path is string => Boolean(path)),
-    // The reference shots go up in the same round trip as the night's proof.
-    ...rows.flatMap((row) =>
-      (row.reference ?? [])
-        .map((ref) => ref.path)
-        .filter((path): path is string => Boolean(path)),
+  //
+  // Alongside the photo links rather than before them: neither waits on the
+  // other.
+  const [satisfiedEarlier, urls] = await Promise.all([
+    satisfiedEarlierThisPeriod(
+      list.id,
+      night,
+      items.map((it) => ({ id: it.id, section: it.section })),
     ),
+    signedUrls([
+      ...proof
+        .map((row) => row.storage_path)
+        .filter((path): path is string => Boolean(path)),
+      // The reference shots go up in the same round trip as the night's proof.
+      ...rows.flatMap((row) =>
+        (row.reference ?? [])
+          .map((ref) => ref.path)
+          .filter((path): path is string => Boolean(path)),
+      ),
+    ]),
   ]);
 
   return (
@@ -260,6 +197,7 @@ export default async function ChecklistPage({
       ) : (
         <CloseChecklist
           slug={slug}
+          stamp={stampOf(list, read)}
           phase={list.phase}
           items={items}
           night={night}
