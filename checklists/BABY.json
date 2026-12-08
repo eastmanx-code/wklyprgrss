@@ -3625,18 +3625,18 @@
           ]
         },
         {
-          "title": "Menus wiped, checked and sorted.",
+          "title": "Soiled menus pulled and replaced.",
           "section": "Close: Host Stand & Menus",
           "detail": [
-            "Wipe every food menu, beverage book and menu board with a microfiber towel: front, back and edges.",
-            "Check each one in good light. Any smudge, sticky spot, stain, tear or bent corner: replace the insert, or throw the menu out.",
-            "Clean menus sorted by category and stacked neatly at the host stand.",
-            "Leather and paper menus put away dry. Never left where they can get wet overnight."
+            "Paper menus do not wipe clean. Check every one, front and back, in good light.",
+            "Any soil at all: a fingerprint, smudge, food or drink mark, sticky spot, stain, tear or bent corner. Pull it and replace it with a fresh print.",
+            "Leather covers, beverage books and menu boards wiped with a microfiber towel.",
+            "Clean menus sorted by category and stacked neatly at the host stand, put away dry."
           ],
           "proof": [
             {
               "kind": "photo",
-              "prompt": "The dirty menus you pulled tonight (smudges, stains, tears, bent corners), laid out together before they are replaced or thrown out"
+              "prompt": "Every soiled menu you pulled tonight, laid out together so the marks show, before they go in the trash"
             }
           ]
         },
