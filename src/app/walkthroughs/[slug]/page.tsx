@@ -9,6 +9,7 @@ import { getSession, mayManage, mayReachVenue } from "@/lib/session";
 import {
   CATEGORY_BADGE,
   CATEGORY_LABEL,
+  dueLabel,
   EVENT_LABEL,
   isActionable,
   loadProperty,
@@ -95,13 +96,35 @@ export default async function PropertyPage({
 
       <header className="mt-4 mb-5">
         <p className="label">
-          {property.name} ·{" "}
-          {property.lastWalk
-            ? `walked ${fmtDate(property.lastWalk)}`
-            : "no focus list since the 11/20 reset"}
+          {property.name}
+          {property.lastWalk ? "" : " · no focus list since the 11/20 reset"}
           {property.walkedBy ? ` · ${property.walkedBy}` : ""}
         </p>
         <h1 className="text-metric mt-2 font-medium">Walkthrough</h1>
+        {/* The due date, said once and big, under the title. Every line below
+            carries its own as well, but the question a manager opens this
+            page with is "when is this due", and it should not take a scroll
+            to answer. */}
+        {property.lastWalk ? (
+          <p className="text-title mt-3 uppercase tracking-[0.04em]">
+            <span className="text-muted">
+              Walked {fmtDate(property.lastWalk)}
+              {" // "}
+            </span>
+            {s.nextDue ? (
+              <span className={s.daysLate > 0 ? "text-warn font-medium" : "font-medium"}>
+                Due {dueLabel(s.nextDue)}
+                {s.daysLate > 0
+                  ? ` · ${s.daysLate} ${s.daysLate === 1 ? "day" : "days"} late`
+                  : ""}
+              </span>
+            ) : s.actionable > 0 && s.signed === s.actionable ? (
+              <span className="font-medium">All signed off</span>
+            ) : (
+              <span className="font-medium">No due date</span>
+            )}
+          </p>
+        ) : null}
       </header>
 
       {/* The one drainer for this board's photo queue, and the only place it is

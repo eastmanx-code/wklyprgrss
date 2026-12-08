@@ -6,6 +6,7 @@ import { Dial } from "@/components/Dial";
 import { BackLink } from "@/components/ui";
 import { getSession, mayReachVenue } from "@/lib/session";
 import {
+  dueLabel,
   loadPortfolio,
   portfolioTotals,
   type PropertySummary,
@@ -534,10 +535,33 @@ function PropertyBar({ property: p }: { property: PropertySummary }) {
           className="mt-3 h-2.5 rounded-full"
         />
 
+        {/* Walked and due on one line, so the date that matters is never a
+            tap away. Late reads in the warning colour with the days counted. */}
         <p className="label mt-2">
-          {p.lastWalk
-            ? `walked ${fmtDate(p.lastWalk)}`
-            : "no focus list since the 11/20 reset"}
+          {p.lastWalk ? (
+            <>
+              walked {fmtDate(p.lastWalk)}
+              {p.nextDue ? (
+                <>
+                  {" // "}
+                  <span
+                    className={
+                      p.daysLate > 0 ? "text-warn font-medium" : "text-ink font-medium"
+                    }
+                  >
+                    due {dueLabel(p.nextDue)}
+                    {p.daysLate > 0
+                      ? ` · ${p.daysLate} ${p.daysLate === 1 ? "day" : "days"} late`
+                      : ""}
+                  </span>
+                </>
+              ) : p.actionable > 0 && p.signed === p.actionable ? (
+                " // all signed off"
+              ) : null}
+            </>
+          ) : (
+            "no focus list since the 11/20 reset"
+          )}
         </p>
       </Link>
     </li>

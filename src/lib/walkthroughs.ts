@@ -138,7 +138,31 @@ export type PropertySummary = {
   avgDaysToSign: number | null;
   /** How many signatures that average is built on. */
   signedTimed: number;
+  /**
+   * When the work still open on this building is due: the earliest due date
+   * among the lines not yet signed off. Null when nothing open has a date,
+   * including a building with everything signed.
+   */
+  nextDue: string | null;
+  /** Days past nextDue, as of today. Zero when it is today or still ahead. */
+  daysLate: number;
 };
+
+/**
+ * A due date the way a person reads it: "Thu Dec 10". The weekday matters
+ * because the rule is "the Thursday after the walk week", and a bare date
+ * makes everybody count.
+ */
+export function dueLabel(date: string): string {
+  const parsed = Date.parse(`${date}T00:00:00Z`);
+  if (Number.isNaN(parsed)) return date;
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: "UTC",
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+  }).format(parsed);
+}
 
 /** Today in Pacific, as YYYY-MM-DD, for the overdue line. */
 export function todayPacific(): string {
@@ -299,6 +323,7 @@ export async function loadPortfolio(): Promise<{
     repeatKeys: new Set<string>(),
     dtsSum: 0,
     dtsCount: 0,
+    nextDue: null as string | null,
   });
   const acc = new Map<string, ReturnType<typeof blank>>();
   for (const p of propertyRows) acc.set(p.id, blank());
@@ -320,6 +345,8 @@ export async function loadPortfolio(): Promise<{
       today,
     );
     a.actionable += 1;
+    if (status !== "signed" && c.due && (!a.nextDue || c.due < a.nextDue))
+      a.nextDue = c.due;
     if (status === "signed") a.signed += 1;
     else if (status === "submitted") a.submitted += 1;
     else if (status === "overdue") a.overdue += 1;
@@ -362,6 +389,8 @@ export async function loadPortfolio(): Promise<{
           ? Math.round((a.dtsSum / a.dtsCount) * 10) / 10
           : null,
         signedTimed: a.dtsCount,
+        nextDue: a.nextDue,
+        daysLate: a.nextDue ? Math.max(0, daysBetween(a.nextDue, today)) : 0,
       };
     })
     // Worst first: most overdue on top, then least signed. A building with
@@ -678,5 +707,7 @@ function emptySummary(p: PropertyRow): PropertySummary {
     percent: 0,
     avgDaysToSign: null,
     signedTimed: 0,
+    nextDue: null,
+    daysLate: 0,
   };
 }
