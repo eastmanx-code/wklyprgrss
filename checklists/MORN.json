@@ -3,12 +3,11 @@
   "lists": [
     {
       "house": "HOH",
-      "role": "AM Prep",
-      "role_es": "Preparación AM",
+      "role": "AM Chef",
+      "role_es": "Chef AM",
       "phase": "open",
       "items": [
         { "section": "TEMPS & LOGS", "title": "Record the temperature of every walk-in cooler.", "title_es": "Anota la temperatura de cada cámara fría.", "proof": [{ "kind": "note", "prompt": "The reading for each walk-in" }] },
-        { "section": "TEMPS & LOGS", "title": "Record the temperature of every freezer.", "title_es": "Anota la temperatura de cada congelador.", "proof": [{ "kind": "note", "prompt": "The reading for each freezer" }] },
         { "section": "TEMPS & LOGS", "title": "Record the temperature of every lowboy and reach-in on the line.", "title_es": "Anota la temperatura de cada lowboy y refri de la línea.", "proof": [{ "kind": "note", "prompt": "The reading for each lowboy and reach-in" }] },
         { "section": "TEMPS & LOGS", "title": "Any unit reading out of range, note the unit and tell the manager before you continue.", "title_es": "Si una unidad marca fuera de rango, anota cuál y avisa al manager antes de seguir.", "proof": [{ "kind": "note", "prompt": "The unit and what it read" }] },
         { "section": "TEMPS & LOGS", "title": "Test sanitizer concentration at each station with a test strip. Record the ppm.", "title_es": "Prueba la concentración del sanitizante en cada estación con una tira. Anota las ppm.", "proof": [{ "kind": "note", "prompt": "The ppm at each station" }] },
@@ -20,10 +19,23 @@
         { "section": "WALK-IN & STORAGE", "title": "Confirm nothing is sitting directly on the walk-in or dry storage floor.", "title_es": "Confirma que no haya nada directamente sobre el piso de la cámara fría ni del almacén seco." },
         { "section": "WALK-IN & STORAGE", "title": "Photograph the walk-in, doors open, shelves visible.", "title_es": "Toma foto de la cámara fría, puertas abiertas, estantes a la vista.", "proof": [{ "kind": "photo", "prompt": "The walk-in with doors open and shelves visible" }] },
         { "section": "PREP REVIEW", "title": "Count on-hand product for every item on the prep sheet. Enter AM inventory.", "title_es": "Cuenta el producto que hay de cada cosa en la hoja de prep. Anota el inventario AM.", "proof": [{ "kind": "note", "prompt": "The AM inventory counts" }], "detail": ["Master Prep 3.0 stays on paper. This confirms the sheet got filled out."] },
-        { "section": "PREP REVIEW", "title": "Prep the difference between on-hand and par. Do not prep the full par.", "title_es": "Prepara la diferencia entre lo que hay y el par. No prepares el par completo." },
-        { "section": "PREP REVIEW", "title": "Post today's prep list where the line can see it.", "title_es": "Pon la lista de prep de hoy donde la línea la pueda ver." },
-        { "section": "PREP REVIEW", "title": "Report any item you cannot hit par on to the manager before service.", "title_es": "Avisa al manager de cualquier cosa que no llegue al par antes del servicio." },
-        { "section": "PREP REVIEW", "title": "Photograph the completed prep sheet.", "title_es": "Toma foto de la hoja de prep ya llenada.", "proof": [{ "kind": "photo", "prompt": "The completed prep sheet" }] }
+        { "title": "all morning orders are walked and submitted for the following day.", "title_es": "Todos los pedidos de la mañana se tramitan y envían para el día siguiente." }
+      ]
+    },
+    {
+      "house": "HOH",
+      "role": "AM Prep",
+      "role_es": "Preparación AM",
+      "phase": "open",
+      "items": [
+        { "title": "Count on hand product for every item on the prep sheet.", "title_es": "Cuenta el producto que hay de cada cosa en la hoja de prep." },
+        { "title": "Prep the difference between on hand and par. Do not prep the full par.", "title_es": "Prepara la diferencia entre lo que hay y el par. No prepares el par completo." },
+        { "title": "All items are labeled clearly with name of product and a date before being put away and covered with a lid. No exceptions.", "title_es": "Todo va etiquetado claramente con el nombre del producto y la fecha antes de guardarse, y tapado. Sin excepciones." },
+        { "title": "Rotate and FIFO as you put product away.", "title_es": "Rota y usa FIFO mientras guardas el producto." },
+        { "title": "Photograph the walk in after everything is put away for the day.", "title_es": "Toma foto de la cámara fría después de guardar todo lo del día.", "proof": [{ "kind": "photo", "prompt": "The walk-in with everything put away for the day" }] },
+        { "title": "Report any items you were not able to hit par on to the chef/ manager.", "title_es": "Avisa al chef o al manager de cualquier cosa que no llegó al par." },
+        { "title": "Photograph the completed prep list.", "title_es": "Toma foto de la lista de prep ya terminada.", "proof": [{ "kind": "photo", "prompt": "The completed prep list" }] },
+        { "title": "Scrub and sanitize the Hobart mixer and prep table (legs, sides, top).", "title_es": "Talla y sanitiza la batidora Hobart y la mesa de prep (patas, lados, superficie).", "proof": [{ "kind": "photo", "prompt": "The Hobart mixer and the prep table, clean: legs, sides and top" }] }
       ]
     },
     {
