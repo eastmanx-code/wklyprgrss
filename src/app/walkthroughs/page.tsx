@@ -534,7 +534,11 @@ function PropertyBar({ property: p }: { property: PropertySummary }) {
           className="mt-3 h-2.5 rounded-full"
         />
 
-        <p className="label mt-2">walked {fmtDate(p.lastWalk)}</p>
+        <p className="label mt-2">
+          {p.lastWalk
+            ? `walked ${fmtDate(p.lastWalk)}`
+            : "no focus list since the 11/20 reset"}
+        </p>
       </Link>
     </li>
   );

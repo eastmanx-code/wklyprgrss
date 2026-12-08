@@ -95,7 +95,10 @@ export default async function PropertyPage({
 
       <header className="mt-4 mb-5">
         <p className="label">
-          {property.name} · walked {fmtDate(property.lastWalk)}
+          {property.name} ·{" "}
+          {property.lastWalk
+            ? `walked ${fmtDate(property.lastWalk)}`
+            : "no focus list since the 11/20 reset"}
           {property.walkedBy ? ` · ${property.walkedBy}` : ""}
         </p>
         <h1 className="text-metric mt-2 font-medium">Walkthrough</h1>

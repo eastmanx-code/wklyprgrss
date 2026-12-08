@@ -157,6 +157,22 @@ function daysBetween(from: string, to: string): number {
   return Math.round((b - a) / 86_400_000);
 }
 
+/**
+ * Walks before this date are history, not work.
+ *
+ * Through November the board carried every line from every walk since August:
+ * 996 of them, 461 still open and 427 of those past due, so every building read
+ * as failing and nobody could tell what mattered this week. On 2026-12-02 the
+ * walks moved to a three week rotation where each visit leaves a short focus
+ * list, closes the one before it, and is due the Thursday after the walk week.
+ * The first walk of that rotation was 2026-11-20.
+ *
+ * So a building is measured on its latest walk since then and nothing else.
+ * Nothing older is deleted: the rows, photos and signatures stay where they
+ * are, and moving this date back brings them back.
+ */
+export const FOCUS_SINCE = "2026-11-20";
+
 /** The state of one commitment, given today. */
 function deriveStatus(
   row: {
@@ -259,13 +275,18 @@ export async function loadPortfolio(): Promise<{
   const walkProperty = new Map<string, string>();
   const walkedOnOf = new Map<string, string>();
   const lastWalk = new Map<string, { on: string; by: string | null }>();
+  // Only each building's latest walk since FOCUS_SINCE counts. The ring is
+  // that walk's focus list, the same list the building's own page shows.
+  const latestWalk = new Map<string, WalkthroughRow>();
   for (const w of walkRows) {
+    if (w.walked_on < FOCUS_SINCE) continue;
+    const seen = latestWalk.get(w.property_id);
+    if (!seen || w.walked_on > seen.walked_on) latestWalk.set(w.property_id, w);
+  }
+  for (const w of latestWalk.values()) {
     walkProperty.set(w.id, w.property_id);
     walkedOnOf.set(w.id, w.walked_on);
-    const seen = lastWalk.get(w.property_id);
-    if (!seen || w.walked_on > seen.on) {
-      lastWalk.set(w.property_id, { on: w.walked_on, by: w.walked_by });
-    }
+    lastWalk.set(w.property_id, { on: w.walked_on, by: w.walked_by });
   }
 
   const blank = () => ({
@@ -343,9 +364,13 @@ export async function loadPortfolio(): Promise<{
         signedTimed: a.dtsCount,
       };
     })
-    // Worst first: most overdue on top, then least signed.
+    // Worst first: most overdue on top, then least signed. A building with
+    // no focus list yet has nothing to be behind on, so it sits at the foot.
     .sort(
-      (x, y) => y.overdue - x.overdue || x.percent - y.percent ||
+      (x, y) =>
+        Number(!x.lastWalk) - Number(!y.lastWalk) ||
+        y.overdue - x.overdue ||
+        x.percent - y.percent ||
         x.name.localeCompare(y.name),
     );
 
@@ -508,6 +533,7 @@ export async function loadProperty(
     .from("walkthroughs")
     .select("id, property_id, walked_on, walked_by")
     .eq("property_id", propertyId)
+    .gte("walked_on", FOCUS_SINCE)
     .order("walked_on", { ascending: false });
   const walks = (walkData ?? []) as WalkthroughRow[];
   if (walks.length === 0) {
