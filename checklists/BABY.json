@@ -3606,23 +3606,52 @@
       "room": "Night Hawk",
       "items": [
         {
-          "title": "Host Stand & Menus Reset",
+          "title": "Host Stand Reset",
           "section": "Close: Host Stand & Menus",
           "detail": [
             "Host stand full wipe down, including lamps, printers, and under the menus.",
             "Bubble tickets and business cards restocked, low stock communicated to MOD.",
             "Host stand organized, including cords tidied, items in homes.",
             "All trash bins emptied in host area.",
-            "Menus and beverage books collected from server stations, server side station, and main bar.",
-            "All food menus and beverage books must be fully wiped down and clean for presentation."
+            "Phones and handhelds wiped and charging."
           ]
         },
         {
-          "title": "Imperfect menus disposed, clean ones organized by category.",
+          "title": "Every menu and beverage book collected.",
           "section": "Close: Host Stand & Menus",
           "detail": [
-            "Phones and handhelds wiped and charging.",
-            "iPads taken to charge and lock in office."
+            "From the server stations, the server side station and the main bar.",
+            "None left on a table, a ledge, a chair or the bar."
+          ]
+        },
+        {
+          "title": "Soiled menus pulled and replaced.",
+          "section": "Close: Host Stand & Menus",
+          "detail": [
+            "Paper menus do not wipe clean. Check every one, front and back, in good light.",
+            "Any soil at all: a fingerprint, smudge, food or drink mark, sticky spot, stain, tear or bent corner. Pull it and replace it with a fresh print.",
+            "Leather covers, beverage books and menu boards wiped with a microfiber towel.",
+            "Clean menus sorted by category and stacked neatly at the host stand, put away dry."
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Every soiled menu you pulled tonight, laid out together so the marks show, before they go in the trash"
+            }
+          ]
+        },
+        {
+          "title": "Micro Fiber Towel",
+          "section": "Close: Host Stand & Menus",
+          "detail": [
+            "Ensure host stand has micro towel for the shift."
+          ]
+        },
+        {
+          "title": "Back Menu Inserts",
+          "section": "Close: Host Stand & Menus",
+          "detail": [
+            "Ensure you have at least 50 back up menu inserts. If not, alert managers via email."
           ]
         },
         {
@@ -3634,8 +3663,7 @@
             "Two thermal (receipt) paper rolls stocked for the morning.",
             "Voicemail checked and AM callbacks communicated.",
             "Next day reservation needs communicated to MOD.",
-            "Took all iPads to lock in office/front desk, ensuring they are plugged in and charging.",
-            "Menus put away neatly. Leather & paper menus must not be left exposed to moisture overnight."
+            "Took all iPads to lock in office/front desk, ensuring they are plugged in and charging."
           ]
         },
         {
@@ -3677,28 +3705,6 @@
           "section": "Daily: Check Vonage Voicemails",
           "detail": [
             "Check and close out all of the voicemails on Vonage."
-          ]
-        },
-        {
-          "title": "Menus",
-          "section": "Host: Menus",
-          "detail": [
-            "Wipe down all menus and menu boards with a micro fiber towel.",
-            "Replace menu inserts, and ensure all menu inserts are clean and free of smudges."
-          ]
-        },
-        {
-          "title": "Micro Fiber Towel",
-          "section": "Host: Menus",
-          "detail": [
-            "Ensure host stand has micro towel for the shift."
-          ]
-        },
-        {
-          "title": "Back Menu Inserts",
-          "section": "Host: Menus",
-          "detail": [
-            "Ensure you have at least 50 back up menu inserts. If not, alert managers via email."
           ]
         }
       ]
