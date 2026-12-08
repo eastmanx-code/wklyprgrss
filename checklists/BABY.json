@@ -5082,13 +5082,31 @@
       "room": "Night Hawk",
       "items": [
         {
-          "title": "Clock in on tablet"
+          "title": "Clock in on tablet",
+          "days": [
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY",
+            "SUNDAY"
+          ]
         },
         {
-          "title": "Keep tablet on you at all times"
+          "title": "Keep tablet on you at all times",
+          "days": [
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY",
+            "SUNDAY"
+          ]
         },
         {
           "title": "Check order sheet to confirm order",
+          "days": [
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY",
+            "SUNDAY"
+          ],
           "detail": [
             "Put away any orders",
             "On computer confirm in",
@@ -5099,6 +5117,12 @@
         },
         {
           "title": "Restock BTG wines behind bar",
+          "days": [
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY",
+            "SUNDAY"
+          ],
           "proof": [
             {
               "kind": "photo",
@@ -5107,13 +5131,31 @@
           ]
         },
         {
-          "title": "If temperatures are high, place BTG red wines in ice chest with small bottom layer of big ice."
+          "title": "If temperatures are high, place BTG red wines in ice chest with small bottom layer of big ice.",
+          "days": [
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY",
+            "SUNDAY"
+          ]
         },
         {
-          "title": "Polish as many glasses as possible to start service and continue throughout the evening"
+          "title": "Polish as many glasses as possible to start service and continue throughout the evening",
+          "days": [
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY",
+            "SUNDAY"
+          ]
         },
         {
           "title": "Organize glasses & Cover with Linen. Check back storage for glassware levels.",
+          "days": [
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY",
+            "SUNDAY"
+          ],
           "proof": [
             {
               "kind": "photo",
@@ -5122,23 +5164,49 @@
           ]
         },
         {
-          "title": "Ensure ice buckets are dry and clean, inside and out"
+          "title": "Ensure ice buckets are dry and clean, inside and out",
+          "days": [
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY",
+            "SUNDAY"
+          ]
         },
         {
-          "title": "Wipe ice bucket stands and bases"
+          "title": "Wipe ice bucket stands and bases",
+          "days": [
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY",
+            "SUNDAY"
+          ]
         },
         {
-          "title": "Post 1 BTB wine in Group Chat, discuss again at Pre-Shift"
+          "title": "Post 1 BTB wine in Group Chat, discuss again at Pre-Shift",
+          "days": [
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY",
+            "SUNDAY"
+          ]
         },
         {
-          "title": "Pre-Shift at Fallen at 4:45"
+          "title": "Pre-Shift at Fallen at 4:45",
+          "days": [
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY",
+            "SUNDAY"
+          ]
         },
         {
-          "title": "Pre-Shift at NH 4PM"
-        },
-        {
-          "title": "Do inventories at least once a week on shelves upstairs and down to ensure all wine is stocked and in its place. Make note of inventory days in Somm Notes.",
-          "section": "WEEKLY"
+          "title": "Pre-Shift at NH 4PM",
+          "days": [
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY",
+            "SUNDAY"
+          ]
         }
       ]
     },
@@ -5211,10 +5279,22 @@
       "items": [
         {
           "title": "Check with Front Desk team about room service bottles for next day. Pull bottles for them when applicable.",
+          "days": [
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY",
+            "SUNDAY"
+          ],
           "section": "STAY UNTIL BEVERAGE LAST CALL"
         },
         {
           "title": "Restock all wines taken from service",
+          "days": [
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY",
+            "SUNDAY"
+          ],
           "section": "STAY UNTIL BEVERAGE LAST CALL",
           "proof": [
             {
@@ -5225,14 +5305,32 @@
         },
         {
           "title": "Restock any wines to ensure office is clean.",
+          "days": [
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY",
+            "SUNDAY"
+          ],
           "section": "STAY UNTIL BEVERAGE LAST CALL"
         },
         {
           "title": "Write Shift notes with accurate counts, summary of the night, and trainings done during the shift and training plans for the future.",
+          "days": [
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY",
+            "SUNDAY"
+          ],
           "section": "STAY UNTIL BEVERAGE LAST CALL"
         },
         {
           "title": "Organize the wine shelves in the office always label outward. Remove any extra boxes, unpack as many wines as possible always.",
+          "days": [
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY",
+            "SUNDAY"
+          ],
           "section": "STAY UNTIL BEVERAGE LAST CALL",
           "proof": [
             {
@@ -5240,6 +5338,19 @@
               "prompt": "Office wine shelves, labels facing out, no extra boxes"
             }
           ]
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Somm weekly",
+      "role_es": "Sommelier (semanal)",
+      "phase": "mid",
+      "room": "Night Hawk",
+      "items": [
+        {
+          "title": "Do inventories at least once a week on shelves upstairs and down to ensure all wine is stocked and in its place. Make note of inventory days in Somm Notes.",
+          "section": "WEEKLY"
         }
       ]
     },
