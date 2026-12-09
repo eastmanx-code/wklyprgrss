@@ -1656,6 +1656,15 @@
           "title": "Order if needed from specialty: Bananas, micro daisies, honey maid biscuits, honeycomb, isi canisters."
         },
         {
+          "title": "I DUSTED EVERY YOUNGBLOOD SHELF A GUEST CAN SEE, BOTTOM SHELVES INCLUDED.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The dusted shelves, bottom shelves in frame, no dust showing"
+            }
+          ]
+        },
+        {
           "title": "Let MOD know if anything needs repairing"
         },
         {
