@@ -28,6 +28,34 @@ const nextConfig: NextConfig = {
    */
   async headers() {
     return [
+      /**
+       * The sign-in page, cached at the edge for anyone not signed in.
+       *
+       * It is the same page for every signed-out visitor: the venue picker and
+       * the PIN box. It was rendered by a server function on every visit, 862
+       * times a day, and the host bills by the function. Now the edge keeps a
+       * copy for five minutes and serves it without one.
+       *
+       * Only without a session cookie. A signed-in visitor is redirected on,
+       * and that answer is theirs alone, so it is never stored. Netlify-Vary
+       * keeps the cookie and the three query values the page reads (a venue
+       * code, a landing page, a language) in the key, so a QR code for one
+       * venue never shows another venue's door. A deploy clears the copy.
+       */
+      {
+        source: "/",
+        missing: [{ type: "cookie", key: "ww_session" }],
+        headers: [
+          {
+            key: "Netlify-CDN-Cache-Control",
+            value: "public, durable, s-maxage=300, stale-while-revalidate=3600",
+          },
+          {
+            key: "Netlify-Vary",
+            value: "cookie=ww_session,query=venue|next|lang",
+          },
+        ],
+      },
       {
         source: "/sw.js",
         headers: [

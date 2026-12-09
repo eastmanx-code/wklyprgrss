@@ -54,3 +54,26 @@ export function onNudge(listener: () => void): () => void {
 export function nudgeHoldCheck(): void {
   for (const listener of nudged) listener();
 }
+
+/**
+ * The other direction: something on the page has just heard from the server
+ * that no hold is up, so the hold check can count that as its own answer.
+ *
+ * An open list asks the server a small question once a minute while somebody
+ * is using it, and that answer already says whether a hold is up. The hold
+ * check asking the same thing on its own clock as well was a second server
+ * call for nothing: 980 a day after the first cut. Now a list in use carries
+ * both, and the hold check only asks for itself when nothing else has.
+ */
+const cleared = new Set<() => void>();
+
+export function onAllClear(listener: () => void): () => void {
+  cleared.add(listener);
+  return () => {
+    cleared.delete(listener);
+  };
+}
+
+export function reportAllClear(): void {
+  for (const listener of cleared) listener();
+}

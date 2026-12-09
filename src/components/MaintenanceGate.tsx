@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { useT } from "@/components/Lang";
 import {
+  onAllClear,
   onNudge,
   serverAnswered,
   serverDidNotAnswer,
@@ -249,14 +250,27 @@ export function MaintenanceGate() {
       void poll();
     }
 
+    // Another ask on this page just came back saying no hold is up. That is
+    // this loop's answer too, so the clock restarts from it and nothing is
+    // sent. Never while a hold is up or the server has been missing: those
+    // still ask for themselves, so the screen learns the moment it lifts.
+    function onCleared() {
+      if (!alive || inFlight || locked || misses > 0) return;
+      askedAt = Date.now();
+      writeShared(askedAt);
+      schedule();
+    }
+
     void poll();
     document.addEventListener("visibilitychange", onWake);
     window.addEventListener("focus", onWake);
     const offNudge = onNudge(onNudged);
+    const offCleared = onAllClear(onCleared);
     return () => {
       alive = false;
       clearTimer();
       offNudge();
+      offCleared();
       document.removeEventListener("visibilitychange", onWake);
       window.removeEventListener("focus", onWake);
     };
