@@ -152,6 +152,28 @@ export default async function DoChecklistsPage() {
     listsFor(house, role, room).every(
       (l) => !signed.has(l.id) && offTonight(l.id),
     );
+  // Every list under the position is a weekly or monthly list already done
+  // for its period. "Not due tonight" read the same as a list nobody had
+  // touched yet, so a manager who finished the week thought it was still
+  // open. Name the period it is done for, from the list's own name.
+  const positionDoneFor = (
+    house: House,
+    role: string,
+    room: string | null,
+  ): { en: string; es: string } | null => {
+    const here = listsFor(house, role, room);
+    const allDone =
+      here.length > 0 &&
+      here.every(
+        (l) => !signed.has(l.id) && status.get(l.id)?.standby === "done",
+      );
+    if (!allDone) return null;
+    if (/\bmonthly\b/i.test(role))
+      return { en: "Done this month", es: "Hecha este mes" };
+    if (/\bweekly\b/i.test(role))
+      return { en: "Done this week", es: "Hecha esta semana" };
+    return { en: "Done · not due again yet", es: "Hecha · aún no toca" };
+  };
   const positionNote = (
     house: House,
     role: string,
@@ -165,7 +187,11 @@ export default async function DoChecklistsPage() {
     const total = rows.reduce((n, r) => n + (r?.items_on_list ?? 0), 0);
     if (rows.length === 0 || total === 0 || ticked === 0) return null;
     if (ticked >= total)
-      return { en: "Done · not signed", es: "Hecho · sin firmar", urgent: true };
+      return {
+        en: "Done · not signed",
+        es: "Hecho · sin firmar",
+        urgent: true,
+      };
     return {
       en: `${ticked}/${total} done`,
       es: `${ticked}/${total} hechos`,
@@ -283,6 +309,11 @@ export default async function DoChecklistsPage() {
                     <ul className="space-y-2">
                       {group.roles.map((role) => {
                         const done = positionDone(house, role, group.room);
+                        const doneFor = positionDoneFor(
+                          house,
+                          role,
+                          group.room,
+                        );
                         const note = positionNote(house, role, group.room);
                         return (
                           <li key={`${group.room ?? ""}-${role}`}>
@@ -299,7 +330,9 @@ export default async function DoChecklistsPage() {
                               </span>
                               {done ? (
                                 <span className="label">
-                                  {positionOff(house, role, group.room) ? (
+                                  {doneFor ? (
+                                    <T en={doneFor.en} es={doneFor.es} />
+                                  ) : positionOff(house, role, group.room) ? (
                                     <T en="Not due tonight" es="Hoy no toca" />
                                   ) : (
                                     <T en="Signed" es="Firmada" />
