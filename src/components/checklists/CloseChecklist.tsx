@@ -26,6 +26,7 @@ import { noteTrouble, flushTrouble, words, type Trouble } from "@/lib/trouble";
 import { shouldCompleteOnBlur } from "@/lib/close-tick";
 import {
   nudgeHoldCheck,
+  reportAllClear,
   serverAnswered,
   serverDidNotAnswer,
   serverLooksUp,
@@ -661,7 +662,10 @@ export function CloseChecklist({
         if (res.ok) {
           serverAnswered();
           const body = (await res.json()) as { stamp?: string; held?: boolean };
+          // The same answer tells the hold check whether a hold is up, so
+          // it does not have to ask on its own while this list is in use.
           if (body.held) nudgeHoldCheck();
+          else if (body.held === false) reportAllClear();
           if (body.stamp && body.stamp !== stampRef.current) router.refresh();
         } else if (res.status === 401 || res.status === 404) {
           // Signed out, or the list was renamed or switched off. The server
