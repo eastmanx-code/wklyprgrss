@@ -1663,6 +1663,15 @@
         {
           "title": "I REORGANIZED THE PREP ROOM, WALK-IN AND DRY GOODS AREA COMPLETELY AND PREPARED FOR THE TUESDAY DELIVERIES. I DETAILED THE FLOORS, INCLUDING UNDER THE FREEZER, THE ICE MACHINES, AND ALL THE FLOOR GRATES AND DRAINS.",
           "section": "WEEKLY"
+        },
+        {
+          "title": "I CLEARED THE DEBRIS UNDER THE DOWNSTAIRS PREP WORKSTATIONS.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Under the downstairs prep workstations, floor clear"
+            }
+          ]
         }
       ]
     },

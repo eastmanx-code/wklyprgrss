@@ -197,6 +197,15 @@
         },
         {
           "title": "I DOUBLE CHECKED ALL DOORS TO ENSURE THEY ARE LOCKED. LIGHTS OFF, JUNGLE NOISES/MUSIC OFF, A/C OFF, KEYS HUNG UP."
+        },
+        {
+          "title": "I CLEANED UNDER THE BAR TOP AT THE SERVICE WELL, BARTENDER SIDE. NOTHING STICKY.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Under the bar top at the service well, bartender side, clean"
+            }
+          ]
         }
       ]
     },

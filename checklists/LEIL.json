@@ -1057,6 +1057,15 @@
               "prompt": "Any issues, low stock or handoff for the next shift"
             }
           ]
+        },
+        {
+          "title": "I WIPED THE DOWNSTAIRS BACK BAR: TOP, UNDERNEATH, FRIDGE HANDLES AND WOOD PANELS.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The downstairs back bar from the barback station across, top and fridge handles in frame"
+            }
+          ]
         }
       ]
     },
