@@ -347,6 +347,2060 @@
         { "section": "SUNDAY", "title": "Bleach cutting boards overnight.", "title_es": "Deja las tablas de cortar en cloro toda la noche.", "proof": [{ "kind": "photo", "prompt": "The cutting boards soaking in bleach" }] },
         { "section": "SUNDAY", "title": "Detail dunnage racks and equipment shelves. Remove all items, wash racks, scrub and sanitize shelves, and reorganize equipment according to storage standards.", "title_es": "Detalla las tarimas y los estantes de equipo. Saca todo, lava las tarimas, talla y sanitiza los estantes y reorganiza el equipo según los estándares.", "proof": [{ "kind": "photo", "prompt": "The dunnage racks and equipment shelves clean and organized" }] }
       ]
+    },
+    {
+      "house": "FOH",
+      "role": "Server",
+      "role_es": "Mesero",
+      "phase": "open",
+      "items": [
+        {
+          "title": "I removed the outside cover from tables 11-14, pulled the tables forward and brought the stools to their spots at the bar.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Tables 11-14 uncovered and pulled forward, stools at the bar"
+            }
+          ]
+        },
+        {
+          "title": "I arranged the stools on the veranda and at bar 7-10.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The veranda and bar 7-10 with every stool in place"
+            }
+          ]
+        },
+        {
+          "title": "I wiped down every table, chair and banquette, top to bottom.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The dining room wiped down, tables and banquettes in frame"
+            }
+          ]
+        },
+        {
+          "title": "I polished all the lazy susans.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The polished lazy susans, no smudges"
+            }
+          ]
+        },
+        {
+          "title": "First batch of coffee brewed by 7:45am, with three more filters of grounds set up and ready to brew.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The brewed coffee and the three filters ready to go"
+            }
+          ]
+        },
+        {
+          "title": "I placed clean trays with mats at the bar pass, the cafe pass and the main server station.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "A clean tray with a mat at each pass"
+            }
+          ]
+        },
+        {
+          "title": "I unwrapped and filled every water decanter.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "All the water decanters full"
+            }
+          ]
+        },
+        {
+          "title": "The Ripple machine is on and set up with tongs and a plate to rest them on.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The Ripple machine on, tongs on their plate"
+            }
+          ]
+        },
+        {
+          "title": "I tested every Toast handheld with all three printers: bar, cafe and kitchen."
+        },
+        {
+          "title": "I filled the ice chest and set up the first tray of waters.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The full ice chest and the first tray of waters"
+            }
+          ]
+        },
+        {
+          "title": "I filled eight creamers with half-and-half and set them on share plates."
+        },
+        {
+          "title": "The main server station is stocked: ketchup, jam, spoons, hot and cold to-go cups and lids, straws, pens, sugar, stevia and hand towels.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The stocked main server station"
+            }
+          ]
+        },
+        {
+          "title": "I preset silverware on the tables and set up a rolling station in the back credenza.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Preset tables and the rolling station in the back credenza"
+            }
+          ]
+        },
+        {
+          "title": "I checked both bathrooms: clean, stocked, nothing out of place.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Each bathroom, sink and floor in frame"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Server",
+      "role_es": "Mesero",
+      "phase": "close",
+      "items": [
+        {
+          "section": "OPENER",
+          "title": "I sorted and rolled silverware for 30 minutes.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The rolled silverware"
+            }
+          ]
+        },
+        {
+          "section": "OPENER",
+          "title": "I brought ketchup up from storage and stocked two trays."
+        },
+        {
+          "section": "OPENER",
+          "title": "My money is counted and my checkout slip is filled out."
+        },
+        {
+          "section": "OPENER",
+          "title": "I did a final hand at every pass and checked out with the MOD."
+        },
+        {
+          "section": "8 AM",
+          "title": "I refilled and wiped down the water decanters, sent the empties through bar dish and covered them. The counter underneath is clean.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The covered decanters on a clean counter"
+            }
+          ]
+        },
+        {
+          "section": "8 AM",
+          "title": "I ran the mats through dish and flipped them on the tables to dry."
+        },
+        {
+          "section": "8 AM",
+          "title": "I broke down the Ripple station, wiped down the machine and ran its mats through dish.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The Ripple machine wiped down and broken down"
+            }
+          ]
+        },
+        {
+          "section": "8 AM",
+          "title": "I restocked register paper, pens, server cups and check presenters at the server stations."
+        },
+        {
+          "section": "8 AM",
+          "title": "I restocked plates and hot sauce, threw away trash and wiped down the front server station.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The front server station wiped and stocked"
+            }
+          ]
+        },
+        {
+          "section": "8 AM",
+          "title": "I stocked half-and-half, almond and oat milk."
+        },
+        {
+          "section": "8 AM",
+          "title": "Main server station: I burned the ice, washed the water pitchers, wiped it down and replaced the towels.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The main server station, ice burned and towels fresh"
+            }
+          ]
+        },
+        {
+          "section": "8 AM",
+          "title": "I put back the water cups, coffee mugs and creamers."
+        },
+        {
+          "section": "8 AM",
+          "title": "I checked if prep needs coffee, sent the coffee gear to wash, refilled beans and filters and wiped down the coffee machine.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The coffee machine wiped down, beans and filters full"
+            }
+          ]
+        },
+        {
+          "section": "8 AM",
+          "title": "I restocked water cups, ramekins and salt and pepper."
+        },
+        {
+          "section": "8 AM",
+          "title": "I threw away the trash."
+        },
+        {
+          "section": "8 AM",
+          "title": "I asked dish to run the last of the silverware, and sorted it."
+        },
+        {
+          "section": "8 AM",
+          "title": "I put the polished spoons and knives in their homes."
+        },
+        {
+          "section": "8 AM",
+          "title": "I put the silverware sorters back in the kitchen and wiped down the counters we rolled on."
+        },
+        {
+          "section": "8 AM",
+          "title": "I set the leftover polished silverware and open linens in the back credenza.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The back credenza with silverware and linens set"
+            }
+          ]
+        },
+        {
+          "section": "8 AM",
+          "title": "I collected every towel used for cleaning and put them in the right bins."
+        },
+        {
+          "section": "8 AM",
+          "title": "I checked out with the MOD."
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Server weekly",
+      "role_es": "Mesero semanal",
+      "phase": "mid",
+      "items": [
+        {
+          "section": "MONDAY",
+          "title": "I pulled out the back credenza and cleaned and dusted behind it.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Behind the back credenza, floor and wall clean"
+            }
+          ]
+        },
+        {
+          "section": "TUESDAY",
+          "title": "I pulled out the server lowboy, cleaned behind it and cleaned the inside bottom.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Behind and inside the server lowboy, clean"
+            }
+          ]
+        },
+        {
+          "section": "TUESDAY",
+          "title": "I sanitized and refilled every decanter.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The sanitized, full decanters"
+            }
+          ]
+        },
+        {
+          "section": "WEDNESDAY",
+          "title": "I dusted all the wood paneling in the back room.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The back room paneling, dust free"
+            }
+          ]
+        },
+        {
+          "section": "WEDNESDAY",
+          "title": "I deep cleaned the coffee creamer cups.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The clean creamer cups"
+            }
+          ]
+        },
+        {
+          "section": "THURSDAY",
+          "title": "Main server station: cabinets cleaned and organized, trash area wiped down, ceiling to floor wipe down.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The main server station cabinets open, clean and organized"
+            }
+          ]
+        },
+        {
+          "section": "FRIDAY",
+          "title": "I deep cleaned the coffee machine.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The deep cleaned coffee machine"
+            }
+          ]
+        },
+        {
+          "section": "SATURDAY",
+          "title": "I dusted the fans and their bases with a microfiber.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "A fan and its base, no dust"
+            }
+          ]
+        },
+        {
+          "section": "SUNDAY",
+          "title": "I checked with the MOD for an extra project and did general dusting of the high ceilings.",
+          "proof": [
+            {
+              "kind": "note",
+              "prompt": "The project the MOD gave you"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Barista",
+      "role_es": "Barista",
+      "phase": "open",
+      "items": [
+        {
+          "section": "DRINK BUILDING STATION",
+          "title": "I checked milks, powders, syrups and hot chocolate supplies."
+        },
+        {
+          "section": "DRINK BUILDING STATION",
+          "title": "I set up the steaming pitchers."
+        },
+        {
+          "section": "DRINK BUILDING STATION",
+          "title": "I set up the wet and dry cup system for powders and mixing."
+        },
+        {
+          "section": "DRINK BUILDING STATION",
+          "title": "I set up separate towels for the knock box, the steam wand and wiping counters.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The drink building station set, towels in place"
+            }
+          ]
+        },
+        {
+          "section": "EXPEDITING STATION",
+          "title": "I put out Wu cookies, sugar cubes and lemons, with extra lemons prepped for the day."
+        },
+        {
+          "section": "EXPEDITING STATION",
+          "title": "All straws are stocked."
+        },
+        {
+          "section": "EXPEDITING STATION",
+          "title": "I filled and set up the mocha and cinnamon shaker tins.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The expediting station stocked and set"
+            }
+          ]
+        },
+        {
+          "title": "I filled the ice bin."
+        },
+        {
+          "title": "I set up beans in the grinders."
+        },
+        {
+          "title": "I made whipped cream, regular and Irish."
+        },
+        {
+          "title": "I wiped and sanitized every counter.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The cafe counters wiped and clear"
+            }
+          ]
+        },
+        {
+          "title": "All equipment is working properly."
+        },
+        {
+          "title": "I checked inventory and told the MOD anything we need.",
+          "proof": [
+            {
+              "kind": "note",
+              "prompt": "Anything that needs ordering, or none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Barista",
+      "role_es": "Barista",
+      "phase": "close",
+      "items": [
+        {
+          "section": "RESTOCK",
+          "title": "I restocked all cups, lids, straws and napkins."
+        },
+        {
+          "section": "RESTOCK",
+          "title": "I cleaned and restocked the powder jar station and syrup bottles."
+        },
+        {
+          "section": "RESTOCK",
+          "title": "I wiped down every lowboy and its gaskets.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The lowboys, doors open, gaskets clean"
+            }
+          ]
+        },
+        {
+          "section": "RESTOCK",
+          "title": "I wiped down the POS screen."
+        },
+        {
+          "section": "RESTOCK",
+          "title": "Tea bags are filled."
+        },
+        {
+          "section": "RESTOCK",
+          "title": "I restocked and organized the milk fridge with only what is needed. No stuffing, FIFO.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The milk fridge, organized and not overstuffed"
+            }
+          ]
+        },
+        {
+          "section": "RESTOCK",
+          "title": "I restocked Cokes in the fridge, bringing cases up from storage when low."
+        },
+        {
+          "title": "I washed all cafe equipment: milk pitchers, whisks and powder scoops, knock box, espresso tins and pour over gear."
+        },
+        {
+          "title": "I wiped down the Seraphin pour over station, drip tray and drain with hot water."
+        },
+        {
+          "title": "I cleaned the Seraphin spray heads and brew baskets.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The clean Seraphin spray heads and brew baskets"
+            }
+          ]
+        },
+        {
+          "title": "I wiped and sanitized every station counter and cabinet door: cold brew, expo, espresso machine, powder and syrup, coffee cocktail.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The cafe counters and cabinet doors clean"
+            }
+          ]
+        },
+        {
+          "title": "I wiped down the espresso and pour over grinders."
+        },
+        {
+          "title": "I cleaned the espresso machine, backflush and soak included.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The cleaned espresso machine"
+            }
+          ]
+        },
+        {
+          "title": "I turned off the scale, wiped it down and plugged it in to charge."
+        },
+        {
+          "title": "I wiped down every ledge and removed all coffee debris."
+        },
+        {
+          "title": "I cleaned every mirror and all glass within reach.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The cafe mirrors and glass, no smudges"
+            }
+          ]
+        },
+        {
+          "title": "I emptied every trash bin and replaced the liners."
+        },
+        {
+          "title": "I broke down boxes and cleared anything unneeded from behind the cafe.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Behind the cafe, clear"
+            }
+          ]
+        },
+        {
+          "title": "I checked inventory and told the MOD anything we need.",
+          "proof": [
+            {
+              "kind": "note",
+              "prompt": "Anything that needs ordering, or none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Barista weekly",
+      "role_es": "Barista semanal",
+      "phase": "mid",
+      "items": [
+        {
+          "section": "MONDAY",
+          "title": "I dusted the shelves.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The cafe shelves, dust free"
+            }
+          ]
+        },
+        {
+          "section": "MONDAY",
+          "days": [
+            "MONDAY",
+            "TUESDAY"
+          ],
+          "title": "I cleaned the mirrors.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The cafe mirrors, no smudges"
+            }
+          ]
+        },
+        {
+          "section": "TUESDAY",
+          "title": "I broke down the slushie machine and cleaned the inside.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The slushie machine broken down and clean"
+            }
+          ]
+        },
+        {
+          "section": "TUESDAY",
+          "title": "I cleaned the wall at the entrance to the cafe.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The cafe entrance wall, clean"
+            }
+          ]
+        },
+        {
+          "section": "WEDNESDAY",
+          "title": "I cleaned inside the milk fridge and its gaskets.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Inside the milk fridge, gaskets clean"
+            }
+          ]
+        },
+        {
+          "section": "WEDNESDAY",
+          "title": "I sent the racks through dish."
+        },
+        {
+          "section": "THURSDAY",
+          "title": "I swept and wiped behind the fridges.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Behind the fridges, swept and wiped"
+            }
+          ]
+        },
+        {
+          "section": "THURSDAY",
+          "title": "I cleaned and vacuumed the grinders.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The clean grinders"
+            }
+          ]
+        },
+        {
+          "section": "FRIDAY",
+          "title": "I gently dusted the eye with the duster and removed as much dust as I could.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The eye, dusted"
+            }
+          ]
+        },
+        {
+          "section": "FRIDAY",
+          "title": "I cleaned and organized the cabinets.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The cabinets open, clean and organized"
+            }
+          ]
+        },
+        {
+          "section": "SATURDAY",
+          "title": "I cleaned the inside of the merch case and reset it top to bottom, mirror below included.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The merch case reset, mirror below clean"
+            }
+          ]
+        },
+        {
+          "section": "SUNDAY",
+          "title": "I cleaned under the fridges.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Under the fridges, clean floor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Busser",
+      "role_es": "Ayudante de mesero",
+      "phase": "open",
+      "items": [
+        {
+          "title": "I wiped down the window and door to the dish area."
+        },
+        {
+          "title": "I cleaned the vending machine glass.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The vending machine, glass clean"
+            }
+          ]
+        },
+        {
+          "title": "I put away any boxes or packages on the floor."
+        },
+        {
+          "title": "Restrooms stocked with full soap, and mirrors spot cleaned at 10am, 11am, 12pm and 1pm.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "A restroom mirror and full soap dispenser"
+            }
+          ]
+        },
+        {
+          "title": "I filled spray bottles with sanitizer and set up towels and microfibers under the server station: 80 white, 8 green.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The towels and microfibers set under the server station"
+            }
+          ]
+        },
+        {
+          "title": "I set up the syrup station with at least 2 backup bottles for service.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The syrup station with backups"
+            }
+          ]
+        },
+        {
+          "title": "I set up the mat next to the dump sink."
+        },
+        {
+          "title": "I grabbed extra white and yellow towel bundles for the staff, and 3 black mats for the bar."
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Busser",
+      "role_es": "Ayudante de mesero",
+      "phase": "mid",
+      "items": [
+        {
+          "section": "OPENER",
+          "title": "I restocked all 5 to-go stations with to-go bottoms, lids and bags: front, middle and back credenzas, under expo and the bar to-go area.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "A stocked to-go station"
+            }
+          ]
+        },
+        {
+          "section": "OPENER",
+          "title": "I restocked the back credenza with cleaning supplies, toilet paper (32 rolls) and linen-likes (8 sleeves), with extra stock on the right side for the final bathroom check.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The back credenza stocked"
+            }
+          ]
+        },
+        {
+          "section": "OPENER",
+          "title": "I did a bathroom check and wiped down all the high chairs."
+        },
+        {
+          "section": "OPENER",
+          "title": "There are enough folded towels for the last push of service."
+        },
+        {
+          "section": "MID",
+          "title": "I wiped down the doors and top of the lowboy in the dish pit and detailed the hand sink.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The dish pit hand sink, detailed"
+            }
+          ]
+        },
+        {
+          "section": "MID",
+          "title": "I wiped down the wall behind the linen bags and the main trash can."
+        },
+        {
+          "section": "MID",
+          "title": "I swept the stairs and landing, checked the downstairs planters for trash and cleaned the stair glass heading down.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The stairs and landing swept, glass clean"
+            }
+          ]
+        },
+        {
+          "section": "MID",
+          "title": "I helped the closer clear and wipe dirty tables before checking out."
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Food runner",
+      "role_es": "Corredor",
+      "phase": "mid",
+      "items": [
+        {
+          "title": "I restocked the expo to-go stations with 2 oz portion cups, at least 5 waffle boxes and pow pow.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The expo to-go station stocked"
+            }
+          ]
+        },
+        {
+          "title": "I cleaned the windows above the server station, cafe side too.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The windows above the server station, clean"
+            }
+          ]
+        },
+        {
+          "title": "I started emptying the excess syrup from the dispenser and syrup containers into a cambro."
+        },
+        {
+          "title": "I cut the papers that live on expo."
+        },
+        {
+          "title": "I detailed the wood around the cafe pass.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The wood around the cafe pass, detailed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Busser",
+      "role_es": "Ayudante de mesero",
+      "phase": "close",
+      "items": [
+        {
+          "title": "I cleared and wiped every table, surface, metal frame, suede, lazy susan and the door into the back dining room.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The dining room cleared and wiped"
+            }
+          ]
+        },
+        {
+          "title": "I finished emptying the excess syrup from the dispenser and containers into a cambro."
+        },
+        {
+          "title": "Once everyone left, I spot swept the floor and checked the stairs and landing, with extra attention to tables 31-32 and under tables 11-19.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Under tables 11-19, floor clean"
+            }
+          ]
+        },
+        {
+          "title": "I placed the barstools against tables 11-14 and covered 11-14 with the black tarp.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Tables 11-14 covered, stools against them"
+            }
+          ]
+        },
+        {
+          "title": "I closed the umbrellas, unless rain is in the forecast."
+        },
+        {
+          "title": "I dumped every sanitizer spray bottle and put all used towels in the soiled linen bag."
+        },
+        {
+          "title": "I brought all remaining soiled linen downstairs and left one open linen bag set up for the prep team."
+        },
+        {
+          "title": "Final bathroom check: each bathroom has 4 extra unopened rolls, plenty of hand towels, a full soap dispenser and an empty trash bin.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Each bathroom stocked, extra rolls in frame"
+            }
+          ]
+        },
+        {
+          "title": "I checked out with the MOD before clocking out."
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Busser weekly",
+      "role_es": "Ayudante semanal",
+      "phase": "mid",
+      "items": [
+        {
+          "section": "MONDAY",
+          "title": "I put away the IFS order. AM task."
+        },
+        {
+          "section": "MONDAY",
+          "days": [
+            "MONDAY",
+            "TUESDAY"
+          ],
+          "title": "I detailed the far bathroom mirrors.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The far bathroom mirrors, no smudges"
+            }
+          ]
+        },
+        {
+          "section": "TUESDAY",
+          "title": "I cleaned and organized the to-go area.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The to-go area organized"
+            }
+          ]
+        },
+        {
+          "section": "TUESDAY",
+          "title": "I vacuumed booths 21-24 and 29.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Booths 21-24 and 29, vacuumed"
+            }
+          ]
+        },
+        {
+          "section": "WEDNESDAY",
+          "title": "I dusted the vents in the bathroom hallway and bathrooms.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "A dusted vent"
+            }
+          ]
+        },
+        {
+          "section": "WEDNESDAY",
+          "title": "Egg pillar detailed, with extra attention to the top of the egg and the arrow.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The top of the egg and the arrow, clean"
+            }
+          ]
+        },
+        {
+          "section": "WEDNESDAY",
+          "title": "I vacuumed booths 15-19.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Booths 15-19, vacuumed"
+            }
+          ]
+        },
+        {
+          "section": "THURSDAY",
+          "title": "I cleaned the booth balls on 11-19.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The booth balls on 11-19"
+            }
+          ]
+        },
+        {
+          "section": "THURSDAY",
+          "title": "I cleaned the booth balls on 21-29.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The booth balls on 21-29"
+            }
+          ]
+        },
+        {
+          "section": "THURSDAY",
+          "title": "I vacuumed booths 11-14.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Booths 11-14, vacuumed"
+            }
+          ]
+        },
+        {
+          "section": "FRIDAY",
+          "title": "I dusted the palm tree fans and the ceiling around them.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The palm tree fans, no dust"
+            }
+          ]
+        },
+        {
+          "section": "FRIDAY",
+          "title": "I vacuumed booths 25-28.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Booths 25-28, vacuumed"
+            }
+          ]
+        },
+        {
+          "section": "SATURDAY",
+          "title": "Ice machine detailed: filters washed, inside wiped.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Inside the ice machine and the washed filters"
+            }
+          ]
+        },
+        {
+          "section": "SUNDAY",
+          "title": "Vending machine detailed: top, bottom and everything under it.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Under and on top of the vending machine, clean"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Host",
+      "role_es": "Anfitrión",
+      "phase": "open",
+      "items": [
+        {
+          "title": "I reviewed special events and reservations with the MOD and chefs."
+        },
+        {
+          "title": "I cleaned the glass and the ledge coming up the stairs.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The stair glass and ledge, clean"
+            }
+          ]
+        },
+        {
+          "title": "I set up the veranda and cleaned its glass and door.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The veranda set, glass and door clean"
+            }
+          ]
+        },
+        {
+          "title": "I swept the stairs and landing and checked the planters for trash.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The stairs and landing swept"
+            }
+          ]
+        },
+        {
+          "title": "I double checked the menus, wiping down or tossing any heavily soiled or worn ones.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Every soiled menu you pulled, laid out together"
+            }
+          ]
+        },
+        {
+          "title": "I set out the hot sauces through the restaurant."
+        },
+        {
+          "title": "I shared the cover goals and 86 list with the team.",
+          "proof": [
+            {
+              "kind": "note",
+              "prompt": "Cover goal and the 86 list"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Host",
+      "role_es": "Anfitrión",
+      "phase": "close",
+      "items": [
+        {
+          "title": "I collected the menus, wiping down or tossing any heavily soiled or worn ones.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Every soiled menu you pulled, laid out together"
+            }
+          ]
+        },
+        {
+          "title": "I married and cleaned every hot sauce and refrigerated the red sauces: front server station, main server station, back credenza and behind the bar."
+        },
+        {
+          "title": "I replaced soiled drink menus on the menu holders and replaced any missing screws."
+        },
+        {
+          "title": "I detailed the front entrance: door glass, surrounding metal, umbrella and stanchion bases.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The front entrance, door glass clean"
+            }
+          ]
+        },
+        {
+          "title": "I checked messages and returned calls, or took messages for the MOD.",
+          "proof": [
+            {
+              "kind": "note",
+              "prompt": "Any message the MOD needs to follow up on, or none"
+            }
+          ]
+        },
+        {
+          "title": "I logged lost and found items with the date in the iPad.",
+          "proof": [
+            {
+              "kind": "note",
+              "prompt": "Items logged tonight, or none"
+            }
+          ]
+        },
+        {
+          "title": "I returned the iPads and phones to their chargers, closed all apps and cleaned the screens.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Every iPad and phone on its charger"
+            }
+          ]
+        },
+        {
+          "title": "I brought the veranda stools inside and wiped down the umbrella and stanchion bases.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The veranda cleared, stools inside"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Host weekly",
+      "role_es": "Anfitrión semanal",
+      "phase": "mid",
+      "items": [
+        {
+          "section": "MONDAY",
+          "title": "I dusted every lamp in the front room and the light palm fixtures.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The front room lamps, dust free"
+            }
+          ]
+        },
+        {
+          "section": "MONDAY",
+          "title": "I dusted the wooden booths and the ledge above 31-32.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The ledge above 31-32, dust free"
+            }
+          ]
+        },
+        {
+          "section": "TUESDAY",
+          "title": "I checked the lost and found log and tossed anything older than 2 weeks."
+        },
+        {
+          "section": "TUESDAY",
+          "title": "I cleaned the outside of the pastry case and removed fingerprints from the mirrors.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The pastry case and mirrors, no prints"
+            }
+          ]
+        },
+        {
+          "section": "WEDNESDAY",
+          "title": "I dusted the elevator entrance.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The elevator entrance, dust free"
+            }
+          ]
+        },
+        {
+          "section": "WEDNESDAY",
+          "title": "I wiped both bathroom doors."
+        },
+        {
+          "section": "THURSDAY",
+          "title": "I cleaned and polished the metal on the outside 50s.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The polished metal on the outside 50s"
+            }
+          ]
+        },
+        {
+          "section": "SATURDAY",
+          "title": "I polished the copper pillars and removed smudges and handprints.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The copper pillars, no handprints"
+            }
+          ]
+        },
+        {
+          "section": "SUNDAY",
+          "title": "I detailed the first bathroom mirrors.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The first bathroom mirrors, no smudges"
+            }
+          ]
+        },
+        {
+          "section": "SUNDAY",
+          "title": "I checked with the MOD for an extra project.",
+          "proof": [
+            {
+              "kind": "note",
+              "prompt": "The project the MOD gave you"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Money closer",
+      "role_es": "Cierre de caja",
+      "phase": "close",
+      "items": [
+        {
+          "title": "From the mode screen, select Close Out Day and print the report from the top right."
+        },
+        {
+          "title": "I pulled the Expected Deposit amount from the drawer and set it aside.",
+          "proof": [
+            {
+              "kind": "note",
+              "prompt": "The expected deposit"
+            }
+          ]
+        },
+        {
+          "title": "I organized the cash tips, traded them for large bills from the drawer, noted the amount and set it aside.",
+          "proof": [
+            {
+              "kind": "note",
+              "prompt": "Cash tips"
+            }
+          ]
+        },
+        {
+          "title": "On the cash drawer screen, I clicked the gray box with the new total and hit Close Drawer."
+        },
+        {
+          "title": "I counted the drawer to $300 and balanced any difference from the expected deposit pile, noted on the printed report.",
+          "proof": [
+            {
+              "kind": "note",
+              "prompt": "Any difference you balanced, or none"
+            }
+          ]
+        },
+        {
+          "title": "I put the expected deposit inside the folded report and the cash tips outside, rubber banded together, under the drawer.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The bundle: deposit inside the report, tips outside, banded"
+            }
+          ]
+        },
+        {
+          "title": "I took a genuine look around and left the space the way I'd want to find it.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The front of house as you're leaving it"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "house": "HOH",
+      "role": "BOH weekly",
+      "role_es": "Cocina semanal",
+      "phase": "mid",
+      "items": [
+        {
+          "section": "MONDAY",
+          "title": "Clean and organize the mop sink and the extra to-go storage area.",
+          "title_es": "Limpia y organiza el área del trapeador y la bodega extra de para llevar.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The mop sink and to-go storage, organized"
+            }
+          ]
+        },
+        {
+          "section": "MONDAY",
+          "days": [
+            "MONDAY",
+            "TUESDAY"
+          ],
+          "title": "Detail all bathroom mirrors.",
+          "title_es": "Limpia a detalle todos los espejos de los baños.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The bathroom mirrors, no smudges"
+            }
+          ]
+        },
+        {
+          "section": "MONDAY",
+          "days": [
+            "MONDAY",
+            "WEDNESDAY"
+          ],
+          "title": "Vacuum and detail the front room booths 31-36.",
+          "title_es": "Aspira y limpia a detalle los gabinetes 31-36 del salón del frente.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Booths 31-36, vacuumed"
+            }
+          ]
+        },
+        {
+          "section": "TUESDAY",
+          "title": "Wipe down the table bases and remove the dirt.",
+          "title_es": "Limpia las bases de las mesas y quita la tierra.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "A table base, clean"
+            }
+          ]
+        },
+        {
+          "section": "TUESDAY",
+          "title": "Clean the outside of the pastry case.",
+          "title_es": "Limpia el exterior de la vitrina de pan.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The pastry case, clean outside"
+            }
+          ]
+        },
+        {
+          "section": "TUESDAY",
+          "title": "Vacuum booths 21-29.",
+          "title_es": "Aspira los gabinetes 21-29.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Booths 21-29, vacuumed"
+            }
+          ]
+        },
+        {
+          "section": "TUESDAY",
+          "title": "Wipe the bathroom doors.",
+          "title_es": "Limpia las puertas de los baños."
+        },
+        {
+          "section": "WEDNESDAY",
+          "title": "Dust the star.",
+          "title_es": "Sacude la estrella.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The star, dust free"
+            }
+          ]
+        },
+        {
+          "section": "WEDNESDAY",
+          "title": "Detail the egg pillar, with extra attention to the top of the egg and the arrow.",
+          "title_es": "Limpia a detalle el pilar del huevo, sobre todo la parte de arriba y la flecha.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The top of the egg and the arrow, clean"
+            }
+          ]
+        },
+        {
+          "section": "WEDNESDAY",
+          "title": "Vacuum booths 15-19.",
+          "title_es": "Aspira los gabinetes 15-19.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Booths 15-19, vacuumed"
+            }
+          ]
+        },
+        {
+          "section": "THURSDAY",
+          "title": "Clean the booth balls on 11-19.",
+          "title_es": "Limpia las bolas de los gabinetes 11-19.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The booth balls on 11-19"
+            }
+          ]
+        },
+        {
+          "section": "THURSDAY",
+          "title": "Clean the booth balls on 21-29.",
+          "title_es": "Limpia las bolas de los gabinetes 21-29.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The booth balls on 21-29"
+            }
+          ]
+        },
+        {
+          "section": "THURSDAY",
+          "title": "Vacuum booths 11-14.",
+          "title_es": "Aspira los gabinetes 11-14.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Booths 11-14, vacuumed"
+            }
+          ]
+        },
+        {
+          "section": "FRIDAY",
+          "title": "Dust the palm tree fans and the ceiling around them.",
+          "title_es": "Sacude los ventiladores de palmera y el techo alrededor.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The palm tree fans, no dust"
+            }
+          ]
+        },
+        {
+          "section": "FRIDAY",
+          "title": "Dust every planter and light fixture.",
+          "title_es": "Sacude todas las macetas y lámparas.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The planters and light fixtures, dust free"
+            }
+          ]
+        },
+        {
+          "section": "FRIDAY",
+          "title": "Wipe the wood and marble paneling in the front and back rooms.",
+          "title_es": "Limpia los paneles de madera y mármol del salón del frente y de atrás.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The paneling, clean"
+            }
+          ]
+        },
+        {
+          "section": "SATURDAY",
+          "title": "Detail the ice machine: wash the filters and wipe the inside.",
+          "title_es": "Limpia a detalle la máquina de hielo: lava los filtros y limpia por dentro.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Inside the ice machine and the washed filters"
+            }
+          ]
+        },
+        {
+          "section": "SATURDAY",
+          "title": "Liquor display shelves above the front room POS: pull everything, dust the shelves and polish the mirrors.",
+          "title_es": "Repisas de licor arriba del POS del frente: baja todo, sacude las repisas y pule los espejos.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The liquor shelves dusted, mirrors polished"
+            }
+          ]
+        },
+        {
+          "section": "SUNDAY",
+          "title": "Detail the vending machine: top, bottom and everything under it.",
+          "title_es": "Limpia a detalle la máquina expendedora: arriba, abajo y debajo.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Under and on top of the vending machine, clean"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Bartender",
+      "role_es": "Bartender",
+      "phase": "open",
+      "items": [
+        {
+          "section": "PRE-OPEN",
+          "title": "I clocked in, opened the arch windows, checked the iPad and Toast handhelds are 100% charged and turned on all the bar lighting."
+        },
+        {
+          "section": "PRE-OPEN",
+          "title": "I read the MG Bar Chat for updates: prep needs, schedule changes and expected deliveries."
+        },
+        {
+          "section": "PRE-OPEN",
+          "title": "I checked the produce delivery against the invoice, organized it FIFO, filed the invoice on the bar clipboard and noted anything missing.",
+          "proof": [
+            {
+              "kind": "note",
+              "prompt": "Anything missing from the delivery, or none"
+            }
+          ]
+        },
+        {
+          "section": "POS SET UP",
+          "title": "The bar drawer has its bank and is clocked in on every device. The MOD has 86'd items set and low stock counts in. Pens, check presenters, backup receipt paper and the drink menu holder are at both POS."
+        },
+        {
+          "section": "WELLS + SERVICE PICKUP",
+          "title": "I set up the number of wells the schedule calls for, 100% to schematic: pour spouts, syrup racks, garnish, bitters, pump n grinds, glitter. Beer taps ready, rim jobs set with Tajin, salt, sugar and half a grapefruit. One microfiber at each well.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Each well set to schematic"
+            }
+          ]
+        },
+        {
+          "section": "WELLS + SERVICE PICKUP",
+          "title": "The drink service pickup station is set to schematic, 100%.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The service pickup station set"
+            }
+          ]
+        },
+        {
+          "section": "WELLS + SERVICE PICKUP",
+          "title": "The server station is fully stocked to schematic: share plates, forks, steak knives, to-go ramekins. The to-go area is fully stocked: lids, cups, boxes, bags.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The server station and to-go area stocked"
+            }
+          ]
+        },
+        {
+          "section": "WELLS + SERVICE PICKUP",
+          "title": "The dishwasher is set up and filled, chemicals not empty. White and green rags stocked and folded in the plexis. Two microfibers at the clean dish area."
+        },
+        {
+          "section": "WELLS + SERVICE PICKUP",
+          "title": "Before service I asked the chef on duty for mini pancakes so we have the Bananas Foster garnish."
+        },
+        {
+          "section": "SHIFT END",
+          "title": "I reported low, broken or missing tools in the Fab 7 chat: garnish cups, picks, yarai, cleaning supplies, pour spouts, caps and batch bottles.",
+          "proof": [
+            {
+              "kind": "note",
+              "prompt": "What you reported, or none"
+            }
+          ]
+        },
+        {
+          "section": "SHIFT END",
+          "title": "I filled the batch bottles that needed it and topped off the cava in the lowboy."
+        },
+        {
+          "section": "SHIFT END",
+          "title": "I stocked accessories: salt and pepper, to-go boxes, cups, lids, backup silverware, gold ceramics, share plates and white CH napkins."
+        },
+        {
+          "section": "SHIFT END",
+          "title": "I took out the trash and recycling."
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Bartender",
+      "role_es": "Bartender",
+      "phase": "close",
+      "items": [
+        {
+          "section": "PRE-CLOSE",
+          "title": "I topped off the slushie machine and flagged it if there is no backup slushie in the walk-in, so it gets on the prep list."
+        },
+        {
+          "section": "PRE-CLOSE",
+          "title": "I filled the empty bottles in the crate, high use items first."
+        },
+        {
+          "section": "PRE-CLOSE",
+          "title": "I broke down and cleaned the second well, the Hamilton included, washed every tool and tin and reset it for tomorrow.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The second well reset, nothing sticky"
+            }
+          ]
+        },
+        {
+          "section": "PRE-CLOSE",
+          "title": "I wiped down every cabinet and lowboy from B6 to B18: handles not sticky, gaskets clear. Cutting board cleaned and reset, knife present."
+        },
+        {
+          "section": "PRE-CLOSE",
+          "title": "I restocked the champagne lowboy and the fruit bowl, full and pretty.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The champagne lowboy and the fruit bowl"
+            }
+          ]
+        },
+        {
+          "section": "PRE-CLOSE",
+          "title": "The to-go area and accessories are stocked to schematic, and the straw and drink napkin containers are full and neat in the stainless cabinet."
+        },
+        {
+          "section": "LAST CALL",
+          "title": "I checked with every guest at last call and sent the last call ticket to the kitchen."
+        },
+        {
+          "section": "LIQUOR",
+          "title": "I unpacked and stocked today's liquor delivery. First pour cabinet stocked to schematic, excess above 31-32, bottles dusted, no extra cases behind the cafe.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The cafe stock and the shelf above 31-32"
+            }
+          ]
+        },
+        {
+          "section": "THE CLEAN UP",
+          "title": "I cleaned left to right, top to bottom: server pickup station cleared and sanitized, service well cleaned, drip tray pulled and wiped, well top brushed, drink mixer clip in sanitizer and the Hamilton free of buildup.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The service well and pickup station, clean"
+            }
+          ]
+        },
+        {
+          "section": "THE CLEAN UP",
+          "title": "I saved the good fruit in delis in the garnish section of the fridge, FIFO, and sent the garnish cups through dish and reset them."
+        },
+        {
+          "section": "THE CLEAN UP",
+          "title": "Beer tap area cleaned: lowboy gaskets, doors and hinges. Taps free of rust buildup. Salt, sugar and Tajin saved or dumped if clumpy. See-through two-door lowboy wiped inside and stocked with NA Aplos Ume, Dei Soi Golden Hour, elderflower tonic and NA beer.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The beer taps and the stocked two-door lowboy"
+            }
+          ]
+        },
+        {
+          "section": "THE CLEAN UP",
+          "title": "The POS area by the boobie bowl is wiped down, hand sink and backsplash included. Sink shiny, no rust, no fruit or celery debris.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The hand sink and backsplash by the boobie bowl"
+            }
+          ]
+        },
+        {
+          "section": "THE CLEAN UP",
+          "title": "I ran the ice shaver drip tray and bucket through dish and wiped down the ice shaver, the counter and the wooden ledges."
+        },
+        {
+          "section": "THE CLEAN UP",
+          "title": "I ran the mats and cutting board from the lowboy through dish and wiped the area top to bottom, gasket crevices, hinges and door included."
+        },
+        {
+          "section": "THE CLEAN UP",
+          "title": "I wiped down every bottle in the well and refrigerated the batch bottles in their lowboys to set up."
+        },
+        {
+          "section": "FINAL CLOSE",
+          "title": "Bar lamps and heaters off. Every device wiped with screen cleaner and charging."
+        },
+        {
+          "section": "FINAL CLOSE",
+          "title": "I stocked straws, MG flags and bev napkins on the bar top, then wiped the bar top. Nothing sticky.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The bar top, wiped and set"
+            }
+          ]
+        },
+        {
+          "section": "FINAL CLOSE",
+          "title": "Bar server station reset to schematic and fully stocked, 10-12 water containers full behind the bar, fruit bowl stocked. Every surface clean.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The bar server station reset"
+            }
+          ]
+        },
+        {
+          "section": "FINAL CLOSE",
+          "title": "I locked the front door, closed the windows and posted any 86'd items in the bar chat."
+        },
+        {
+          "section": "FINAL CLOSE",
+          "title": "I entered the remaining credit card tips, pulled the shift review, counted the drawer and handed the cash to the MOD."
+        },
+        {
+          "section": "FINAL CLOSE",
+          "title": "I checked in with the barback and the MOD before clocking out."
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Barback",
+      "role_es": "Barback",
+      "phase": "close",
+      "items": [
+        {
+          "section": "BAR STOCK",
+          "title": "No empty bottles left in the BOH or crate that can be refilled. New batch made to refill empty batch bottles."
+        },
+        {
+          "section": "BAR STOCK",
+          "title": "Batch container cabinet wiped down and stocked to pars and labels, per the schematic.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The batch cabinet stocked to par"
+            }
+          ]
+        },
+        {
+          "section": "BAR STOCK",
+          "title": "Pickle jars ready for tomorrow. If there are none in house, I told the lead to order."
+        },
+        {
+          "section": "CLOSE CLEAN",
+          "title": "Dump sink and backsplash tile wiped down, strainer sprayed in BOH and run through dish. Dump buckets and strainers washed. Bar swept under fridges and wells, both floor drains cleaned, no standing water. Dishwasher drained, trap rinsed. Dirty towels in the linen bags.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The dump sink and the swept bar floor"
+            }
+          ]
+        },
+        {
+          "section": "CLOSE CLEAN",
+          "title": "After noting prep needs, I emptied and wiped down the bar BOH lowboy. Gaskets clean, nothing sticky.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The bar BOH lowboy open, gaskets clean"
+            }
+          ]
+        },
+        {
+          "section": "CLOSE CLEAN",
+          "title": "Dishwasher area wiped top to bottom: bottle cabinet, POS glassware area, backsplash tile, pebble ice machine, underside of the stainless and counters. Nothing sticky.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The dishwasher area, clean"
+            }
+          ]
+        },
+        {
+          "section": "CLOSE CLEAN",
+          "title": "I pulled the chemicals and bottle cap containers and cleaned the shelves under the dishwasher. No buildup, rust remover where needed."
+        },
+        {
+          "section": "CLOSE CLEAN",
+          "title": "Trash cans rinsed at the mop sink, wiped down and brought back up to dry."
+        },
+        {
+          "section": "FINAL",
+          "title": "I posted what the next shift needs in the bar chat: urgent 911 batches, 86'd items, and any chemical below 25%.",
+          "proof": [
+            {
+              "kind": "note",
+              "prompt": "What you passed on to the opener"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Bar prep",
+      "role_es": "Preparación de barra",
+      "phase": "close",
+      "items": [
+        {
+          "days": [
+            "SUNDAY",
+            "MONDAY",
+            "TUESDAY",
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY"
+          ],
+          "title": "I reviewed my prep list and set up my station."
+        },
+        {
+          "days": [
+            "SUNDAY",
+            "MONDAY",
+            "TUESDAY",
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY"
+          ],
+          "title": "Batch bottle cabinet wiped down, no spills or stickiness. Liquor replenished and married. Nothing in it that needs refrigerating after opening: Antica, Bianco, Buffalo Cream, limoncello, Dubonnet and other fortified wines.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The batch bottle cabinet, clean and full"
+            }
+          ]
+        },
+        {
+          "days": [
+            "SUNDAY",
+            "MONDAY",
+            "TUESDAY",
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY"
+          ],
+          "title": "My work area is clean, underside of the stainless included, and reset the way the closing bar team left it."
+        },
+        {
+          "days": [
+            "SUNDAY",
+            "MONDAY",
+            "TUESDAY",
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY"
+          ],
+          "title": "Both prep item cabinets wiped inside and organized to the pictures, doors clean. I sent what needs ordering for the next prep day in chat.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Both prep cabinets open and organized"
+            }
+          ]
+        },
+        {
+          "days": [
+            "SUNDAY",
+            "MONDAY",
+            "TUESDAY",
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY"
+          ],
+          "title": "I drained the dishwasher, emptied and sprayed the trap in BOH, spot swept and took out the trash."
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Bar weekly",
+      "role_es": "Barra semanal",
+      "phase": "mid",
+      "items": [
+        {
+          "section": "TUESDAY",
+          "title": "Bar 5-6: boobie bowl emptied and run through dish, fruit rotated and looking good. Syrup lowboy emptied, wire shelves through dish, wiped top to bottom and reset, door, gaskets and hinges clean. Accessories and their mats pulled, mats through dish, ledge, backsplash, counter and cabinet doors wiped.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The boobie bowl and the accessories set back up"
+            }
+          ]
+        },
+        {
+          "section": "TUESDAY",
+          "title": "Bar 5-6: anything that needs fixing, like a ripped gasket or a fridge not working.",
+          "proof": [
+            {
+              "kind": "note",
+              "prompt": "What needs fixing, or none"
+            }
+          ]
+        },
+        {
+          "section": "TUESDAY",
+          "title": "Oven and service well: oven area cleaned, glassware cleared off the two-door lowboy and under the service well, mats through dish, under-ledge wiped, fridge pulled out and the wall behind it wiped, lowboy top wiped. Mats and glassware reset to the glassware file.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The cleaned oven and service well"
+            }
+          ]
+        },
+        {
+          "section": "TUESDAY",
+          "title": "The service well fridge is plugged in, on and working."
+        },
+        {
+          "section": "WEDNESDAY",
+          "title": "Bar 7-10: beer tap and glassware cleared, deck mats washed, stainless cleaned free of crumbs and stickiness, mats reset and glassware restocked to the station layout.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Bar 7-10 cleaned and organized"
+            }
+          ]
+        },
+        {
+          "section": "WEDNESDAY",
+          "title": "Entrance lowboy: all product out, metal shelves through dish, inside cleaned top to bottom. Shelves reset, product back per the fridge set up file, glass doors cleaned, hinges and wooden ledges wiped.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The entrance lowboy, clean and reset"
+            }
+          ]
+        },
+        {
+          "section": "FRIDAY",
+          "title": "See-through lowboy and Moët machine: product out, inside wiped with fresh sanitizer, gaskets, hinges and handles clean, glass cleaned. Moët machine restocked to capacity, bottles facing forward, token dispenser emptied.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The lowboy and Moët machine, clean and restocked"
+            }
+          ]
+        },
+        {
+          "section": "FRIDAY",
+          "title": "I tested the Moët machine with a token and told the MOD if anything is off.",
+          "proof": [
+            {
+              "kind": "note",
+              "prompt": "Working, or what is wrong"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Bar monthly",
+      "role_es": "Barra mensual",
+      "phase": "mid",
+      "items": [
+        {
+          "section": "MONTHLY",
+          "title": "Sink detail: deep cleaned the sink with a wire scrubby.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The cleaned sink"
+            }
+          ]
+        },
+        {
+          "section": "MONTHLY",
+          "title": "Pebble ice machine: emptied and powered down, inside deep cleaned, wall behind wiped, floor swept, powered back on and the display shows Ice Making Process.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The cleaned pebble ice machine"
+            }
+          ]
+        },
+        {
+          "section": "MONTHLY",
+          "title": "Service well: deep cleaned top to bottom, grate holes brushed clear of glitter and gunk, corners and floor line detailed, legs and underside wire brushed, walls behind scrubbed, floor drains cleaned and scrubbed with bleach.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The cleaned service well and drains"
+            }
+          ]
+        },
+        {
+          "section": "MONTHLY",
+          "title": "Anything on the bar that needs fixing after the monthly clean.",
+          "proof": [
+            {
+              "kind": "note",
+              "prompt": "What needs fixing, or none"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
