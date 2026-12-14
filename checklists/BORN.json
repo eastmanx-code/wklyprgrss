@@ -704,7 +704,13 @@
         {
           "section": "LATE MID · STATIONS",
           "title": "I CLEARED AND ORGANIZED THE SERVICE STATION, WIPED DOWN THE POS, CLEANED UNDER IT AND WIPED THE COUNTER.",
-          "title_es": "DESPEJÉ Y ORGANICÉ LA SERVICE STATION, LIMPIÉ EL POS, LIMPIÉ DEBAJO Y LIMPIÉ EL COUNTER."
+          "title_es": "DESPEJÉ Y ORGANICÉ LA SERVICE STATION, LIMPIÉ EL POS, LIMPIÉ DEBAJO Y LIMPIÉ EL COUNTER.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Inside the server station: doors open, shelves and cupboards cleared, wiped and organized, counter and under the POS clean"
+            }
+          ]
         },
         {
           "section": "LATE MID · STATIONS",
