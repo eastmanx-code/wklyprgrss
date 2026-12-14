@@ -407,19 +407,26 @@
           "title_es": "TRAE HIELO DEL HOOD. LLENA LA HIELERA."
         },
         {
-          "title": "PATIO FULLY SET UP, SWEPT, AND EVERY TABLE WIPED DOWN.",
-          "title_es": "PATIO LISTO, BARRIDO Y TODAS LAS MESAS LIMPIAS.",
+          "title": "PATIO FULLY SET UP: SWEPT, TABLES AND CHAIRS WIPED, CUSHIONS 1 TO 14, UMBRELLAS OPEN, PLANTERS CLEAR.",
+          "title_es": "PATIO LISTO: BARRIDO, MESAS Y SILLAS LIMPIAS, COJINES DEL 1 AL 14, SOMBRILLAS ABIERTAS, MACETAS SIN BASURA.",
           "detail": [
-            "Red bench cushions out",
-            "Umbrellas out and secured to the base",
-            "Sweep and wipe the green marble in the courtyard",
-            "Wipe down every patio table",
+            "Sweep inside and around the perimeter, including foliage stuck under the patio walls",
+            "Sanitize and wipe down every table top and chair",
+            "Red cushions out in order 1 to 14 (#1 is the end closest to the driveway next door)",
+            "Umbrellas set up and open",
+            "Check the planters for trash or debris",
             "Outdoor speaker out, plugged in, cable tucked"
           ],
           "proof": [
             {
               "kind": "photo",
-              "prompt": "The whole patio set up: floor swept, every table wiped down, cushions out, umbrellas up and secured, speaker out and plugged in"
+              "prompt": "The whole patio set: swept to the walls, tables and chairs wiped, cushions 1 to 14 in order, umbrellas open, planters clear"
+            }
+          ],
+          "reference": [
+            {
+              "caption": "Patio fully set",
+              "path": null
             }
           ]
         },
