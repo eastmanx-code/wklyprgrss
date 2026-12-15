@@ -29,8 +29,8 @@ function newPath(commitmentId: string, ext = "jpg"): string {
  * is on the commitment, the same rule the close lists live by. A photo put on
  * the wrong item can be pulled back off while the item is still open, so a
  * mistake is the manager's to fix and does not need the office. Once signed the
- * row locks; only an admin can reopen it, and a photo can be removed again once
- * it is open.
+ * name and time lock and only an admin can reopen it, but the photos can still
+ * be swapped: add the new one, then take the old one off.
  *
  * A picked photo goes to the same offline queue the nightly close lists ride,
  * so a walkthrough closed out in a basement bar survives the page being shut or
@@ -206,12 +206,36 @@ export function CommitmentActions({
   }
 
   if (signed) {
-    if (initialPhotos.length === 0 && !canReopen) return null;
     return (
       <div className="mt-3 space-y-2">
-        {/* Signed: photos are view-only, tap to enlarge, no remove. On a
-            photo-led tile the hero is drawn above, so skip them here. */}
-        {hidePhotos ? null : <PhotoGrid photos={initialPhotos} />}
+        {/* Signed: the sign-off holds, but the photos stay editable. A new
+            photo goes on, then the old one comes off with its ×; the server
+            keeps at least one on a signed item. On a photo-led tile the hero
+            is drawn above, so skip the grid here. */}
+        {hidePhotos ? null : (
+          <PhotoGrid
+            photos={initialPhotos}
+            onRemove={initialPhotos.length > 1 ? remove : undefined}
+            busy={busy}
+          />
+        )}
+        <label className="btn-ghost btn-sm inline-flex cursor-pointer items-center">
+          <input
+            ref={fileRef}
+            type="file"
+            accept="image/*"
+            multiple
+            className="sr-only"
+            onChange={pick}
+            disabled={busy}
+          />
+          {busy ? "Working…" : "Change photo"}
+        </label>
+        {!hidePhotos && initialPhotos.length > 1 ? (
+          <p className="label text-[11px]">
+            Tap × on the old one to take it off.
+          </p>
+        ) : null}
         {canReopen ? (
           <button
             type="button"

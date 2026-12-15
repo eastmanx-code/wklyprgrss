@@ -55,7 +55,7 @@ export async function sendWalkPhoto(
     const target = await walkPhotoUploadUrl(op.commitmentId, op.path);
     if (target.error) {
       // "Could not start the upload." is storage and can come back; the others
-      // (signed, not yours) will not, so those drop and this one retries.
+      // (not yours) will not, so those drop and this one retries.
       if (target.error === "Could not start the upload.") {
         throw new Error(target.error);
       }
