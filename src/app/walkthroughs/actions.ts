@@ -12,6 +12,13 @@ import { PHOTO_BUCKET, db } from "@/lib/supabase";
  * The proof is the check, the same rule the close lists live by. A commitment
  * cannot be signed without a photo behind it, and only an admin can reopen one
  * that was, in case the picture did not show what was asked.
+ *
+ * The photos themselves stay editable after the sign-off. A wrong or blurry
+ * picture is the venue's to swap without the office reopening the item, and
+ * the swap leaves the signature and its time alone, so fixing a photo never
+ * turns an on-time item late. The one floor: a signed item always keeps at
+ * least one photo, so the new one goes on before the old one comes off. Every
+ * add and removal lands in the change log.
  */
 
 export type SignState = { error: string | null; ok?: boolean };
@@ -101,7 +108,6 @@ export async function walkPhotoUploadUrl(
 ): Promise<{ error: string | null; path?: string; signedUrl?: string }> {
   const ok = await reach(commitmentId);
   if (!ok) return { error: "That commitment is not yours to sign." };
-  if (ok.signed) return { error: "That is already signed." };
 
   // The offline queue decides the path when the photo is taken and asks for a
   // URL to that exact key, so a retry re-uploads the same object rather than
@@ -155,6 +161,7 @@ export async function attachWalkPhoto(
     commitmentId,
     "photo_added",
     uploadedBy.trim() || "manager",
+    ok.signed ? "after sign-off" : undefined,
   );
   revalidatePath(`/walkthroughs/${ok.propertyId}`);
   return { error: null };
@@ -203,11 +210,12 @@ export async function signWalkCommitment(
 }
 
 /**
- * Pulls a photo back off an open commitment. The one that landed on the wrong
- * item is the manager's to fix, so this is scoped the same as the sign-off and
- * needs no admin. It refuses once the item is signed: a signed record is not
- * edited, it is reopened first and then the photo comes off while it is open.
- * The storage object is removed too, best effort, so nothing is orphaned.
+ * Pulls a photo back off a commitment. The one that landed on the wrong item,
+ * or the one that does not show the work, is the manager's to fix, so this is
+ * scoped the same as the sign-off and needs no admin. On a signed item it
+ * refuses only the last photo: the sign-off stands on a picture, so the
+ * replacement goes on first. The storage object is removed too, best effort,
+ * so nothing is orphaned.
  */
 export async function removeWalkPhoto(
   _prev: SignState,
@@ -231,7 +239,15 @@ export async function removeWalkPhoto(
   const ok = await reach(p.commitment_id);
   if (!ok) return { error: "That is not yours to change." };
   if (ok.signed) {
-    return { error: "Reopen the item first, then the photo can come off." };
+    const { count } = await db()
+      .from("walk_photos")
+      .select("id", { count: "exact", head: true })
+      .eq("commitment_id", p.commitment_id);
+    if (!count || count <= 1) {
+      return {
+        error: "Add the new photo first, then take this one off.",
+      };
+    }
   }
 
   const { error } = await db().from("walk_photos").delete().eq("id", photoId);
@@ -250,7 +266,12 @@ export async function removeWalkPhoto(
     p.commitment_id,
     "photo_removed",
     ok.isAdmin ? "admin" : "manager",
-    p.uploaded_by ? `was ${p.uploaded_by}'s photo` : undefined,
+    [
+      p.uploaded_by ? `was ${p.uploaded_by}'s photo` : null,
+      ok.signed ? "after sign-off" : null,
+    ]
+      .filter(Boolean)
+      .join(", ") || undefined,
   );
 
   revalidatePath(`/walkthroughs/${ok.propertyId}`);
