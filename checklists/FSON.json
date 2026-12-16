@@ -358,9 +358,6 @@
           "title": "TURN ON MUSIC"
         },
         {
-          "title": "IF YOU ARE USING SPOTIFY, ENSURE IT IS ON SHUFFLE, BUT NOT ON SMART SHUFFLE."
-        },
-        {
           "title": "DOUBLE CHECK: BATHROOM AND LIGHTS ARE ALL ON/ DIMMED AND RESTAURANT SIDE OF EXPO IS WIDED DOWN TOP TO BOTTOM"
         },
         {
@@ -619,6 +616,16 @@
             {
               "kind": "photo",
               "prompt": "Walk-In organized"
+            }
+          ]
+        },
+        {
+          "title": "Sweep and mop the walk-in floor, corners included, no stuck-on food.",
+          "title_es": "Barre y trapea el piso del walk-in, esquinas incluidas, sin comida pegada.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The walk-in floor swept and mopped, corners clean, nothing stuck to it"
             }
           ]
         },
