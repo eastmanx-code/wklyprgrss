@@ -331,6 +331,45 @@ export function isLastNightOfPeriod(cadence: Cadence, night: string): boolean {
 }
 
 /**
+ * A list made of nothing but weekly or monthly work: a monthly deep clean, a
+ * weekly MOD walk. Every item paces itself by its period, none by the night.
+ */
+export function isCadenceOnly(
+  items: readonly { section?: string | null }[],
+): boolean {
+  return items.length > 0 && items.every((i) => cadenceOf(i.section) !== null);
+}
+
+/**
+ * Whether an item is owed tonight, read in the context of its list.
+ *
+ * On an ordinary list this is cadenceOwedTonight: a weekly job tucked into a
+ * nightly close is owed every night until it is done, so it keeps nagging the
+ * people who are there every night anyway.
+ *
+ * A list made only of weekly or monthly work is different. Fortunate Son's
+ * monthly deep clean is twelve jobs to get through across the month, one or two
+ * a night. Treated the nightly way, a cook who did one job and signed was made
+ * to certify the list "FAILED" with the other eleven "not done", and the report
+ * the next morning said the same. On such a list an item not yet done this
+ * period is owed only on the period's last night; before that it is there to
+ * pick up, not a failure for not having been picked up yet.
+ */
+export function owedTonightOnList(
+  section: string | null | undefined,
+  night: string,
+  days: readonly (string | null | undefined)[] | null | undefined,
+  satisfiedEarlier: boolean,
+  cadenceOnlyList: boolean,
+): boolean {
+  const cadence = cadenceOf(section);
+  if (cadenceOnlyList && cadence !== null) {
+    return !satisfiedEarlier && isLastNightOfPeriod(cadence, night);
+  }
+  return cadenceOwedTonight(section, night, days, satisfiedEarlier);
+}
+
+/**
  * The item shape the cadence resolvers read: an id to look work up by, plus the
  * heading and day list every other due check already takes.
  */

@@ -2,7 +2,12 @@ import "server-only";
 
 import { db, selectAll } from "./supabase";
 import { satisfiedEarlierBatch } from "./close-cadence";
-import { cadenceOf, cadenceOwedTonight, isLastNightOfPeriod } from "./due";
+import {
+  cadenceOf,
+  isCadenceOnly,
+  isLastNightOfPeriod,
+  owedTonightOnList,
+} from "./due";
 import { currentNight, nightEndsAt, shiftNights } from "./night";
 import { paceOf, type Pace } from "./pace";
 
@@ -334,6 +339,11 @@ export async function closeStatus(
       // list; a live night has no snapshot and is measured against the items
       // as they stand now, which is correct because it is being walked now.
       const frozen = certified ? signedList(row?.list_at_signing) : null;
+      // Read before the asked list below: on a list of nothing but weekly or
+      // monthly work, an item not done yet this period is not owed tonight
+      // until the period's last night (see owedTonightOnList).
+      const own = items.filter((i) => i.checklist_id === list.id);
+      const cadenceOnly = isCadenceOnly(own);
       // Only the items this night asked for. A deep clean carries one job per
       // weekday under a heading that names the day, and counting all seven
       // against tonight reported a list done exactly as written as signed
@@ -349,11 +359,12 @@ export async function closeStatus(
         ? frozen
             .filter(
               (i) =>
-                cadenceOwedTonight(
+                owedTonightOnList(
                   i.section,
                   night,
                   i.days,
                   satisfiedEarlier.has(i.item_id),
+                  cadenceOnly,
                 ) || i.ticked,
             )
             .map((i) => ({
@@ -366,11 +377,12 @@ export async function closeStatus(
             .filter(
               (i) =>
                 i.checklist_id === list.id &&
-                (cadenceOwedTonight(
+                (owedTonightOnList(
                   i.section,
                   night,
                   i.days,
                   satisfiedEarlier.has(i.id),
+                  cadenceOnly,
                 ) ||
                   (row ? tickOf.has(`${row.id}:${i.id}`) : false)),
             )
@@ -388,9 +400,6 @@ export async function closeStatus(
       // tonight's count once it is done for the period, and out of it until
       // the period's last night while it is not. A signature tonight always
       // counts tonight, whatever night it is.
-      const own = items.filter((i) => i.checklist_id === list.id);
-      const cadenceOnly =
-        own.length > 0 && own.every((i) => cadenceOf(i.section) !== null);
       const doneEarlier =
         cadenceOnly && own.every((i) => satisfiedEarlier.has(i.id));
       const dueTonight =
