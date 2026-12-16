@@ -3,7 +3,7 @@ import "server-only";
 import { satisfiedEarlierThisPeriod } from "./close-cadence";
 import { closeStatus, signedList, type CloseStatusRow } from "./close-status";
 import { db, selectAll } from "./supabase";
-import { cadenceOwedTonight, dueOnNight } from "./due";
+import { dueOnNight, isCadenceOnly, owedTonightOnList } from "./due";
 import { listName } from "./slug";
 import {
   carriesForward,
@@ -584,6 +584,10 @@ export async function listDetail(
     source.map((s) => ({ id: s.id, section: s.section })),
   );
 
+  // A list of nothing but weekly or monthly work owes a not-yet-done item only
+  // on its period's last night, the same rule the board and the sign-off use.
+  const cadenceOnly = isCadenceOnly(source);
+
   const outcomes: ItemOutcome[] = source
     /**
      * Only what this night asked for.
@@ -600,11 +604,12 @@ export async function listDetail(
      */
     .filter(
       (item) =>
-        cadenceOwedTonight(
+        owedTonightOnList(
           item.section,
           night,
           item.days,
           satisfiedEarlier[item.id],
+          cadenceOnly,
         ) || item.ticked,
     )
     .map((item) => ({

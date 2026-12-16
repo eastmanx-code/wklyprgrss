@@ -8,7 +8,7 @@ import { nameProblem, samePerson } from "@/lib/name";
 import { closeVenueId } from "@/lib/close-venue";
 import { activeNight } from "@/lib/active-night";
 import { satisfiedEarlierThisPeriod } from "@/lib/close-cadence";
-import { cadenceOwedTonight } from "@/lib/due";
+import { isCadenceOnly, owedTonightOnList } from "@/lib/due";
 import { matchSlug } from "@/lib/slug";
 import { PHOTO_BUCKET, db } from "@/lib/supabase";
 
@@ -462,16 +462,29 @@ export async function certifyNight(
     nightDate,
     frozen.map((i) => ({ id: i.item_id, section: i.section })),
   );
-  const dueFrozen = frozen.filter((i) =>
-    cadenceOwedTonight(
-      i.section,
-      nightDate,
-      i.days,
-      Boolean(satisfied[i.item_id]),
-    ),
+  // On a list of nothing but weekly or monthly work, the signature covers what
+  // was done tonight. The jobs not done yet this period are not owed until its
+  // last night, so they are neither counted open nor asked a reason for.
+  const cadenceOnly = isCadenceOnly(frozen);
+  const dueFrozen = frozen.filter(
+    (i) =>
+      owedTonightOnList(
+        i.section,
+        nightDate,
+        i.days,
+        Boolean(satisfied[i.item_id]),
+        cadenceOnly,
+      ) ||
+      (cadenceOnly && i.ticked),
   );
   const tickedDue = dueFrozen.filter((i) => i.ticked).length;
   const leftOpenCount = Array.isArray(leftOpen) ? leftOpen.length : 0;
+  if (dueFrozen.length === 0 && cadenceOnly) {
+    return {
+      error:
+        "Nothing is ticked yet. Do one of the jobs, tick it, then sign.",
+    };
+  }
   if (dueFrozen.length === 0) {
     // Nothing was scheduled on this list tonight. There is nothing to attest
     // to, and a page that shows an empty list is far likelier to have failed

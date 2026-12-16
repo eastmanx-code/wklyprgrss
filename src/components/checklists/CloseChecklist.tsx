@@ -34,9 +34,10 @@ import {
 import { useSpanish, useT } from "@/components/Lang";
 import { SHIFT_WORDS, type Phase } from "@/lib/checklists";
 import {
-  cadenceOwedTonight,
   dayOfSection,
+  isCadenceOnly,
   isOptionalSection,
+  owedTonightOnList,
 } from "@/lib/due";
 import type { CloseItem, ProofKind } from "@/lib/close-checklist";
 import {
@@ -277,13 +278,31 @@ export function CloseChecklist({
    * one place a person can see what is coming, and somebody who gets ahead on
    * tomorrow's should be able to tick it.
    */
+  const [done, setDone] = useState<Record<string, boolean>>(() =>
+    Object.fromEntries(
+      items.map((item) => [
+        item.id ?? "",
+        Boolean(saved.ticks[item.id ?? ""]),
+      ]),
+    ),
+  );
+  /**
+   * A list of nothing but weekly or monthly work: a monthly deep clean. Its jobs
+   * are picked off across the period, so one not done yet is not owed tonight
+   * until the period's last night, and the one somebody ticks tonight is what
+   * tonight's signature covers. Without this a cook who did one job of twelve
+   * was offered only "Sign as failed · 11 not done".
+   */
+  const cadenceOnly = isCadenceOnly(items);
   const isDue = (item: CloseItem) =>
-    cadenceOwedTonight(
+    owedTonightOnList(
       item.section,
       night,
       item.days,
       Boolean(satisfiedEarlier?.[item.id ?? ""]),
-    );
+      cadenceOnly,
+    ) ||
+    (cadenceOnly && Boolean(done[item.id ?? ""]));
   const dueItems = items.filter(isDue);
   const CLOSE_TOTAL = dueItems.length;
   // The list arrived with no rows on it. On a phone that means the page did
@@ -323,14 +342,6 @@ export function CloseChecklist({
   const VIDEO_SHOTS = shotsOfKind("video");
   const NOTE_SHOTS = shotsOfKind("note");
 
-  const [done, setDone] = useState<Record<string, boolean>>(() =>
-    Object.fromEntries(
-      items.map((item) => [
-        item.id ?? "",
-        Boolean(saved.ticks[item.id ?? ""]),
-      ]),
-    ),
-  );
   // Saved proof is already keyed "itemId:shotIndex", the exact shape slotKey
   // now produces, so each entry drops straight in with no id-to-number lookup.
   const [captures, setCaptures] = useState<Record<string, Capture>>(() =>
@@ -2072,7 +2083,9 @@ export function CloseChecklist({
               role="status"
             >
               {nothingTonight
-                ? t("Nothing on this list tonight.", "Nada en esta lista hoy.")
+                ? cadenceOnly
+                  ? t("Pick a job, tick it, then sign.", "Elige un trabajo, márcalo y firma.")
+                  : t("Nothing on this list tonight.", "Nada en esta lista hoy.")
                 : openItems.length === 0
                 ? t("All done. Sign to finish.", "Todo hecho. Firma para terminar.")
                 : `${t("Next", "Sigue")} · ${openItems[0].number}${
@@ -2711,10 +2724,15 @@ export function CloseChecklist({
           </div>
         ) : nothingTonight && !locked ? (
           <p className="note mt-3 leading-relaxed">
-            {t(
-              "Nothing on this list is owed tonight, so there is nothing to sign. The rows above belong to other nights.",
-              "Nada de esta lista toca hoy, así que no hay nada que firmar. Los puntos de arriba son de otras noches.",
-            )}
+            {cadenceOnly
+              ? t(
+                  "These jobs are spread across the period. Do any of them, tick it, and sign for what you did. The rest stay open for another night.",
+                  "Estos trabajos se reparten en el periodo. Haz cualquiera, márcalo y firma lo que hiciste. Los demás quedan para otra noche.",
+                )
+              : t(
+                  "Nothing on this list is owed tonight, so there is nothing to sign. The rows above belong to other nights.",
+                  "Nada de esta lista toca hoy, así que no hay nada que firmar. Los puntos de arriba son de otras noches.",
+                )}
             {runsOn ? (
               <>
                 {" "}
