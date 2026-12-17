@@ -9,7 +9,7 @@
  * finish is far worse than one that lets a determined fake through, so the
  * accept list is longer than the reject list on purpose.
  */
-import { nameProblem, looksLikeAName, samePerson } from "../.name-check/name.js";
+import { nameProblem, looksLikeAName, samePerson, fullNameProblem } from "../.name-check/name.js";
 
 let pass = 0,
   fail = 0;
@@ -78,6 +78,28 @@ same("same surname, different person", "Ravyn Bowen", "Alex Bowen", false);
 same("an abbreviation is left to the device stamp", "R Bowen", "Ravyn Bowen", false);
 same("empty is never a match", "", "", false);
 same("empty against a name is not a match", "", "Ravyn Bowen", false);
+
+// A signature takes first and last name (2026-12-17). Half the lists signed in
+// the thirty nights before carried a first name alone, which is not enough to
+// follow up with anybody.
+const full = (label, v, ok) => {
+  const got = fullNameProblem(v) === null;
+  if (got === ok) pass++;
+  else {
+    fail++;
+    console.log(`  FAIL full name: ${label}: ${JSON.stringify(v)} -> ${fullNameProblem(v)}`);
+  }
+};
+full("first and last", "Alex Smith", true);
+full("three names", "María José García", true);
+full("initials then a surname", "J.R. Smith", true);
+full("extra spaces", "  ana   lopez ", true);
+full("hyphenated surname", "Ana Lopez-Ruiz", true);
+full("first name alone", "Alex", false);
+full("last initial only", "Alex S", false);
+full("last initial with a stop", "Ana B.", false);
+full("initials", "AS", false);
+full("still not a name", "NULL", false);
 
 console.log(`\n  ${pass} passed, ${fail} failed`);
 process.exit(fail === 0 ? 0 : 1);

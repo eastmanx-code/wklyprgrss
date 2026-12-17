@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 
 import { sweepCaptures } from "@/lib/adopt";
 import { pinHolder } from "@/lib/admin-pin";
-import { nameProblem, samePerson } from "@/lib/name";
+import { fullNameProblem, samePerson } from "@/lib/name";
 import { closeVenueId } from "@/lib/close-venue";
 import { activeNight } from "@/lib/active-night";
 import { satisfiedEarlierThisPeriod } from "@/lib/close-cadence";
@@ -415,7 +415,7 @@ export async function certifyNight(
   // "NULL" and "no MOD ON DUTY" both came through this box on the first night.
   // The second is not somebody messing about, it is a person reporting the
   // truth in the only field they had.
-  const problem = nameProblem(who);
+  const problem = fullNameProblem(who);
   if (problem) return { error: problem };
   if (!signature) return { error: "A signature is required." };
 
@@ -563,7 +563,7 @@ export async function verifyNight(
   const signature = String(formData.get("signature") ?? "");
   const device = String(formData.get("device") ?? "").slice(0, 40);
 
-  const problem = nameProblem(who);
+  const problem = fullNameProblem(who);
   if (problem) return { error: problem };
   if (!signature) return { error: "A signature is required." };
 

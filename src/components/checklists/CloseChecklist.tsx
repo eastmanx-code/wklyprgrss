@@ -1730,7 +1730,7 @@ export function CloseChecklist({
           <input
             id="certifier"
             className="field"
-            placeholder={t("Your name", "Tu nombre")}
+            placeholder={t("First and last name", "Nombre y apellido")}
             autoComplete="off"
             autoCorrect="off"
             spellCheck={false}
@@ -1854,7 +1854,7 @@ export function CloseChecklist({
                   <input
                     id="verifier"
                     className="field"
-                    placeholder={t("Your name", "Tu nombre")}
+                    placeholder={t("First and last name", "Nombre y apellido")}
                     autoComplete="off"
                     autoCorrect="off"
                     spellCheck={false}
