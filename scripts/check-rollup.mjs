@@ -740,5 +740,30 @@ is("group", group, [{ code: "HAWK", done: 1, of: 1 }, { code: "ISFO", done: 0, o
     [true, false, false]);
 }
 
+// A list made partway through the window is owed from the night it was made,
+// not before. Morning Glory's bartender pre-close went live on 2026-12-17 and
+// the page read it as "missed 29 of 29" and "never opened" the night before.
+{
+  const lists = [
+    { id: "old", venue_id: "V", house: "FOH", role: "Bartender", phase: "close" },
+    { id: "new", venue_id: "V", house: "FOH", role: "Bartender", phase: "mid", since: W[1] },
+  ];
+  const rows = [
+    { id: "o1", checklist_id: "old", title: "Lock up" },
+    { id: "p1", checklist_id: "new", title: "Fill the crate" },
+  ];
+  const opened = [
+    { id: "a0", checklist_id: "old", night: W[0], certified_at: "t", certified_by: "Ana" },
+    { id: "a1", checklist_id: "old", night: W[1], certified_at: "t", certified_by: "Ana" },
+  ];
+  const t = [{ night_id: "a0", item_id: "o1" }, { night_id: "a1", item_id: "o1" }];
+  const late = computeRollup({ checklists: lists, items: rows, nights: opened, ticks: t }, W);
+  is("new list: not owed before it was made", late.series.map((s) => s.of), [1, 2]);
+  is("new list: the night before it existed is clean", late.strip, "cm");
+  const row = late.missed.find((m) => m.item === "Fill the crate");
+  is("new list: missed counts only nights since it was made", row && [row.open, row.of], [1, 1]);
+  is("new list: named as never opened on its first night", late.latest.neverOpened.map((l) => l.role), ["Bartender"]);
+}
+
 console.log(`\n  ${pass} passed, ${fail} failed\n`);
 process.exit(fail ? 1 : 0);

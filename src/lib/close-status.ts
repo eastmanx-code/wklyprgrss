@@ -166,19 +166,26 @@ export async function closeStatus(
   // hour every building closes at once.
   let listQuery = db()
     .from("close_checklists")
-    .select("id, venue_id, house, role, phase, room")
+    .select("id, venue_id, house, role, phase, room, created_at")
     .eq("active", true);
   if (venueId) listQuery = listQuery.eq("venue_id", venueId);
   const { data: checklistRows, error: checklistError } = await listQuery;
   if (checklistError) throw new Error(checklistError.message);
-  const checklists = (checklistRows ?? []) as {
-    id: string;
-    venue_id: string;
-    house: "FOH" | "HOH";
-    role: string;
-    room: string | null;
-    phase: "open" | "mid" | "close";
-  }[];
+  // A list made after this night was not there to be done on it. Looking back
+  // at last Tuesday, a list added today is not "never opened".
+  const checklists = (
+    (checklistRows ?? []) as {
+      id: string;
+      venue_id: string;
+      house: "FOH" | "HOH";
+      role: string;
+      room: string | null;
+      phase: "open" | "mid" | "close";
+      created_at: string | null;
+    }[]
+  ).filter(
+    (c) => !c.created_at || currentNight(new Date(c.created_at)) <= night,
+  );
   if (checklists.length === 0) return [];
 
   const ids = checklists.map((c) => c.id);

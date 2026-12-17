@@ -716,16 +716,20 @@ export async function nightTrend(
   // and a single select stops at a thousand rows without saying so: by
   // November 2026 there were 3,277 nights in the window, so the line was drawn
   // from whichever thousand came back and every night read lower than it was.
-  const ids = (
-    await selectAll<{ id: string }>((from, to) =>
+  const lists = (
+    await selectAll<{ id: string; created_at: string | null }>((from, to) =>
       db()
         .from("close_checklists")
-        .select("id")
+        .select("id, created_at")
         .eq("active", true)
         .order("id")
         .range(from, to),
     )
-  ).map((c) => c.id);
+  ).map((c) => ({
+    id: c.id,
+    since: c.created_at ? currentNight(new Date(c.created_at)) : null,
+  }));
+  const ids = lists.map((c) => c.id);
   if (ids.length === 0) return [];
 
   type TrendNight = {
@@ -828,12 +832,14 @@ export async function nightTrend(
           .filter((item) => dueOnNight(item.section, row.night, item.days))
           .every((item) => ticked.has(`${row.id}:${item.id}`));
 
-  // Every list that exists is owed every night in the window. A night nobody
-  // opened has to count against the total or the quietest night reads as the
-  // cleanest, which is the same trap the status feed was built to avoid.
-  const listsPerNight = ids.length;
-
+  // Every list that existed that night is owed it. A night nobody opened has
+  // to count against the total or the quietest night reads as the cleanest,
+  // which is the same trap the status feed was built to avoid. A list made
+  // later was not there to be done.
   return window.map((night) => {
+    const listsPerNight = lists.filter(
+      (l) => !l.since || l.since <= night,
+    ).length;
     const rows = nights.filter((n) => n.night === night);
     const signedRows = rows.filter((r) => r.certified_at);
     const signed = signedRows.length;
