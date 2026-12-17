@@ -102,6 +102,28 @@ export function nameProblem(raw: string): string | null {
   return null;
 }
 
+/**
+ * The name on a signature: first and last.
+ *
+ * A first name alone passed nameProblem, and half the lists signed in the
+ * thirty nights to 2026-12-17 carried one. "Alex" is not enough to follow up
+ * with somebody when a venue has two of them, and following up is what the
+ * name is for. Old nights keep whatever they were signed with; this is the
+ * rule for new signatures only, so reports still read through looksLikeAName.
+ */
+export function fullNameProblem(raw: string): string | null {
+  const problem = nameProblem(raw);
+  if (problem) return problem;
+  const words = raw
+    .trim()
+    .split(/\s+/)
+    .map((w) => w.replace(/[^\p{L}]/gu, ""))
+    .filter(Boolean);
+  if (words.length < 2 || words[words.length - 1].length < MIN_NAME_LENGTH)
+    return "Use your first and last name.";
+  return null;
+}
+
 /** Convenience for the places that only need the verdict. */
 export function looksLikeAName(raw: string): boolean {
   return nameProblem(raw) === null;

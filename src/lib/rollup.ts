@@ -104,14 +104,21 @@ async function load(
   venueIds: string[] | null,
   window: string[],
 ): Promise<Loaded | null> {
-  const checklists = await selectAll<ChecklistRow>((from, to) => {
-    let query = db()
-      .from("close_checklists")
-      .select("id, venue_id, house, role, phase, room")
-      .eq("active", true);
-    if (venueIds) query = query.in("venue_id", venueIds);
-    return query.order("id").range(from, to);
-  });
+  const checklists = (
+    await selectAll<ChecklistRow & { created_at?: string | null }>(
+      (from, to) => {
+        let query = db()
+          .from("close_checklists")
+          .select("id, venue_id, house, role, phase, room, created_at")
+          .eq("active", true);
+        if (venueIds) query = query.in("venue_id", venueIds);
+        return query.order("id").range(from, to);
+      },
+    )
+  ).map(({ created_at, ...list }) => ({
+    ...list,
+    since: created_at ? currentNight(new Date(created_at)) : null,
+  }));
   if (checklists.length === 0) return null;
 
   const listRuns = chunksOf(

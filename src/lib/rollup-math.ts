@@ -162,6 +162,13 @@ export type ChecklistRow = {
   phase: "open" | "mid" | "close";
   /** So three deep cleans can be told apart when one of them is unsigned. */
   room?: string | null;
+  /**
+   * The night the list was made, as YYYY-MM-DD. A list added today was not
+   * there to be done last week. Without this a new list was owed on every
+   * night in the window and read as "missed 29 of 29" the afternoon it went
+   * live. Absent on fixtures, which is a list that has always existed.
+   */
+  since?: string | null;
 };
 /**
  * Whether an item was owed on a night.
@@ -377,6 +384,9 @@ function presentOn(
   ticked: Set<string>,
   isDue: IsDue,
 ): Present[] {
+  // Not yet made: nothing on it, so it is on no night's bill. A night row
+  // that somehow predates the list still counts, as a record of real work.
+  if (!row && list.since && night < list.since) return [];
   if (row?.signed) {
     return row.signed.map((s) => ({
       id: s.item_id,
