@@ -11,6 +11,7 @@
         { "title": "I LEAF-BLEW THE SIDE PATIOS AND FRONT AND PICKED UP THE TRASH.", "proof": [{ "kind": "photo", "prompt": "The side patios and front, clear of trash and debris" }] },
         { "title": "I UNLOCKED THE SIDEWALK TABLE AND CHAIRS AND SET THEM UP IN FRONT OF THE RESTAURANT.", "detail": ["Lock code: 0000"] },
         { "title": "I WIPED DOWN ALL THE PATIO RAILINGS WITH A LITTLE FURNITURE POLISH SO THERE ARE NO SPIDERWEBS ANYWHERE.", "detail": ["Furniture polish is under the dish sink"] },
+        { "title": "I WIPED THE WINDOW RAILS, THE TOP RAIL ABOUT 8 FEET UP AND THE LOWER RAIL, SO NO CONSTRUCTION DUST IS SITTING ON THEM.", "proof": [{ "kind": "photo", "prompt": "Both window rails wiped, top and lower, no dust film" }] },
         { "title": "I CLEANED THE UNDERBELLY SIGN, DUMPED SANITIZER ON THE GROUND WHERE DOGS PEE, AND CLEANED OUT THE PLANT NEXT TO THE SIGN." },
         { "title": "I WIPED DOWN ALL THE EATING SURFACES, INSIDE AND OUT.", "proof": [{ "kind": "photo", "prompt": "The eating surfaces wiped clean, inside and out" }] },
         { "title": "I SET UP UPSTAIRS: TURNED ON THE A/C, WIPED DOWN THE GLASS WALL AND WINDOW, AND ORGANIZED THE CHAIRS AND TABLES.", "proof": [{ "kind": "photo", "prompt": "Upstairs set: glass wiped, chairs and tables organized" }] },
@@ -61,7 +62,8 @@
         { "title": "I RESTOCKED THE COASTERS AND STRAWS." },
         { "title": "I LIT THE CANDLES." },
         { "title": "I BROUGHT UP PEBBLE ICE, ROCKS AND SPEARS.", "detail": ["If out of rock ice, ask Born for some"] },
-        { "title": "I CHECKED IN WITH THE MOD BEFORE CLOCKING OUT." }
+        { "title": "I CHECKED IN WITH THE MOD BEFORE CLOCKING OUT." },
+        { "title": "I WIPED THE LOWER WINDOW RAIL AGAIN." }
       ]
     },
     {
