@@ -295,6 +295,18 @@
           ]
         },
         {
+          "title": "Espresso beans stored in lobby",
+          "detail": [
+            "Remove espresso beans from grinder hopper > place in sealed glass container[s] > store in lobby"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "empty ESPRESSO BEAN GRINDER HOPPER"
+            }
+          ]
+        },
+        {
           "title": "Fridge Restock Complete",
           "detail": [
             "Reach-in top row: 2 rows tonic, 1 row half-and-half, 1 lemon deli, and 2 boxes chai.",
@@ -350,12 +362,26 @@
           "detail": [
             "Bar top, back bar, and all surfaces cleaned with sanitizer.",
             "All remaining glassware washed and polished.",
-            "Bar sink emptied and cleaned."
+            "Bar sink emptied and cleaned.",
+            "glass washer, dry decks, both sides, and underneath shelving detailed."
           ],
           "proof": [
             {
               "kind": "photo",
               "prompt": "clean bar surfaces and sink"
+            }
+          ]
+        },
+        {
+          "title": "drink mixers [hamilton & nutri bullet]",
+          "detail": [
+            "all surfaces detailed",
+            "foot clips removed and detailed"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "detailed hamilton foot clip"
             }
           ]
         }
@@ -461,7 +487,7 @@
       "phase": "open",
       "items": [
         {
-          "title": "Lobby Volume & Lighting Set for the Day",
+          "title": "745AM: Lobby Volume & Lighting Set for the Day",
           "detail": [
             "Ambiance music on, volume set to 34 (lobby spec).",
             "If you are using Spotify, ensure it is on shuffle, but NOT ON SMART SHUFFLE.",
@@ -640,6 +666,32 @@
           ]
         },
         {
+          "title": "MINIBAR CHARGES COMPLETED > STAYNTOUCH",
+          "detail": [
+            "CHARGES ENTERED IN STAYNTOUCH",
+            "'CHARGE' WRITTEN ON THE SHEET",
+            "NOTHING MARKED 'NOT CHARGED'"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "PHOTO OF SHEETS MARKED 'CHARGED'"
+            }
+          ]
+        },
+        {
+          "title": "MINIBAR CHARGES > INVOICES SENT",
+          "detail": [
+            "UPDATED INVOICES SESNT TO EVERY GUEST CHARGED THAT DAY"
+          ],
+          "proof": [
+            {
+              "kind": "note",
+              "prompt": "NUMBER OF INVOICES SENT"
+            }
+          ]
+        },
+        {
           "title": "Admin & Reporting",
           "detail": [
             "Newsletter completed, glitch report updated, and action items created.",
@@ -656,337 +708,18 @@
     },
     {
       "house": "FOH",
-      "role": "Lobby lead",
-      "role_es": "Encargado de lobby",
-      "phase": "open",
-      "items": [
-        {
-          "title": "Clock-In & Systems Ready",
-          "detail": [
-            "Clocked in, in uniform",
-            "Logged into Zingle + Stayntouch.",
-            "Signed weekly news sheet."
-          ]
-        },
-        {
-          "title": "Cafe Bar Setup",
-          "detail": [
-            "Tap covers removed from spro/cold brew lines, soaked in warm water.",
-            "Bar set up: syrups (vanilla, lavender, honey, brown sugar, pear, peppermint, and orange spice), pitchers (1 large and 1 small), stirring spoons (1 tall and 1 short), and rags (knock box, steam wand, and wiping).",
-            "Cafe countertops and espresso machine sanitized.",
-            "Espresso dialed in: 17g ground produces 30g pull in 24-30 sec."
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "cafe bar set to spec and espresso dial-in shot"
-            }
-          ]
-        },
-        {
-          "title": "Tables Set for Service",
-          "detail": [
-            "All tables wiped down.",
-            "Tables in correct position per floor plan.",
-            "Chairs wiped down (seats, backs, and legs).",
-            "Table tops wiped.",
-            "Table bases cleaned with microfiber (no footprints, no debris).",
-            "Cafe tables reset.",
-            "Coffee container filled.",
-            "Coffee station tools present (tamp, scales, and distributor).",
-            "Place settings complete.",
-            "Cafe lights on, set to daytime.",
-            "Music on, volume set per daytime spec."
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "wide shot of cafe showing tables set and clean"
-            }
-          ]
-        },
-        {
-          "title": "Front Desk & Comms",
-          "detail": [
-            "Desk clear of clutter, L&F items and packages to office.",
-            "Touched base with overnight crew for pass-ons and guest issues.",
-            "Checked in with phone operators for special guests and events.",
-            "Reviewed arrivals and BEO folder for the day.",
-            "Touched base with housekeeping for room refreshments and service."
-          ]
-        },
-        {
-          "title": "Reservation Comms",
-          "detail": [
-            "Late check-out times modified on Stayntouch as needed.",
-            "Room moves and back-to-back reservations communicated to housekeeping."
-          ]
-        },
-        {
-          "title": "Cafe Space Prep",
-          "detail": [
-            "Lobby tables stable, tops and bases sanitized.",
-            "Floors swept behind the cafe.",
-            "Pastry display cleaned with glass cleaner.",
-            "Sanitizer bucket and spray bottles filled (multi-quat).",
-            "Floor drains under cafe free of debris.",
-            "Luggage room clean, cleared, leftover luggage noted."
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "cafe space ready for service"
-            }
-          ]
-        },
-        {
-          "title": "Stock Levels & Dry Goods",
-          "detail": [
-            "Bottom row of fridge: 3 rows of coupes.",
-            "Ice well filled (low ice issues noted to mgmt).",
-            "Fridge stocked: milk/alt milks, syrups, teas.",
-            "Dry goods stocked: napkins, to-go supplies, lids, and cups."
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "stocked fridge and dry goods"
-            }
-          ]
-        },
-        {
-          "title": "Inventory",
-          "detail": [
-            "Is there enough ice in the machine?"
-          ]
-        }
-      ]
-    },
-    {
-      "house": "FOH",
-      "role": "Lobby lead",
-      "role_es": "Encargado de lobby",
-      "phase": "mid",
-      "items": [
-        {
-          "title": "Splash Zone Set-Up",
-          "detail": [
-            "I ensured the splash station was properly set-up with glassware and bubbles.",
-            "I alerted the MOD/Cafe Bar if we needed any restocking from storage or the wine room."
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Completed Set-Up"
-            }
-          ]
-        },
-        {
-          "title": "Cafe Restock & Espresso Reset",
-          "detail": [
-            "Cups, lids, straws, sugars, and napkins restocked.",
-            "Mid-day espresso machine water flush and coffee bar reset.",
-            "All surfaces wiped after check-out rush (no stickiness).",
-            "Mid-day trash run and ice well refilled."
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "reset cafe bar"
-            }
-          ]
-        },
-        {
-          "title": "Comms & Desk Reset",
-          "detail": [
-            "Signed weekly news sheet.",
-            "Desk clear of clutter, L&F and packages to office."
-          ]
-        },
-        {
-          "title": "Guest Comms & Departures",
-          "detail": [
-            "All departures checked out and notes left on 'open balance' reservations.",
-            "Room moves, back-to-backs, early departures and extensions communicated to housekeeping and noted on each reservation.",
-            "Before 4PM: queued guests texted about room ready status."
-          ]
-        },
-        {
-          "title": "Reach-In Fridge to Par",
-          "detail": [
-            "Top row: 2 rows tonic, 1 row half-and-half, 1 deli lemons, 2 boxes chai.",
-            "Bottom row: 1 row whole milk, 2 rows oat milk, 2 rows alm milk."
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "stocked reach-in fridge"
-            }
-          ]
-        },
-        {
-          "title": "Ambiance Check 4 PM",
-          "detail": [
-            "Lights dimmed by 4PM.",
-            "Candles lit: above fireplace, lobby tabletops, and front desk.",
-            "Fireplace on (24 hrs)."
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "4 PM ambiance set"
-            }
-          ]
-        },
-        {
-          "title": "Prep & Support Tasks",
-          "detail": [
-            "Clean glassware retrieved from other venues and returned to correct location.",
-            "Prep list: syrup levels, syrup/mocha bottles, iced teas, and chai (more retrieved to par).",
-            "Toast printer wiped (no stickiness).",
-            "Luggage tags assembled.",
-            "To-go cups stamped.",
-            "IFS order put away, leader notified of missing items.",
-            "Wet floors checked and dried at the source."
-          ]
-        }
-      ]
-    },
-    {
-      "house": "FOH",
-      "role": "Lobby lead",
-      "role_es": "Encargado de lobby",
-      "phase": "close",
-      "items": [
-        {
-          "title": "Cash, Admin, & Comms",
-          "detail": [
-            "L&F items and packages to office.",
-            "Checks closed, comps/voids reviewed with MOD, cash tips consolidated.",
-            "Screens wiped using screen cleaner, printer wiped damp, no stickiness.",
-            "Pet fee and laundry forms verified, charged, and initialed; forms older than 1 week discarded.",
-            "Phone ops checked for maintenance, lobby attendant on site, and requests communicated.",
-            "Overnight pass-on notes taken, including maintenance issues, challenging rooms, etc."
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "closing report and cash drop"
-            }
-          ]
-        },
-        {
-          "title": "Fridge Restock Complete",
-          "detail": [
-            "Reach-in top row: 2 rows tonic, 1 row half-and-half, 1 lemon deli, and 2 boxes chai.",
-            "Reach-in bottom row: 1 row whole milk, 2 rows oat milk, and 2 rows alm milk.",
-            "Main fridge top: 4 bottles coco whip, 1 deli simple syrup, 1 deli honey, and 1 row brown sugar / lavender / vanilla / peppermint / orange spice / pear / strawberry.",
-            "Main fridge middle: 3 gallons whole milk, 2 rows oat milk, and 2 rows alm milk.",
-            "Main fridge bottom: coupes and delis."
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "fully stocked fridges"
-            }
-          ]
-        },
-        {
-          "title": "Bar Handoff & Smallware",
-          "detail": [
-            "Smallware cleaned, cold brew and pour-over drip trays broken down and cleaned.",
-            "Cups, lids, straws, sugars, and napkins restocked.",
-            "Front and back lobby tables bussed and wiped within 2 min of guest departure.",
-            "Glassware returned to bar on tray, no dirty glassware left more than 5 min."
-          ]
-        },
-        {
-          "title": "Pre-Close Comms & Prep",
-          "detail": [
-            "Signed weekly news sheet.",
-            "10 tea bags of each tea filled and V60 tubes pre-dosed.",
-            "Trash and recycling emptied to appropriate dumpsters, including cafe and bar."
-          ]
-        },
-        {
-          "title": "Last 15 Min Sidework",
-          "detail": [
-            "Ice well refilled.",
-            "All three trash cans checked and emptied.",
-            "Cafe surfaces wiped, no stickiness.",
-            "Reach-in fridge topped up.",
-            "Final bussing run in front and back lobby.",
-            "Main fridge checked for items to pull from downstairs walk-in and restocked.",
-            "Checked in with bar for any final assistance."
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "completed sidework"
-            }
-          ]
-        },
-        {
-          "title": "Bar Team Check-In & Recap",
-          "detail": [
-            "Checked in with lobby bar team before clocking out.",
-            "Picture of all day-part checklists sent to lobby/cafe chat.",
-            "Recap of highlights and supplies needed sent to chat."
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "completed checklists"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "house": "FOH",
       "role": "Overnight lobby host",
       "role_es": "Anfitrión nocturno de lobby",
       "phase": "open",
       "items": [
-        {
-          "title": "Clock-In & Comms",
-          "detail": [
-            "Clocked in, in uniform, logged into Zingle and Stayntouch, and earpiece and radio on.",
-            "Pertinent info retrieved from mgmt and PM Host.",
-            "Checked in with PM barista on remaining coffee bar tasks.",
-            "Remaining arrivals for the day reviewed."
-          ]
-        },
         {
           "title": "Lobby Volume & Lighting",
           "detail": [
-            "Ambiance music on, volume set per daytime spec.",
+            "Ambiance music on, volume set per overnight spec [20].",
             "If you are using Spotify, ensure it is on shuffle, but NOT ON SMART SHUFFLE.",
-            "All lobby lights on, set to daytime mode."
+            "All lobby lights on, set to overnight mode [sconces & chandelier set to 40]"
           ]
         },
-        {
-          "title": "Lobby Volume & Lighting Set for the Day",
-          "detail": [
-            "Ambiance music on, volume set to 34 (lobby spec).",
-            "All lobby lights on, set to daytime mode.",
-            "All room lights off in unoccupied rooms, front desk verified."
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The lobby lit and set for the day"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "house": "FOH",
-      "role": "Overnight lobby host",
-      "role_es": "Anfitrión nocturno de lobby",
-      "phase": "mid",
-      "items": [
         {
           "title": "Admin & Reporting",
           "detail": [
@@ -1058,15 +791,7 @@
               "prompt": "clean lobby and grounds spot check"
             }
           ]
-        }
-      ]
-    },
-    {
-      "house": "FOH",
-      "role": "Overnight lobby host",
-      "role_es": "Anfitrión nocturno de lobby",
-      "phase": "close",
-      "items": [
+        },
         {
           "title": "Shift Change Handoff",
           "detail": [
@@ -1155,56 +880,6 @@
         },
         {
           "title": "Valet Staff signature on opening log."
-        }
-      ]
-    },
-    {
-      "house": "FOH",
-      "role": "Valet",
-      "role_es": "Valet",
-      "phase": "mid",
-      "items": [
-        {
-          "title": "Every vehicle logged in with correct ticket number."
-        },
-        {
-          "title": "Guest ticket matched to key tag before releasing any vehicle."
-        },
-        {
-          "title": "All Keys in cabinet are in numerical order"
-        },
-        {
-          "title": "Overnight charges recorded on tracking paper as they occur."
-        },
-        {
-          "title": "Cones and signage remain in place and visible."
-        },
-        {
-          "title": "Podium kept tidy and organized.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The valet podium tidy and organized"
-            }
-          ]
-        },
-        {
-          "title": "Cones & signage are in place."
-        },
-        {
-          "title": "Tickets, pens, and supplies restocked if running low mid-shift."
-        },
-        {
-          "title": "Podium is clean."
-        },
-        {
-          "title": "Any vehicle damage noted and reported immediately at check-in."
-        },
-        {
-          "title": "Credit card charges processed accurately, receipts retained."
-        },
-        {
-          "title": "VIP or notable arrivals flagged to front desk/management."
         }
       ]
     },
@@ -1564,6 +1239,13 @@
             "Clocked in, in uniform, earpiece and radio on and working properly.",
             "Read email for updates, passdowns, meetings, or events for the day.",
             "Conduct daily team meeting, including subject of the day and warm-up exercise."
+          ],
+          "days": [
+            "TUESDAY",
+            "WEDNESDAY",
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY"
           ]
         },
         {
@@ -1577,6 +1259,13 @@
               "kind": "photo",
               "prompt": "Sufficient amount of supplies and linens"
             }
+          ],
+          "days": [
+            "TUESDAY",
+            "WEDNESDAY",
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY"
           ]
         },
         {
@@ -1585,6 +1274,13 @@
           "detail": [
             "Conduct a property walk.",
             "Confirm all public areas, corridors, and restrooms are clean and fully stocked."
+          ],
+          "days": [
+            "TUESDAY",
+            "WEDNESDAY",
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY"
           ]
         },
         {
@@ -1600,6 +1296,13 @@
               "kind": "photo",
               "prompt": "Updated departure report"
             }
+          ],
+          "days": [
+            "TUESDAY",
+            "WEDNESDAY",
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY"
           ]
         }
       ]
@@ -1613,90 +1316,32 @@
       "items": [
         {
           "title": "Select the vacant rooms that require stripping and cleaning:",
-          "title_es": "Seleccione las habitaciones vacías que requieren deshacer y limpiar"
-        }
-      ]
-    },
-    {
-      "house": "HOH",
-      "role": "Houseperson",
-      "role_es": "Mozo de limpieza",
-      "phase": "open",
-      "menu_group": "Housekeeping",
-      "items": [
-        {
-          "title": "Open",
-          "title_es": "Apertura",
-          "detail": [
-            "Clocked in, in uniform, radio and earpiece on and working properly.",
-            "Checking in with all Room Attendants and reviewing their boards for the day.",
-            "Continuously checking Room Attendant bags, removing trash, retrieving linen, and stocking commonly-needed amenities.",
-            "Ready to deliver guest requests to their rooms within 15 minutes.",
-            "Assisting with any special projects assigned by supervisor"
+          "title_es": "Seleccione las habitaciones vacías que requieren deshacer y limpiar",
+          "days": [
+            "TUESDAY",
+            "WEDNESDAY",
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY"
           ]
         },
         {
-          "title": "Closet",
-          "title_es": "Clóset",
+          "title": "MINIBAR CHARGE LISTS",
           "detail": [
-            "Informing leadership of closet items running low so they can be restocked."
+            "RETURN ALL MINIBAR CHARGE LISTS TO THE LOBBY",
+            "ENSURE ALL LISTS ARE PROPERLY LABELED WITH ROOM # AND TODAY'S DATE"
+          ],
+          "days": [
+            "TUESDAY",
+            "WEDNESDAY",
+            "THURSDAY",
+            "FRIDAY",
+            "SATURDAY"
           ],
           "proof": [
             {
               "kind": "photo",
-              "prompt": "Closet Items"
-            }
-          ]
-        },
-        {
-          "title": "Linen & Laundry",
-          "title_es": "Blancos y lavandería",
-          "detail": [
-            "Restocking linen and laundry whenever levels run low."
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Linen & Laundry Stocked"
-            }
-          ]
-        },
-        {
-          "title": "Public Areas",
-          "title_es": "Áreas públicas",
-          "detail": [
-            "Guest corridors, stairs, and stairwells clean and swept"
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Clean and swept spaces"
-            }
-          ]
-        },
-        {
-          "title": "Trash",
-          "title_es": "Basura",
-          "detail": [
-            "All trash disposed of in the designated area by end of shift."
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Disposed Trash"
-            }
-          ]
-        },
-        {
-          "title": "Room Attendant Bags",
-          "title_es": "Bolsas de camarista",
-          "detail": [
-            "All Room Attendant bags emptied and restock any cleaning products for the next shift."
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Bags and cleaning products"
+              "prompt": "COMPLETED MINIBAR LISTS"
             }
           ]
         }
@@ -1709,104 +1354,6 @@
       "phase": "mid",
       "menu_group": "Housekeeping",
       "items": [
-        {
-          "title": "BED",
-          "title_es": "CAMA",
-          "detail": [
-            "No rips or tears in linen, not wrinkled, in clean condition. Baby Grand hotel logo facing the upright direction."
-          ]
-        },
-        {
-          "title": "BATHROOM",
-          "title_es": "BAÑO",
-          "detail": [
-            "Clean, no hair or dust; new, clean, fresh terry; all amenities clean and filled to an appropriate level; everything in working order."
-          ]
-        },
-        {
-          "title": "FLOORS",
-          "title_es": "PISOS",
-          "detail": [
-            "No scuffs or damage, no stains, properly swept/mopped and free of dust."
-          ]
-        },
-        {
-          "title": "WINDOWS",
-          "title_es": "VENTANAS",
-          "detail": [
-            "No visible fingerprints, window clean and clear, opens and closes properly."
-          ]
-        },
-        {
-          "title": "CURTAINS",
-          "title_es": "CORTINAS",
-          "detail": [
-            "No stains or rips visible; check behind and underneath for anything a guest may have left behind."
-          ]
-        },
-        {
-          "title": "TV",
-          "title_es": "TELEVISIÓN",
-          "detail": [
-            "Clear of fingerprints and dust, in working order."
-          ]
-        },
-        {
-          "title": "MIRROR",
-          "title_es": "ESPEJO",
-          "detail": [
-            "Clear of fingerprints and dust."
-          ]
-        },
-        {
-          "title": "MINI BAR",
-          "title_es": "MINIBAR",
-          "detail": [
-            "Clean and stocked; mini-bar attendant notified if not stocked; nothing used or opened in the refrigerator."
-          ]
-        },
-        {
-          "title": "MINI FRIDGE",
-          "title_es": "MINI REFRIGERADOR",
-          "detail": [
-            "Clean and stocked; mini-bar attendant notified if not stocked; nothing used or opened in the refrigerator."
-          ]
-        },
-        {
-          "title": "EVIDENCE OF PREVIOUS HUMANS",
-          "title_es": "RASTROS DE HUÉSPEDES ANTERIORES",
-          "detail": [
-            "Room feels as though no guest has ever resided in it before; check all areas for anything a guest may have left or hidden."
-          ]
-        },
-        {
-          "title": "Room List",
-          "title_es": "Lista de habitaciones",
-          "detail": [
-            "Get the vacant or dirty room list from supervisors.",
-            "Update throughout the day."
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Updated list"
-            }
-          ]
-        },
-        {
-          "title": "Closets",
-          "title_es": "Clósets",
-          "detail": [
-            "Ensure all closets are properly restocked and clean.",
-            "Monitor throughout the day."
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Restocked and clean closet"
-            }
-          ]
-        },
         {
           "title": "Rooms & Linens",
           "title_es": "Habitaciones y blancos",
@@ -1835,10 +1382,10 @@
           ]
         },
         {
-          "title": "Stairways",
-          "title_es": "Escaleras",
+          "title": "Stairways & FLOORS",
+          "title_es": "Escaleras Y PISOS",
           "detail": [
-            "Check stairways to make sure they are clean and free of dust."
+            "Check stairways AND FLOORS to make sure they are clean and free of dust."
           ],
           "proof": [
             {
@@ -1950,19 +1497,6 @@
           ]
         },
         {
-          "title": "Stairs",
-          "title_es": "Escaleras",
-          "detail": [
-            "Sweep, mop, and dust the stairs."
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Cleaned stairs"
-            }
-          ]
-        },
-        {
           "title": "Premises Check",
           "title_es": "Revisión de instalaciones",
           "detail": [
@@ -2027,7 +1561,8 @@
           "detail": [
             "Sweep hallway floors.",
             "Ensure marble baseboards through the corridors are clean and polished.",
-            "Public hallways are clean and free of trash and dust."
+            "Public hallways are clean and free of trash and dust.",
+            "CORNERS, LIGHTS, CAMERAS, SCONCES, AND ALL FREE STANDING FIXTURES CHECKED FOR COBWEBS."
           ],
           "title_es": "Pasillos"
         },
@@ -2080,118 +1615,10 @@
           ],
           "title": "Wall Decor",
           "detail": [
-            "HALL TAPESTRIES are free of dust and fingerprints."
+            "HALL TAPESTRIES are free of dust and fingerprints.",
+            "ROOM NUMBERS WIPED DOWN WITH DAMP MICROFIBER TOWEL."
           ],
           "title_es": "Decoración de pared"
-        }
-      ]
-    },
-    {
-      "house": "HOH",
-      "role": "Public areas",
-      "role_es": "Áreas públicas",
-      "phase": "close",
-      "menu_group": "Housekeeping",
-      "items": [
-        {
-          "title": "Floors",
-          "title_es": "Pisos",
-          "detail": [
-            "Sweep the floors in the public areas."
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Swept floors"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "house": "HOH",
-      "role": "Room attendant",
-      "role_es": "Camarista de habitaciones",
-      "phase": "mid",
-      "menu_group": "Housekeeping",
-      "items": [
-        {
-          "title": "Bathroom",
-          "title_es": "Baño",
-          "detail": [
-            "Toilet bowl, base and seat scrubbed, no residue.",
-            "Sink and counter wiped, no hair/dust.",
-            "Mirror fingerprint-free.",
-            "Shower walls and glass clean, no soap residue.",
-            "Drain hair-free.",
-            "Tub clean and drained, if applicable.",
-            "Floor swept and mopped, no mildew.",
-            "Fresh towels hung.",
-            "All amenities filled, including soap, shampoo, conditioner, body wash."
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "wide shot capturing toilet, sink and shower in one frame"
-            }
-          ]
-        },
-        {
-          "title": "Bedroom",
-          "title_es": "Habitación",
-          "detail": [
-            "Bed made, linens no rips, tears, or wrinkles.",
-            "Logo facing upright direction.",
-            "Pillows and bedding restocked to par.",
-            "Carpet vacuumed.",
-            "Window shades left open for view.",
-            "Windows clean, with no fingerprints.",
-            "TV fingerprint and dust-free.",
-            "Mirrors fingerprint and dust-free.",
-            "Minibar and refrigerator clean, and nothing opened.",
-            "Patio and seating area cushions placed, patio swept, furniture wiped, if applicable."
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "wide shot from doorway showing bed and room"
-            }
-          ]
-        },
-        {
-          "title": "Mini Bar Pre Check-In",
-          "title_es": "Minibar antes del check-in",
-          "detail": [
-            "Mini bar confirmed: books, steamers, decanters, coffee.",
-            "Missing items logged and reordered, ticket auto-created."
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "on Yes: mini bar setup pre-arrival"
-            }
-          ]
-        },
-        {
-          "title": "Is everything in good condition and functioning properly?",
-          "title_es": "¿Todo está en buen estado y funcionando correctamente?",
-          "detail": [
-            "Bathroom fixtures.",
-            "No tears, rips, stains on curtains or carpets.",
-            "Windows opening and closing.",
-            "TV working."
-          ]
-        },
-        {
-          "title": "Were any lost items found?",
-          "title_es": "¿Se encontraron objetos perdidos?",
-          "detail": [
-            "Check behind curtains."
-          ]
-        },
-        {
-          "title": "Mark the room marked clean in PMS.",
-          "title_es": "Marcar la habitación como limpia en el PMS."
         }
       ]
     },
@@ -2769,6 +2196,21 @@
           ]
         },
         {
+          "section": "OPEN: SPACE & MAINTENANCE",
+          "title": "BARSTOOLS",
+          "detail": [
+            "ALL SURFACES CLEANED",
+            "REEDED METAL PEDESTALS CLEANED WITH TOWEL",
+            "EVERY TUESDAY - GROOVES BRUSHED OUT AND SCRUBBED THOROUGHLY"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Clean barstool / reeded grooves"
+            }
+          ]
+        },
+        {
           "title": "Take a photo of the machine the above strip came from.",
           "section": "Open: Bartender Daily",
           "proof": [
@@ -3064,43 +2506,16 @@
       "room": "Night Hawk",
       "items": [
         {
-          "title": "Leather Seating",
           "section": "MONTHLY",
+          "title": "Bar stools",
           "detail": [
-            "All leather seating conditioned."
+            "Bar stool cushions, pedestals, and all surfaces clean and free of stains"
           ],
           "proof": [
             {
               "kind": "photo",
-              "prompt": "Conditioned leather seating"
+              "prompt": "Clean bar stool seating"
             }
-          ]
-        },
-        {
-          "title": "Leather Seating: Maintenance",
-          "section": "MONTHLY",
-          "detail": [
-            "Is the leather seating in good condition?"
-          ]
-        },
-        {
-          "title": "Restrooms",
-          "section": "MONTHLY",
-          "detail": [
-            "All restrooms deep cleaned, including grout, fixtures, and hardware."
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Cleaned restrooms"
-            }
-          ]
-        },
-        {
-          "title": "Restrooms: Maintenance",
-          "section": "MONTHLY",
-          "detail": [
-            "Is everything in good condition?"
           ]
         },
         {
@@ -3117,30 +2532,16 @@
           ]
         },
         {
-          "title": "Storage Areas: Maintenance",
-          "section": "MONTHLY",
-          "detail": [
-            "Is everything in good condition?"
-          ]
-        },
-        {
           "title": "Undersides",
           "section": "MONTHLY",
           "detail": [
-            "Undersides of all tables, chairs, and bar stools cleaned."
+            "Undersides of BAR EQUIPMENT, GLASS STORAGE, AND THE BAR TOP CLEAN"
           ],
           "proof": [
             {
               "kind": "photo",
               "prompt": "Cleaned undersides"
             }
-          ]
-        },
-        {
-          "title": "Undersides: Maintenance",
-          "section": "MONTHLY",
-          "detail": [
-            "Are all of the undersides in good condition?"
           ]
         }
       ]
@@ -3491,20 +2892,6 @@
       "room": "Night Hawk",
       "items": [
         {
-          "title": "Splash Zone Set-Up",
-          "section": "Host: Splash Zone Set-Up",
-          "detail": [
-            "I ensured the splash station was properly set-up with glassware and bubbles.",
-            "I alerted the MOD/Cafe Bar if we needed any restocking from storage or the wine room."
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Completed Set-Up"
-            }
-          ]
-        },
-        {
           "title": "Entry Detail",
           "section": "Open: Entry Detail",
           "detail": [
@@ -3552,7 +2939,14 @@
             "Menus sorted, dirty ones thrown out, and more printed if needed.",
             "Place settings confirmed correct on each table for first turn.",
             "Wobble wedges, matches, business cards, and gift cards stock checked.",
-            "Handhelds charged and wiped down."
+            "Handhelds charged and wiped down.",
+            "SET UP SPLASH ZONE - TALL BLACK STAND & ARE LARGE SHELL"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "THE WHOLE HOST STAND WITH SPASH ZONE SET UP."
+            }
           ]
         },
         {
@@ -3717,10 +3111,10 @@
       "room": "Night Hawk",
       "items": [
         {
-          "title": "TaskMaverick",
           "section": "Open Daily",
+          "title": "Wklyprgrss hardware",
           "detail": [
-            "Ensure there is a TaskMaverick iPad for every team that needs one, and they have sufficient charge for the day.",
+            "Ensure there is an iPad for every team that needs one, and they have sufficient charge for the day.",
             "Report the issues to the MOD team."
           ]
         },
@@ -3871,7 +3265,7 @@
           "section": "Open Daily",
           "detail": [
             "A/C controls set to daytime.",
-            "Music daytime playlist on, volume confirmed walking the space.",
+            "BABY GRAND playlist on SHUFFLE [Not smart shuffle] - volume confirmed walking the space.",
             "Lighting set to daytime levels.",
             "Video: 30-second narrated walkthrough video."
           ],
@@ -3894,19 +3288,6 @@
             {
               "kind": "photo",
               "prompt": "Catch someone not in proper uniform"
-            }
-          ]
-        },
-        {
-          "title": "Splash Zone Setup",
-          "section": "Open Daily",
-          "detail": [
-            "Ensure the splash station was properly set up with glassware and bubbles."
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Completed Setup"
             }
           ]
         },
@@ -4113,6 +3494,26 @@
             {
               "kind": "photo",
               "prompt": "Lock storage door, make sure lock is fully engaged & door will not open"
+            }
+          ]
+        },
+        {
+          "title": "SCENT MACHINES",
+          "detail": [
+            "SCENT MACHINES PLUGGED in, stocked to at least 50% with oil, AND FUNCTIONING CORRECTLY AT: LOBBY, FALLEN EMPIRE, RESTROOMS, AND HALL OUTSIDE OF 200 / 201"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "FUNCTIONING SCENT MACHINE IN FE"
+            },
+            {
+              "kind": "photo",
+              "prompt": "FUNCTIONING SCENT MACHINE IN LOBBY"
+            },
+            {
+              "kind": "photo",
+              "prompt": "FUNCTIONING SCENT MACHINE OUTSIDE OF 200 / 201"
             }
           ]
         }
@@ -4616,7 +4017,7 @@
           "title": "Linens",
           "section": "EOS: Opening Server",
           "detail": [
-            "I folded 100 linens (2 packs of linens).",
+            "I folded minimum 1 LARGE bin completely full. YOU MUST CHECK OUT A MANAGER IF MORE FOLDS WILL BE NEEDED.",
             "I restocked the stations and bins with these linens.",
             "I completely cleared the back area and ensured there were no personal items left in the back space."
           ],
@@ -4673,7 +4074,7 @@
           "title": "Break Adherence",
           "section": "Transition: PM Server",
           "detail": [
-            "I clocked out for my break 30 minutes after arriving to work (3PM Servers- break at 3:30PM/ 4PM Servers break at 4:30PM)."
+            "I COMMUNICATED WITH MANAGEMENT TO VERIFY MY PLANNED BREAK TIME, AND TOOK MY BREAK ACCORDINGLY"
           ]
         },
         {
@@ -5220,66 +4621,6 @@
       "house": "FOH",
       "role": "Somm",
       "role_es": "Sommelier",
-      "phase": "mid",
-      "room": "Night Hawk",
-      "phase_label": "IN SERVICE",
-      "items": [
-        {
-          "title": "Be stocking wine all throughout the shift (once 2 bottles are out restock to make sure wine is cold).",
-          "section": "FULL ATTENTION NO LATER THAN 2PM"
-        },
-        {
-          "title": "Move back and forth between the bar and the floor",
-          "section": "FULL ATTENTION NO LATER THAN 2PM"
-        },
-        {
-          "title": "Always communicate to the bar when leaving on break",
-          "section": "FULL ATTENTION NO LATER THAN 2PM"
-        },
-        {
-          "title": "Help as much as possible with cocktail expo (when time allows).",
-          "section": "FULL ATTENTION NO LATER THAN 2PM"
-        },
-        {
-          "title": "Check in with Fallen at least once every hour",
-          "section": "FULL ATTENTION NO LATER THAN 2PM"
-        },
-        {
-          "title": "When time allows, clear tables and assist the bar as much as possible.",
-          "section": "FULL ATTENTION NO LATER THAN 2PM"
-        },
-        {
-          "title": "Be polishing through the entire night",
-          "section": "FULL ATTENTION NO LATER THAN 2PM"
-        },
-        {
-          "title": "Make sure glassware is organized, in order and in presentable order",
-          "section": "FULL ATTENTION NO LATER THAN 2PM",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Glassware organized and presentable"
-            }
-          ]
-        },
-        {
-          "title": "Work with bar backs and continue to train as much as possible",
-          "section": "FULL ATTENTION NO LATER THAN 2PM"
-        },
-        {
-          "title": "Use larger glasses for bottle service white or red",
-          "section": "FULL ATTENTION NO LATER THAN 2PM"
-        },
-        {
-          "title": "Use classic glasses for sparkling wine",
-          "section": "FULL ATTENTION NO LATER THAN 2PM"
-        }
-      ]
-    },
-    {
-      "house": "FOH",
-      "role": "Somm",
-      "role_es": "Sommelier",
       "phase": "close",
       "room": "Night Hawk",
       "items": [
@@ -5492,7 +4833,7 @@
           "title": "Walkway & Hearth / Grill Statues",
           "section": "Open: Space Readiness",
           "detail": [
-            "Bulbs, base, and all features / surfaces polished."
+            "Bulbs, base, and all features / surfaces WIPED, COBWEBS CLEARED"
           ],
           "proof": [
             {
@@ -5549,15 +4890,16 @@
           "title": "Dining Reset Complete",
           "section": "Mid-Day: Dining & Storage Reset",
           "detail": [
-            "Checked in with servers and MOD on what needed tackling.",
-            "Horse-brushed all open seating, cleared crumbs, and debris.",
-            "Entire space swept, including under tables, hallways, and patios.",
-            "All server stations restocked with glassware, silverware, linens.",
-            "Table lamps placed and table settings centered.",
-            "Fridges restocked with non-alcoholic beverages.",
-            "Table and chair bases polished.",
-            "Wood backboards and dining room surfaces wiped.",
-            "To-go area checked and restocked from storage."
+            "- Checked in with servers and MOD on what needed tackling.",
+            "- Horse-brushed all open seating, cleared crumbs, and debris.",
+            "- Entire space swept, including under tables, hallways, and patios.",
+            "- All server stations restocked with glassware, silverware, linens.",
+            "- Table lamps placed and table settings centered.",
+            "- Fridges restocked with non-alcoholic beverages.",
+            "- Table and chair bases polished.",
+            "- Wood backboards and dining room surfaces wiped.",
+            "- To-go area checked and restocked from storage.",
+            "- Get 3 light bars from office, 1 for the side station and 2 for the Main service station."
           ]
         },
         {
@@ -5603,6 +4945,20 @@
             "Empty boxes broken down and taken to recycling bin",
             "Floor swept of any debris"
           ]
+        },
+        {
+          "section": "MID-DAY: DINING & STORAGE RESET",
+          "title": "FIREPLACES & FIRE PITS",
+          "detail": [
+            "GARBAGE REMOVED FROM WITHIN FIREPLACES & FIRE PITS",
+            "INSIDE / LEDGES SCRUBBED OF SPILLS & SCUFFS"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "CLEAN FIREPIT"
+            }
+          ]
         }
       ]
     },
@@ -5617,11 +4973,12 @@
           "title": "Front Close",
           "section": "Close: Front",
           "detail": [
-            "All tables wiped, and table and chair bases polished.",
-            "All seating wiped, no crumbs or debris.",
-            "All service stations cleared and reset.",
-            "Dishwasher filter and strainer at service station cleaned.",
-            "All landscape, perimeter spaces, and lagoon sand swept for garbage and debris.",
+            "- All tables wiped, and table and chair bases polished.",
+            "- All seating wiped, no crumbs or debris.",
+            "- All service stations cleared and reset.",
+            "- Dishwasher filter and strainer at service station cleaned.",
+            "- All landscape, perimeter spaces, and lagoon sand swept for garbage and debris.",
+            "- return all 3 light bars from the side servic station (11) and the main service station to the office and be sure to plug in to chare in the charging station.",
             "Video: 30-second narrated walkthrough video."
           ],
           "proof": [
@@ -5755,23 +5112,10 @@
       "room": "Night Hawk",
       "items": [
         {
-          "title": "Leather Seating",
           "section": "MONTHLY",
+          "title": "BOOTH Seating: Maintenance",
           "detail": [
-            "All leather seating conditioned."
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Conditioned leather seating"
-            }
-          ]
-        },
-        {
-          "title": "Leather Seating: Maintenance",
-          "section": "MONTHLY",
-          "detail": [
-            "Is the leather seating in good condition?"
+            "BOOTH CUSHIONS AND SURFACES CLEAN AND FREE OF STAINS / GUM / DEBRIS"
           ]
         },
         {
@@ -5788,13 +5132,6 @@
           ]
         },
         {
-          "title": "Restrooms: Maintenance",
-          "section": "MONTHLY",
-          "detail": [
-            "Is everything in good condition?"
-          ]
-        },
-        {
           "title": "Storage Areas",
           "section": "MONTHLY",
           "detail": [
@@ -5808,30 +5145,16 @@
           ]
         },
         {
-          "title": "Storage Areas: Maintenance",
-          "section": "MONTHLY",
-          "detail": [
-            "Is everything in good condition?"
-          ]
-        },
-        {
           "title": "Undersides",
           "section": "MONTHLY",
           "detail": [
-            "Undersides of all tables, chairs, and bar stools cleaned."
+            "Undersides of all tables AND chairs CLEAN AND FREE OF GUM, DEBRIS, ETC."
           ],
           "proof": [
             {
               "kind": "photo",
               "prompt": "Cleaned undersides"
             }
-          ]
-        },
-        {
-          "title": "Undersides: Maintenance",
-          "section": "MONTHLY",
-          "detail": [
-            "Are all of the undersides in good condition?"
           ]
         },
         {
@@ -5845,13 +5168,6 @@
               "kind": "photo",
               "prompt": "Furniture"
             }
-          ]
-        },
-        {
-          "title": "Furniture: Maintenance",
-          "section": "MONTHLY",
-          "detail": [
-            "Is everything in good condition?"
           ]
         }
       ]
@@ -5945,6 +5261,19 @@
           "detail": [
             "Is everything in good condition?"
           ]
+        },
+        {
+          "section": "WEEKLY",
+          "title": "UMBRELLAS",
+          "detail": [
+            "DETAIL UMBRELLAS INCLUDING CANOPY, POLE, AND RIBS"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "DETAILED UMBRELLA"
+            }
+          ]
         }
       ]
     },
@@ -5963,7 +5292,7 @@
           ],
           "proof": [
             {
-              "kind": "note",
+              "kind": "photo",
               "prompt": "The number"
             }
           ]
@@ -5976,7 +5305,7 @@
           ],
           "proof": [
             {
-              "kind": "note",
+              "kind": "photo",
               "prompt": "The number"
             }
           ]
@@ -5984,11 +5313,11 @@
         {
           "title": "Take a photo of the machine or bucket the above strip came from:",
           "section": "Open: Dish",
-          "detail": [
-            "<p>Machine 1</p>",
-            "<p>Machine 2</p>",
-            "<p>Machine 3</p>",
-            "<p>Bucket</p>"
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Machine or bucket"
+            }
           ]
         },
         {
@@ -7102,6 +6431,9 @@
               "kind": "photo",
               "prompt": "Clean the floor and counters"
             }
+          ],
+          "detail": [
+            "detail all work space surfaces, including sides and underneath all counters and shelving"
           ]
         },
         {
@@ -7268,29 +6600,20 @@
           "title": "Stock Fallen Empire coasters"
         },
         {
+          "title": "CANDLES",
+          "detail": [
+            "STOCK CANDLES FOR THE EVENING",
+            "VALIDATE STOCK - IF LESS THAN 5 DAYS STOCK REMAINING ALERT A MANAGER"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "CANDLE SUPPLY BACK STOCK"
+            }
+          ]
+        },
+        {
           "title": "Dust the top of speakers"
-        }
-      ]
-    },
-    {
-      "house": "FOH",
-      "role": "Main",
-      "role_es": "Principal",
-      "phase": "mid",
-      "room": "Fallen Empire",
-      "phase_label": "FIRST CUT",
-      "items": [
-        {
-          "title": "Stock back up waters, beers & N/As"
-        },
-        {
-          "title": "Roll 100 Linens"
-        },
-        {
-          "title": "Polish all Silverware & Plates"
-        },
-        {
-          "title": "Get dish caught up on any dirty glassware"
         }
       ]
     },
@@ -7348,6 +6671,33 @@
         },
         {
           "title": "Write Guest notes on Chits"
+        },
+        {
+          "title": "Refrigeration",
+          "detail": [
+            "detail all refrigeration, all surfaces, including:",
+            "sides, door frame, gaskets, and interior shelving"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "detailed gaskets"
+            }
+          ]
+        },
+        {
+          "title": "dining room",
+          "detail": [
+            "detail all tables, including bases & pedestals",
+            "brush all chairs with stiff bristle brush, detail metal surfaces as needed",
+            "check vents above speakers and kitchen door for dust - detail with dry towel as needed"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "shiny table base"
+            }
+          ]
         }
       ]
     },
