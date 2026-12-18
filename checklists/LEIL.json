@@ -14,21 +14,6 @@
           ]
         },
         {
-          "title": "IF IT IS MONDAY, I PRINTED NEW CHECKLISTS FOR ALL DEPARTMENTS AND PUT ON THE CORRESPONDING CLIPBOARD",
-          "detail": [
-            "About 5 minutes"
-          ],
-          "days": [
-            "MONDAY"
-          ]
-        },
-        {
-          "title": "I RETRIEVED ALL PACKAGES AND BROKE THEM DOWN.",
-          "detail": [
-            "About 15 minutes"
-          ]
-        },
-        {
           "title": "I SET ALL AC UNITS TO THE APPROPRIATE TEMPERATURE FOR THE WEATHER.",
           "detail": [
             "About 1 minute"
@@ -68,12 +53,6 @@
           "title": "I PERFORMED THE DAILY FINANCIAL ADMINISTRATIVE DUTIES, INCLUDING SAFE COUNTS  & TIP SREADSHEET.",
           "detail": [
             "About 30 minutes"
-          ],
-          "proof": [
-            {
-              "kind": "note",
-              "prompt": "The safe counts and tip spreadsheet done"
-            }
           ]
         },
         {
@@ -90,12 +69,6 @@
         },
         {
           "title": "I RESPONDED TO ALL PENDING EMAILS.",
-          "detail": [
-            "About 30 minutes"
-          ]
-        },
-        {
-          "title": "I POSTED CTUIT BEFORE 4PM.",
           "detail": [
             "About 30 minutes"
           ]
@@ -128,12 +101,6 @@
           "title": "I CREATED AND COMMUNICATED THE PRESHIFT BRIEFING (DAILY MEMO) FOR THE CREW AND POSTED ON WHATSAPP.",
           "detail": [
             "About 15 minutes"
-          ],
-          "proof": [
-            {
-              "kind": "note",
-              "prompt": "The preshift briefing posted to WhatsApp"
-            }
           ]
         },
         {
@@ -158,24 +125,12 @@
           "title": "I SUPERVISED THE SETUP OF THE DINING AND BAR AREAS.",
           "detail": [
             "About 30 minutes"
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The dining and bar areas set up"
-            }
           ]
         },
         {
           "title": "I ENSURED THE THE MULTIFOLD TOWELS IN THE RESTROOM WERE EXCHANGED FOR CH LINEN LIKE TOWELS",
           "detail": [
             "About 5 minutes"
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The restroom with CH linen-like towels in place"
-            }
           ]
         },
         {
@@ -185,13 +140,7 @@
           ]
         },
         {
-          "title": "I MADE SURE STAFF WAS LINED UP TO START SEATING AND THE RESTAURANT WAS 100% READY BY 4:55PM",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The restaurant service-ready with staff lined up"
-            }
-          ]
+          "title": "I MADE SURE STAFF WAS LINED UP TO START SEATING AND THE RESTAURANT WAS 100% READY BY 4:55PM"
         }
       ]
     },
@@ -202,16 +151,7 @@
       "phase": "close",
       "items": [
         {
-          "title": "I ENSURED AT LEAST ONE MOD WAS ON THE FLOOR WITH THE STAFF DIRECTLY ASSIGING AND MANAGING CLOSING TASKS ALONG WITH SETTING A TONE FOR A NON-SOCIAL AND RAPID CLOSE",
-          "detail": [
-            "About 30 minutes"
-          ]
-        },
-        {
-          "title": "I ORDERED RED ROSE PETALS FOR THE NEXT DAY'S ANNIVERSARIES IF NECESSARY"
-        },
-        {
-          "title": "ONCE I WAKLKED THE ENTIRE SPACE TO CONFIRM NO GUESTS WERE PRESENT I PUT ON THE CLEAN LIGHT SETTING ALERTED ALL STAFF TO A CLEAR HOUSE TO ALLOW FOR DEEP CLEANING PROTOCOLS AS WELL AS TURNING OFF THE STAR CEILING",
+          "title": "After confirming the space is guest-free, set the lights to Clean, notify staff to begin deep cleaning.",
           "detail": [
             "About 5 minutes"
           ]
@@ -235,12 +175,6 @@
           "title": "I RECEIVED AND COUNTED ALL CHECKOUTS & ENTERED THEM INTO THE TIP SPREADSHEET AND STORED ALL CASH IN THE SAFE",
           "detail": [
             "About 15 minutes"
-          ],
-          "proof": [
-            {
-              "kind": "note",
-              "prompt": "The checkouts entered and cash stored in the safe"
-            }
           ]
         },
         {
@@ -250,33 +184,15 @@
           "title": "I CLOSED OUT THE DAY ON TOAST"
         },
         {
-          "title": "I CHECKED THE RESTROOMS FOR A THOROUGH CLEAN AND STOCKING AND ENSURED ALL TRASH WAS EMPTIED THROUGHOUT THE SPACE BEFORE THE CLOSING STAFF CLOCKED OUT",
-          "detail": [
-            "About 5 minutes"
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The restrooms clean and stocked, trash emptied"
-            }
-          ]
-        },
-        {
           "title": "I CHECKED AND SIGNED OFF ON ALL CHECKLISTS IN THE HOUSE",
           "detail": [
             "About 20 minutes"
           ]
         },
         {
-          "title": "I CHECKED OUT THE CLEANLINESS AND ORGANIZATION OF THE ENTIRE SPACE MADE SURE THE BACK ALLEY WAS CLEAN AND ALL LEFTOVER DIRTY LINENS WERE IN LINEN BASKET",
+          "title": "Check the space and back alley for cleanliness and organization, and place all dirty linens in the linen basket.",
           "detail": [
             "About 10 minutes"
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The space clean and the back alley clear, dirty linens in the basket"
-            }
           ]
         },
         {
@@ -292,25 +208,13 @@
           ]
         },
         {
-          "title": "I ENSURED THE CH LINEN-LIKES(PAPERTOWELS) WERE EXCHANGED FOR THE BROWN MULTI-FOLD PAPER TOWELS IN THE RESTROOM",
-          "detail": [
-            "About 5 minutes"
-          ]
-        },
-        {
           "title": "I CONFIRMED ALL HANDHELDS AND IPADS WERE STORED AND CHARGING",
           "detail": [
             "About 5 minutes"
           ]
         },
         {
-          "title": "I COMPLETED THE MANAGER LOG NOTES IN CTUIT",
-          "proof": [
-            {
-              "kind": "note",
-              "prompt": "The manager log notes completed in Ctuit"
-            }
-          ]
+          "title": "I COMPLETED THE MANAGER LOG NOTES"
         },
         {
           "title": "I TOOK OUT OFFICE TRASH AND TIDIED THE OFFICE FOR THE NEXT DAY",
@@ -328,12 +232,6 @@
           "title": "I ENUSURED THERE WAS NO TRASH OR DEBRIS AROUND THE FACADE OF THE BUILDING AND CLEANED AS NECESSARY",
           "detail": [
             "About 10 minutes"
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The building facade clear of trash and debris"
-            }
           ]
         },
         {
@@ -352,12 +250,6 @@
           "title": "I ENSURED FRONT DOOR, DUMPSTER DOOR, AND EMPLOYEE ENTRY DOOR WERE CLOSED AND LOCKED",
           "detail": [
             "About 10 minutes"
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The front, dumpster and employee doors closed and locked"
-            }
           ]
         }
       ]
@@ -379,12 +271,6 @@
           "title": "I ENSURED THAT THE LAGOON WAS FREE OF DEBRIS BY SKIMMING IT ENTIRELY AND ALERTED BEASTMAN AS NEEDED WITH ANY SCENT OR DEEP CLEANLINESS ISSUES",
           "detail": [
             "About 10 minutes"
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The lagoon skimmed and free of debris"
-            }
           ]
         },
         {
@@ -427,12 +313,6 @@
           "title": "I CHECKED THAT ALL FLOOR LANTERNS WERE PROPERLY SEATED AND ILLUMNATED AND NO TRASH WAS PRESENT SURROUNDING THEM",
           "detail": [
             "About 10 minutes"
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The floor lanterns seated, illuminated and clear of trash"
-            }
           ]
         },
         {
@@ -445,12 +325,6 @@
           "title": "AT 4:45PM I PERFORMED A FINAL WALKTHROUGH OF THE SPACE AND SIGNED OFF ON BEING SERVICE READY WITH THE CREW",
           "detail": [
             "About 10 minutes"
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The space service-ready at the 4:45pm walkthrough"
-            }
           ]
         },
         {
@@ -469,12 +343,6 @@
           "title": "AT MINIMUM EACH HOUR I PERSONALLY CHECKED RESTROOMS TO ENSURE THAT THEY WERE STOCKED AND CLEANED AND ASSIGNED AND COMPLETED TASKS PERSONALLY AS NEEDED",
           "detail": [
             "About 10 minutes"
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The restrooms stocked and clean on the hourly check"
-            }
           ]
         },
         {
@@ -499,12 +367,6 @@
       "items": [
         {
           "title": "BY SUNDAY I CHECKED THE MENU LEVELS AND SENT AN ORDER TO BEASTMAN TO LAST US THE WEEK IF NEEDED",
-          "proof": [
-            {
-              "kind": "note",
-              "prompt": "The menu order sent to Beastman"
-            }
-          ],
           "section": "WEEKLY"
         },
         {
@@ -544,23 +406,7 @@
           "section": "WEEKLY"
         },
         {
-          "title": "I EXECUTED THE MEGATRACKER IN FULL BEFORE  THE DAY OF THE WEEKLY MEETING",
-          "proof": [
-            {
-              "kind": "note",
-              "prompt": "The megatracker executed in full"
-            }
-          ],
-          "section": "WEEKLY"
-        },
-        {
           "title": "I ENSURED THE DCR WAS ENTERED AND ACCURATELY BALANCING WITH CTUIT OPS STATEMENT BEFORE THE DAY OF THE MEETING + REACHED TO CHRYSTA FOR ANY CLARITY OR ADJUSTMENTS NEEDED",
-          "proof": [
-            {
-              "kind": "note",
-              "prompt": "The DCR balanced against the Ctuit ops statement"
-            }
-          ],
           "section": "WEEKLY"
         },
         {
@@ -603,43 +449,19 @@
           "title": "I filled the lamp oil in my section"
         },
         {
-          "title": "I called for silverware and polished all thst was available  (at least 2 racks)",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "At least 2 racks of polished silverware"
-            }
-          ]
+          "title": "I called for silverware and polished all thst was available  (at least 2 racks)"
         },
         {
           "title": "I completed my check out and presented the finished tasks to mod"
         },
         {
-          "title": "Detail 50s Server Station: remove items/trash, wiped shelves/counters, restock plates, linen, & silver. Check around cabinet & clear dropped items.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The 50s server station detailed and restocked"
-            }
-          ]
+          "title": "Detail 50s Server Station: remove items/trash, wiped shelves/counters, restock plates, linen, & silver. Check around cabinet & clear dropped items."
         },
         {
-          "title": "Detail Bar Server Station: remove items/trash, wiped shelves/counters, restock plates, linen, & silver. Orginize tea pots + glassware on shelves",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The bar server station detailed, tea pots and glassware organized"
-            }
-          ]
+          "title": "Detail Bar Server Station: remove items/trash, wiped shelves/counters, restock plates, linen, & silver. Orginize tea pots + glassware on shelves"
         },
         {
-          "title": "Detail Expo Server Station: remove items/trash, wiped shelves/counters, restock plates, linen, & silver. Check around cabinet & clear dropped items.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The expo server station detailed and restocked"
-            }
-          ]
+          "title": "Detail Expo Server Station: remove items/trash, wiped shelves/counters, restock plates, linen, & silver. Check around cabinet & clear dropped items."
         },
         {
           "title": "Ran all marking trays through dish and returned them to each server station/bar (2 each)"
@@ -678,13 +500,7 @@
           "title": "I spot checked under the tables in my section (keeping an eye out for service items on the ground)"
         },
         {
-          "title": "I called for silverware and polished all thst was available  (at least 2 racks)",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "At least 2 racks of polished silverware"
-            }
-          ]
+          "title": "I called for silverware and polished all thst was available  (at least 2 racks)"
         },
         {
           "title": "I filled the lamp oil in my section"
@@ -693,22 +509,10 @@
           "title": "I completed my check out and presented the finished tasks to mod"
         },
         {
-          "title": "I detailed 60s Server Station: remove items/trash, wiped shelves/counters, restock plates, linen, & silver. Check around cabinet & clear dropped items.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The 60s server station detailed and restocked"
-            }
-          ]
+          "title": "I detailed 60s Server Station: remove items/trash, wiped shelves/counters, restock plates, linen, & silver. Check around cabinet & clear dropped items."
         },
         {
-          "title": "I washed and polished all water pictchers.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The water pitchers washed and polished"
-            }
-          ]
+          "title": "I washed and polished all water pictchers."
         },
         {
           "title": "I completed the day\"s weekly sidework"
@@ -721,351 +525,6 @@
         },
         {
           "title": "I took a final lap thru the restaruant to mis en place"
-        }
-      ]
-    },
-    {
-      "house": "FOH",
-      "role": "Bar prep",
-      "role_es": "Preparación de barra",
-      "phase": "open",
-      "items": [
-        {
-          "title": "DOWNSTAIRS COOLERS: I cleaned shelves, interiors, door tracks, and gaskets; removed spills / mildew, rotated stock, and reported damaged seals.",
-          "days": [
-            "MONDAY"
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The downstairs coolers cleaned and restocked"
-            }
-          ]
-        },
-        {
-          "title": "UPSTAIRS COOLERS: I cleaned shelves, interiors, door tracks, and gaskets; removed spills / mildew, rotated stock, and reported damaged seals.",
-          "days": [
-            "TUESDAY"
-          ]
-        },
-        {
-          "title": "PATIO FRIDGE: I cleaned shelves, interiors, door tracks, and gaskets; checked dates, rotated stock, and reported seal or temperature issues.",
-          "days": [
-            "WEDNESDAY"
-          ]
-        },
-        {
-          "title": "CV & WINE ROOM (1 OF 2): I shelved loose stock, organized liquor / wine, wiped accessible shelves, cleared floor clutter, and broke down empty boxes.",
-          "days": [
-            "THURSDAY"
-          ]
-        },
-        {
-          "title": "DOWNSTAIRS DETAIL: I cleaned beneath the guest-side bar top by ADA seating, all three wells / syrup areas, and barback shelving including under marble.",
-          "days": [
-            "FRIDAY"
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The downstairs bar detailed - under the bar top, wells and barback shelving"
-            }
-          ]
-        },
-        {
-          "title": "CV & WINE ROOM (2 OF 2): I reset liquor / wine storage, shelved loose stock, wiped spills, cleared walkways, and removed empty boxes.",
-          "days": [
-            "SATURDAY"
-          ]
-        },
-        {
-          "title": "UPSTAIRS DETAIL: I cleaned the freezer interior, under-bar areas by POS / mixer / wine glasses, and back-bar cabinet shelves; reported excess ice buildup.",
-          "days": [
-            "SUNDAY"
-          ],
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The upstairs bar detailed - freezer, under-bar and back-bar shelves"
-            }
-          ]
-        },
-        {
-          "title": "I reviewed backup juices, syrups, batches, and the par sheet; identified what must be made today and prioritized longer tasks first."
-        },
-        {
-          "title": "I set out clean prep tools and containers, then made syrups, juices, and batches while the opener set up the bars."
-        },
-        {
-          "title": "I washed produce as needed, inspected precut garnishes, used older usable product first (FIFO), and discarded spoiled product."
-        },
-        {
-          "title": "I prepared fresh garnishes and confirmed service and backup quantities met the day’s pars.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The fresh garnishes prepped to par"
-            }
-          ]
-        },
-        {
-          "title": "I labeled and dated all prep, stored perishables promptly, and rotated backup product in the appropriate storage areas."
-        },
-        {
-          "title": "I checked tomatoes, ice cream, Turkish delights, and other bar service items against pars and replenished as needed."
-        },
-        {
-          "title": "I restocked NA beverage fridges early enough for product to be cold for service."
-        },
-        {
-          "title": "I placed the next-day order through the usual process and notified the bar lead / MOD of urgent shortages or unavailable items.",
-          "proof": [
-            {
-              "kind": "note",
-              "prompt": "The next-day order placed and shortages flagged"
-            }
-          ]
-        },
-        {
-          "title": "I washed, rinsed, and sanitized prep tools and food-contact surfaces; cleaned and reset the prep space.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The prep space cleaned and reset"
-            }
-          ]
-        },
-        {
-          "title": "I communicated prep quantities, shortages, and unfinished work to the opener / bar lead before ending my prep shift."
-        },
-        {
-          "title": "BAR LEAD / MOD: I reviewed prep handoff and confirmed today’s weekly assignment was completed or reassigned."
-        },
-        {
-          "title": "ISSUES / LOW STOCK / HANDOFF — Include item, location, action needed, and who was notified.",
-          "proof": [
-            {
-              "kind": "note",
-              "prompt": "Any issues, low stock or handoff for the next shift"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "house": "FOH",
-      "role": "Bartender",
-      "role_es": "Cantinero",
-      "phase": "open",
-      "items": [
-        {
-          "title": "I reviewed the prep handoff, par sheet, low-stock items, and any equipment or product issues with the bar lead / MOD."
-        },
-        {
-          "title": "I received and confirmed my bar bank with the MOD, if assigned."
-        },
-        {
-          "title": "I checked bar coolers / freezers for proper operation and closed doors; reported temperature issues, damaged gaskets, or ice buildup preventing a seal."
-        },
-        {
-          "title": "I turned on bar dish equipment as applicable, checked chemical levels, and confirmed it was ready before washing service items."
-        },
-        {
-          "title": "I set out clean tools, containers, bar mats, and towels; prepared sanitizer at the approved concentration and checked it with the correct test strips."
-        },
-        {
-          "title": "I confirmed handwashing sinks were clean, unobstructed, and stocked with soap and paper towels."
-        },
-        {
-          "title": "I inspected ice wells and scoops, then filled wells for service and stored scoops hygienically."
-        },
-        {
-          "title": "I stocked liquor, wine, beer, NA beverages, and cocktail batches upstairs and downstairs; filled working bottles and bitters as needed."
-        },
-        {
-          "title": "I stocked clean, polished glassware and other bar service items evenly across the bars.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The polished glassware stocked across both bars"
-            }
-          ]
-        },
-        {
-          "title": "I put out usable precut garnishes first for FIFO, checked backup garnish pars, and stocked syrups, juices, and mixers."
-        },
-        {
-          "title": "I set up tomatoes, ice cream, Turkish delights, and other required bar service items in their designated locations."
-        },
-        {
-          "title": "I confirmed open wines and perishable prep were labeled / dated and stored correctly; discarded unusable product."
-        },
-        {
-          "title": "I removed bottle caps / covers for service as applicable and stored clean covers in their designated place."
-        },
-        {
-          "title": "I wiped bar tops, back bars, POS exteriors, guest-facing surfaces, and bar seats; removed sticky residue and clutter.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The bar tops and guest-facing surfaces wiped clean"
-            }
-          ]
-        },
-        {
-          "title": "I organized service shelves and cabinets, checked trash liners, and spot-cleaned the bar floor as needed."
-        },
-        {
-          "title": "I checked POS readiness and receipt paper, then communicated 86s, shortages, and urgent orders to the bar lead / MOD.",
-          "proof": [
-            {
-              "kind": "note",
-              "prompt": "The 86s, shortages and urgent orders passed to the bar lead / MOD"
-            }
-          ]
-        },
-        {
-          "title": "I took a final lap of both bars to confirm setup, stock, tools, and guest-facing areas were ready for service.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Both bars set, stocked and service-ready"
-            }
-          ]
-        },
-        {
-          "title": "BAR LEAD / MOD: I inspected the opening setup and confirmed the bars were service-ready"
-        },
-        {
-          "title": "ISSUES / LOW STOCK / HANDOFF — Include item, location, action needed, and who was notified.",
-          "proof": [
-            {
-              "kind": "note",
-              "prompt": "Any issues, low stock or handoff for the shift"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "house": "FOH",
-      "role": "Bartender",
-      "role_es": "Cantinero",
-      "phase": "close",
-      "items": [
-        {
-          "title": "I restocked liquor, wine, beer, NA beverages, service cabinets, and to-go items upstairs and downstairs to the established pars."
-        },
-        {
-          "title": "I refilled working batches, cheater bottles, and bitters as needed; recorded next-shift syrup / juice / batch quantities and urgent orders."
-        },
-        {
-          "title": "I returned fruit, ice cubes, ice cream, tomatoes, Turkish delights, and other perishables to their proper storage locations."
-        },
-        {
-          "title": "I inspected and stored garnishes, labeled / dated usable prep, discarded bad product, and rotated stock FIFO."
-        },
-        {
-          "title": "I pumped / preserved open wine as appropriate, dated it, and stored it in the designated location."
-        },
-        {
-          "title": "I washed, polished, and put away glassware, bar tools, and service items; emptied all bus tubs and assisted dish as needed."
-        },
-        {
-          "title": "I fully closed both wells only after all drinks were complete; burned ice and washed, rinsed, sanitized, and air-dried ice wells and scoops.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The ice wells burned, sanitized and air-drying"
-            }
-          ]
-        },
-        {
-          "title": "I washed removable bar mats and drain trays and left them in the designated place to air-dry."
-        },
-        {
-          "title": "I cleaned bar sinks and accessible strainers, removed food / debris, and left handwashing sinks clean and unobstructed."
-        },
-        {
-          "title": "I cleaned working bottle exteriors and necks, fitted clean caps / covers as applicable, and left wells clean with bottles capped."
-        },
-        {
-          "title": "I wiped bar tops, back bars, POS exteriors, guest-facing surfaces, and bar seats; removed sticky residue and dried surfaces.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The bar tops and guest-facing surfaces wiped and dried"
-            }
-          ]
-        },
-        {
-          "title": "I wiped beneath bar edges and syrup areas, spot-cleaned shelving, and removed spills from refrigerator interiors, handles, and door seals."
-        },
-        {
-          "title": "I organized upstairs and downstairs service cabinets; removed food debris, loose utensils, dirty linens, and clutter."
-        },
-        {
-          "title": "I emptied trash and broken-glass containers safely, cleaned bins as needed, replaced liners, and removed cardboard / debris."
-        },
-        {
-          "title": "I swept behind both bars and spot-mopped spills; left work areas and walkways clear.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Behind both bars swept and mopped, walkways clear"
-            }
-          ]
-        },
-        {
-          "title": "I emptied sanitizer containers, sent dirty towels / linens to the designated collection area, and restocked clean towels for the next shift."
-        },
-        {
-          "title": "I cleaned and shut down bar dish equipment, if assigned, following equipment instructions; left refrigeration running."
-        },
-        {
-          "title": "I stored equipment only in its designated place; nothing was left on upholstered seating."
-        },
-        {
-          "title": "I confirmed today’s weekly assignment on BAR PREP & WEEKLY was initialed, or documented the reason and arranged follow-up with the bar lead / MOD."
-        },
-        {
-          "title": "I closed checks and returned my bank / checkout to the MOD; communicated all low stock, 86s, broken items, pest activity, and equipment issues.",
-          "proof": [
-            {
-              "kind": "note",
-              "prompt": "Low stock, 86s, broken items and equipment issues reported to the MOD"
-            }
-          ]
-        },
-        {
-          "title": "I took a final lap upstairs and downstairs, confirmed cold-storage doors were shut and stock secure, and obtained bar lead / MOD approval before clocking out.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Both bars closed, cold-storage doors shut and stock secure"
-            }
-          ]
-        },
-        {
-          "title": "BAR LEAD / MOD: I inspected both bars, reviewed issues on all three sections, and approved the close"
-        },
-        {
-          "title": "ISSUES / LOW STOCK / HANDOFF — Include item, location, action needed, and who was notified.",
-          "proof": [
-            {
-              "kind": "note",
-              "prompt": "Any issues, low stock or handoff for the next shift"
-            }
-          ]
-        },
-        {
-          "title": "I WIPED THE DOWNSTAIRS BACK BAR: TOP, UNDERNEATH, FRIDGE HANDLES AND WOOD PANELS.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The downstairs back bar from the barback station across, top and fridge handles in frame"
-            }
-          ]
         }
       ]
     },
@@ -1263,13 +722,7 @@
           "title": "Wiped Down All Pos Screens"
         },
         {
-          "title": "Polish Wine Cellar And Mirrors (With Glass Cleaner) And Wipe Down Bathroom Frames",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The wine cellar and mirrors polished"
-            }
-          ]
+          "title": "Polish Wine Cellar And Mirrors (With Glass Cleaner) And Wipe Down Bathroom Frames"
         },
         {
           "title": "I Spot Swept And Spot Mopped The Restaurant, Restrooms, And Stairs As Needed"
@@ -1278,13 +731,7 @@
           "title": "Set Up Bussing Cart With: Bags, Ramekins, Towels, Boxes, Foil"
         },
         {
-          "title": "I Detailed All The Tables In My Section (Including Booths), Ensuring Setups Were Complete, Properly Arranged, And Silverware, Water Glasses And Plates Were Polished.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The tables in my section detailed and set, silverware and glassware polished"
-            }
-          ]
+          "title": "I Detailed All The Tables In My Section (Including Booths), Ensuring Setups Were Complete, Properly Arranged, And Silverware, Water Glasses And Plates Were Polished."
         },
         {
           "title": "Wiped Down / Detailed All Ledges And Tailings Throughout The Restaurant As Needed"
@@ -1296,13 +743,7 @@
           "title": "I Inspected Each Floor Lantern For Completeness And Alerted Management Of Any Irregularities Or Damages"
         },
         {
-          "title": "I Assisted In Lighting All Lanterns Prior To Service",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "All floor lanterns lit before service"
-            }
-          ]
+          "title": "I Assisted In Lighting All Lanterns Prior To Service"
         },
         {
           "title": "Brew Tea At 4:45"
@@ -1314,13 +755,7 @@
           "title": "Complete 1 Figma Task"
         },
         {
-          "title": "I Unpacked Any Packages/Deliveries In Backyard, Informed The Mod Of Thier Contents (Amazon Especially), And Stocked Them In Thier Appropriate Locations, And Broke Down The Boxes",
-          "proof": [
-            {
-              "kind": "note",
-              "prompt": "Deliveries unpacked and contents (Amazon especially) reported to the MOD"
-            }
-          ]
+          "title": "I Unpacked Any Packages/Deliveries In Backyard, Informed The Mod Of Thier Contents (Amazon Especially), And Stocked Them In Thier Appropriate Locations, And Broke Down The Boxes"
         }
       ]
     },
@@ -1457,6 +892,539 @@
         },
         {
           "title": "I Called For Silverware, Polished All That Was Available And Checked The Kitchen For Any Loose Items To Be Polished"
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Morning crew",
+      "role_es": "Equipo de mañana",
+      "phase": "open",
+      "items": [
+        {
+          "title": "I reviewed backup juices, syrups, batches, and the par sheet; identified what must be made today and prioritized longer tasks first."
+        },
+        {
+          "title": "I set out clean prep tools and containers, then made syrups, juices, and batches while the opener set up the bars."
+        },
+        {
+          "title": "I washed produce as needed, inspected precut garnishes, used older usable product first (FIFO), and discarded spoiled product."
+        },
+        {
+          "title": "I prepared fresh garnishes and confirmed service and backup quantities met the day’s pars.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Today's fresh garnishes prepped and at par"
+            }
+          ]
+        },
+        {
+          "title": "I labeled and dated all prep, stored perishables promptly, and rotated backup product in the appropriate storage areas.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Prep labeled and dated, stored in its place"
+            }
+          ]
+        },
+        {
+          "title": "I checked tomatoes, ice cream, Turkish delights, and other bar service items against pars and replenished as needed."
+        },
+        {
+          "title": "I restocked NA beverage fridges early enough for product to be cold for service.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "NA beverage fridges stocked for service"
+            }
+          ]
+        },
+        {
+          "title": "I placed the next-day order through the usual process and notified the bar lead / MOD of urgent shortages or unavailable items."
+        },
+        {
+          "title": "I washed, rinsed, and sanitized prep tools and food-contact surfaces; cleaned and reset the prep space."
+        },
+        {
+          "title": "I communicated prep quantities, shortages, and unfinished work to the opener / bar lead before ending my prep shift."
+        },
+        {
+          "title": "I set up tomatoes, ice cream, Turkish delights, and other required bar service items in their designated locations."
+        },
+        {
+          "title": "I confirmed open wines and perishable prep were labeled / dated and stored correctly; discarded unusable product."
+        },
+        {
+          "title": "I removed bottle caps / covers for service as applicable and stored clean covers in their designated place."
+        },
+        {
+          "title": "I wiped bar tops, back bars, POS exteriors, guest-facing surfaces, and bar seats; removed sticky residue and clutter.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Bar tops, back bars and bar seats wiped, nothing sticky"
+            }
+          ]
+        },
+        {
+          "title": "I organized service shelves and cabinets, checked trash liners, and spot-cleaned the bar floor as needed."
+        },
+        {
+          "title": "I checked POS readiness and receipt paper, then communicated 86s, shortages, and urgent orders to the bar lead / MOD."
+        },
+        {
+          "title": "I took a final lap of both bars to confirm setup, stock, tools, and guest-facing areas were ready for service.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Both bars set for service: stock, tools and guest areas ready"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Barback",
+      "role_es": "Barback",
+      "phase": "close",
+      "items": [
+        {
+          "title": "I finished restocking NA beverges & beer in mezzanine bar."
+        },
+        {
+          "title": "I finished restocking NA beverges & beer in main bar."
+        },
+        {
+          "title": "I brought all bus tubs back to dish pit no later than 45 minutes after kitchen's last call."
+        },
+        {
+          "title": "I sprayed down & clean bus tubs ready for tomorrow's service.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Bus tubs sprayed down and clean for tomorrow"
+            }
+          ]
+        },
+        {
+          "title": "I made sure every glass & bar tool has been cleaned & polished & dried & set up for tomorrow's service.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Glassware and bar tools clean, polished and set up"
+            }
+          ]
+        },
+        {
+          "title": "I properly disposed of broken glass and cleaned out buckets as needed."
+        },
+        {
+          "title": "I wiped down my station ensuring nothing sticky was left behind, underneath marble, bottom of dish station & all areas visible to guests & any surfaces I have used from the night.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Your station wiped, under the marble and the dish station included"
+            }
+          ]
+        },
+        {
+          "title": "I emptied sanitizer buckets and placed dirty towels in their designated collection area."
+        },
+        {
+          "title": "I turned off both dishwashers & emptied out trap when rinse cycle was completed.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Both dishwashers off, traps emptied"
+            }
+          ]
+        },
+        {
+          "title": "I did a final walkthrough to ensure no debris or boxes were left behind & all stations were cleaned & restocked and notified the MOD/ Bar lead of any low items during restock or any matters that need to be escalated."
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Bartender",
+      "role_es": "Bartender",
+      "phase": "close",
+      "room": "Mezzanine",
+      "items": [
+        {
+          "section": "RESTOCK & RESET",
+          "title": "I restocked liquor, wine, beer, NA beverages, service cabinets, and to-go items upstairs to the established pars."
+        },
+        {
+          "section": "RESTOCK & RESET",
+          "title": "I refilled working batches, cheater bottles, and bitters as needed ensuring everything was rid of stickiness."
+        },
+        {
+          "section": "RESTOCK & RESET",
+          "title": "I returned fruit, ice cubes, ice cream, tomatoes, Turkish delights, and other perishables to their proper storage locations."
+        },
+        {
+          "section": "RESTOCK & RESET",
+          "title": "I inspected and stored garnishes, labeled / dated usable prep, discarded bad product, and rotated stock FIFO."
+        },
+        {
+          "section": "RESTOCK & RESET",
+          "title": "I pumped / preserved open wine as appropriate, dated it, and stored it in the designated location."
+        },
+        {
+          "section": "RESTOCK & RESET",
+          "title": "I washed, polished, and put away glassware, bar tools, and service items; emptied all bus tubs and assisted dish as needed."
+        },
+        {
+          "section": "CLEAN & BREAK DOWN",
+          "title": "I fully closed both wells only after all drinks were complete; burned ice and washed, rinsed, sanitized, and air-dried ice wells and scoops.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Ice wells and scoops washed, sanitized and air-drying"
+            }
+          ]
+        },
+        {
+          "section": "CLEAN & BREAK DOWN",
+          "title": "I washed removable bar mats and drain trays and left them in the designated place to air-dry.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Bar mats and drain trays washed, air-drying in their place"
+            }
+          ]
+        },
+        {
+          "section": "CLEAN & BREAK DOWN",
+          "title": "I cleaned bar sinks and accessible strainers, removed food / debris, and left handwashing sinks clean and unobstructed."
+        },
+        {
+          "section": "CLEAN & BREAK DOWN",
+          "title": "I cleaned working bottle exteriors and necks, fitted clean caps / covers as applicable, and left wells clean with bottles capped.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Wells clean, every bottle capped"
+            }
+          ]
+        },
+        {
+          "section": "CLEAN & BREAK DOWN",
+          "title": "I wiped bar tops, back bars, POS exteriors, guest-facing surfaces, and bar seats; removed sticky residue and dried surfaces.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Bar tops, back bars and bar seats wiped and dry"
+            }
+          ]
+        },
+        {
+          "section": "CLEAN & BREAK DOWN",
+          "title": "I wiped beneath bar edges and syrup areas, spot-cleaned shelving, and removed spills from refrigerator interiors, handles, and door seals.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Under the bar edges and syrup areas, wiped clean"
+            }
+          ]
+        },
+        {
+          "section": "CLEAN & BREAK DOWN",
+          "title": "I organized upstairs and downstairs service cabinets; removed food debris, loose utensils, dirty linens, and clutter."
+        },
+        {
+          "section": "CLEAN & BREAK DOWN",
+          "title": "I emptied trash and broken-glass containers safely, cleaned bins as needed, replaced liners, and removed cardboard / debris."
+        },
+        {
+          "section": "CLEAN & BREAK DOWN",
+          "title": "I swept behind both bars and spot-mopped spills; left work areas and walkways clear.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Floor behind both bars swept, spills mopped"
+            }
+          ]
+        },
+        {
+          "section": "CLEAN & BREAK DOWN",
+          "title": "I emptied sanitizer containers, sent dirty towels / linens to the designated collection area, and restocked clean towels for the next shift."
+        },
+        {
+          "section": "CLEAN & BREAK DOWN",
+          "title": "I cleaned and shut down bar dish equipment, if assigned, following equipment instructions; left refrigeration running."
+        },
+        {
+          "section": "CLEAN & BREAK DOWN",
+          "title": "I stored equipment only in its designated place; nothing was left on upholstered seating."
+        },
+        {
+          "section": "HANDOFF",
+          "title": "I confirmed today’s weekly assignment on BAR PREP & WEEKLY was initialed, or documented the reason and arranged follow-up with the bar lead / MOD."
+        },
+        {
+          "section": "HANDOFF",
+          "title": "I closed checks and returned my bank / checkout to the MOD; communicated all low stock, 86s, broken items, pest activity, and equipment issues."
+        },
+        {
+          "section": "HANDOFF",
+          "title": "I took a final lap upstairs and downstairs, confirmed cold-storage doors were shut and stock secure, and obtained bar lead / MOD approval before clocking out."
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Bartender",
+      "role_es": "Bartender",
+      "phase": "close",
+      "room": "Main bar",
+      "items": [
+        {
+          "section": "RESTOCK & RESET",
+          "title": "I restocked liquor, wine, beer, NA beverages, service cabinets, and to-go items upstairs and downstairs to the established pars."
+        },
+        {
+          "section": "RESTOCK & RESET",
+          "title": "I refilled working batches, cheater bottles, and bitters as needed ensuring everything was rid of stickiness."
+        },
+        {
+          "section": "RESTOCK & RESET",
+          "title": "I returned fruit, ice cubes, ice cream, tomatoes, Turkish delights, and other perishables to their proper storage locations."
+        },
+        {
+          "section": "RESTOCK & RESET",
+          "title": "I inspected and stored garnishes, labeled / dated usable prep, discarded bad product, and rotated stock FIFO."
+        },
+        {
+          "section": "RESTOCK & RESET",
+          "title": "I pumped / preserved open wine as appropriate, dated it, and stored it in the designated location."
+        },
+        {
+          "section": "RESTOCK & RESET",
+          "title": "I washed, polished, and put away glassware, bar tools, and service items; emptied all bus tubs and assisted dish as needed."
+        },
+        {
+          "section": "CLEAN & BREAK DOWN",
+          "title": "I fully closed both wells only after all drinks were complete; burned ice and washed, rinsed, sanitized, and air-dried ice wells and scoops.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Ice wells and scoops washed, sanitized and air-drying"
+            }
+          ]
+        },
+        {
+          "section": "CLEAN & BREAK DOWN",
+          "title": "I washed removable bar mats and drain trays and left them in the designated place to air-dry.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Bar mats and drain trays washed, air-drying in their place"
+            }
+          ]
+        },
+        {
+          "section": "CLEAN & BREAK DOWN",
+          "title": "I cleaned bar sinks and accessible strainers, removed food / debris, and left handwashing sinks clean and unobstructed."
+        },
+        {
+          "section": "CLEAN & BREAK DOWN",
+          "title": "I cleaned working bottle exteriors and necks, fitted clean caps / covers as applicable, and left wells clean with bottles capped.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Wells clean, every bottle capped"
+            }
+          ]
+        },
+        {
+          "section": "CLEAN & BREAK DOWN",
+          "title": "I wiped bar tops, back bars, POS exteriors, guest-facing surfaces, and bar seats; removed sticky residue and dried surfaces.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Bar tops, back bars and bar seats wiped and dry"
+            }
+          ]
+        },
+        {
+          "section": "CLEAN & BREAK DOWN",
+          "title": "I wiped beneath bar edges and syrup areas, spot-cleaned shelving, and removed spills from refrigerator interiors, handles, and door seals.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Under the bar edges and syrup areas, wiped clean"
+            }
+          ]
+        },
+        {
+          "section": "CLEAN & BREAK DOWN",
+          "title": "I organized upstairs and downstairs service cabinets; removed food debris, loose utensils, dirty linens, and clutter."
+        },
+        {
+          "section": "CLEAN & BREAK DOWN",
+          "title": "I emptied trash and broken-glass containers safely, cleaned bins as needed, replaced liners, and removed cardboard / debris."
+        },
+        {
+          "section": "CLEAN & BREAK DOWN",
+          "title": "I emptied sanitizer containers, sent dirty towels / linens to the designated collection area, and restocked clean towels for the next shift."
+        },
+        {
+          "section": "CLEAN & BREAK DOWN",
+          "title": "I cleaned and shut down bar dish equipment, if assigned, following equipment instructions; left refrigeration running."
+        },
+        {
+          "section": "CLEAN & BREAK DOWN",
+          "title": "I stored equipment only in its designated place; nothing was left on upholstered seating."
+        },
+        {
+          "section": "HANDOFF",
+          "title": "I confirmed today’s weekly assignment on BAR PREP & WEEKLY was initialed, or documented the reason and arranged follow-up with the bar lead / MOD."
+        },
+        {
+          "section": "HANDOFF",
+          "title": "I closed checks and returned my bank / checkout to the MOD; communicated all low stock, 86s, broken items, pest activity, and equipment issues."
+        },
+        {
+          "section": "HANDOFF",
+          "title": "I took a final lap upstairs and downstairs, confirmed cold-storage doors were shut and stock secure, and obtained bar lead / MOD approval before clocking out."
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Bar lead",
+      "role_es": "Líder de barra",
+      "phase": "close",
+      "solo_signoff": true,
+      "items": [
+        {
+          "title": "I completed a final walk through to ensure all fridges & dry cabinets were stocked."
+        },
+        {
+          "title": "I double checked with the team that everyone had clocked out & payed for their food as well as completed the check out for both bars."
+        },
+        {
+          "title": "I physically touched heavy points of contacts underneath wells & on high traffic surfaces to confirm no stickiness was left behind.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Under the wells: clean, nothing sticky"
+            }
+          ]
+        },
+        {
+          "title": "I confirmed that any finished bottles on backbar have been replinished and noted in case reorder is needed."
+        },
+        {
+          "title": "I confirmed that bus bins, glass buckets, and trash have all been processed correctly."
+        },
+        {
+          "title": "I confirmed that all fridges were sealed & set to eco mode.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Fridges sealed and on eco mode"
+            }
+          ]
+        },
+        {
+          "title": "I reviewed all departmental checklists and confirmed incomplete tasks were addressed or documented for follow-up.",
+          "proof": [
+            {
+              "kind": "note",
+              "prompt": "Anything left incomplete, and who follows up when"
+            }
+          ]
+        },
+        {
+          "title": "I confirmed today's designated deep-clean assignment was completed or reassigned with a deadline."
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Deep clean",
+      "role_es": "Limpieza profunda",
+      "phase": "mid",
+      "room": "Bar",
+      "items": [
+        {
+          "section": "MONDAY",
+          "title": "DOWNSTAIRS COOLERS: I CLEANED SHELVES, INTERIORS, DOOR TRACKS, AND GASKETS; REMOVED SPILLS / MILDEW, ROTATED STOCK, AND REPORTED DAMAGED SEALS.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Downstairs coolers clean inside: shelves, tracks, gaskets"
+            }
+          ]
+        },
+        {
+          "section": "TUESDAY",
+          "title": "UPSTAIRS COOLERS: I CLEANED SHELVES, INTERIORS, DOOR TRACKS, AND GASKETS; REMOVED SPILLS / MILDEW, ROTATED STOCK, AND REPORTED DAMAGED SEALS.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Upstairs coolers clean inside: shelves, tracks, gaskets"
+            }
+          ]
+        },
+        {
+          "section": "WEDNESDAY",
+          "title": "PATIO FRIDGE: I CLEANED SHELVES, INTERIORS, DOOR TRACKS, AND GASKETS; CHECKED DATES, ROTATED STOCK, AND REPORTED SEAL OR TEMPERATURE ISSUES.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Patio fridge clean inside: shelves, tracks, gaskets"
+            }
+          ]
+        },
+        {
+          "section": "THURSDAY",
+          "title": "GENERAL BAR: I COMPLETED THIS WEEK'S ROTATING CLEANING TASK.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "This week's rotating bar task, done"
+            },
+            {
+              "kind": "note",
+              "prompt": "Which task you did"
+            }
+          ]
+        },
+        {
+          "section": "FRIDAY",
+          "title": "DOWNSTAIRS DETAIL: I CLEANED BENEATH THE GUEST-SIDE BAR TOP BY ADA SEATING, ALL THREE WELLS / SYRUP AREAS, AND BARBACK SHELVING INCLUDING UNDER MARBLE.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Under the guest-side bar top by ADA, the three wells and the barback shelving under the marble, clean"
+            }
+          ]
+        },
+        {
+          "section": "SATURDAY",
+          "title": "CV & WINE ROOM: I EMPTIED 4 BOXES, WIPED SPILLS, CLEARED WALKWAYS, AND REMOVED EMPTY BOXES.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "CV and wine room: boxes emptied, spills wiped, walkways clear"
+            }
+          ]
+        },
+        {
+          "section": "SUNDAY",
+          "title": "UPSTAIRS DETAIL: I CLEANED THE FREEZER INTERIOR, UNDER-BAR AREAS BY POS / MIXER / WINE GLASSES, AND BACK-BAR CABINET SHELVES; REPORTED EXCESS ICE BUILDUP.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Upstairs freezer interior and the under-bar areas by POS, mixer and wine glasses, clean"
+            }
+          ]
         }
       ]
     }

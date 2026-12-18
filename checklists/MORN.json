@@ -118,8 +118,7 @@
         { "title": "Check quantity and quality against the invoice before the driver leaves.", "title_es": "Revisa cantidad y calidad contra la factura antes de que se vaya el chofer." },
         { "title": "Note any short, damaged or out-of-temp product on the invoice itself.", "title_es": "Anota en la misma factura cualquier producto faltante, dañado o fuera de temperatura." },
         { "title": "Label and date everything before it goes into storage.", "title_es": "Etiqueta y pon fecha a todo antes de guardarlo." },
-        { "title": "Put product away FIFO. New behind old.", "title_es": "Guarda el producto FIFO. Lo nuevo detrás de lo viejo." },
-        { "title": "Photograph the signed invoice.", "title_es": "Toma foto de la factura firmada.", "proof": [{ "kind": "photo", "prompt": "The signed invoice" }] }
+        { "title": "Put product away FIFO. New behind old.", "title_es": "Guarda el producto FIFO. Lo nuevo detrás de lo viejo." }
       ]
     },
     {
@@ -193,7 +192,10 @@
         { "section": "EQUIPMENT SHUTDOWN", "title": "Vitamix and Robot Coupe cleaned, reassembled and stowed in their assigned spot.", "title_es": "Vitamix y Robot Coupe limpios, armados de nuevo y guardados en su lugar." },
         { "section": "EQUIPMENT SHUTDOWN", "title": "All ovens, flat tops and fryers off.", "title_es": "Todos los hornos, planchas y freidoras apagados." },
         { "section": "EQUIPMENT SHUTDOWN", "title": "All coolers and freezers closed and sealed.", "title_es": "Todos los refris y congeladores cerrados y sellados." },
-        { "section": "EQUIPMENT SHUTDOWN", "title": "Report any equipment that failed or ran wrong today. Name the unit.", "title_es": "Reporta cualquier equipo que falló o trabajó mal hoy. Di cuál unidad.", "proof": [{ "kind": "note", "prompt": "The unit and what went wrong" }] }
+        { "section": "EQUIPMENT SHUTDOWN", "title": "Report any equipment that failed or ran wrong today. Name the unit.", "title_es": "Reporta cualquier equipo que falló o trabajó mal hoy. Di cuál unidad.", "proof": [{ "kind": "note", "prompt": "The unit and what went wrong" }] },
+        { "section": "prep review", "title": "post today's prep list where the line can see it.", "title_es": "pon la lista de prep de hoy donde la linea la pueda ver." },
+        { "section": "prep review", "title": "report any item you cannot hit par on to the manager.", "title_es": "avisa al manager de cualquier cosa que no llegue al par antes" },
+        { "section": "prep review", "title": "photograph the completed prep sheet", "title_es": "toma foto de la hoja de prep ya llenada", "proof": [{ "kind": "photo", "prompt": "the completed prep sheet" }] }
       ]
     },
     {
@@ -295,7 +297,7 @@
         { "section": "TUESDAY", "title": "Detail shelving across prep and the back line. Remove all items, scrub and sanitize shelves, and reorganize and consolidate items according to storage standard photos.", "title_es": "Detalla la estantería de prep y la línea de atrás. Saca todo, talla y sanitiza los estantes, y reorganiza según las fotos del estándar de guardado.", "proof": [{ "kind": "photo", "prompt": "The prep and back line shelving clean and organized" }] },
         { "section": "WEDNESDAY", "title": "Detail flour bins. Lids and scoops washed and dried, outside of bins scrubbed and sanitized to remove buildup.", "title_es": "Detalla los botes de harina. Lava y seca tapas y cucharones, talla y sanitiza el exterior de los botes.", "proof": [{ "kind": "photo", "prompt": "The flour bins clean inside and out" }] },
         { "section": "THURSDAY", "title": "Detail walls in prep area to remove all grease, dust, and debris.", "title_es": "Detalla las paredes del área de prep para quitar grasa, polvo y residuos.", "proof": [{ "kind": "photo", "prompt": "The prep area walls clean" }] },
-        { "section": "FRIDAY", "title": "Detail speed rack in prep area.", "title_es": "Detalla el speed rack del área de prep.", "proof": [{ "kind": "photo", "prompt": "The prep speed rack clean" }] },
+        { "section": "FRIDAY", "title": "Detail speed rack in prep area and in the walk in.", "title_es": "Detalla el speed rack del área de preparacion y en el refrigerador", "proof": [{ "kind": "photo", "prompt": "both speed racks clean" }] },
         { "section": "SATURDAY", "title": "Detail ice machine. Clean filters, wipe and polish outside, and clean walls.", "title_es": "Detalla la máquina de hielo. Limpia filtros, limpia y pule el exterior, y limpia las paredes.", "proof": [{ "kind": "photo", "prompt": "The ice machine clean, filters done" }] },
         { "section": "SUNDAY", "title": "Detail dry storage. Remove items, run shelving through dish and dry before putting back together. Wipe down walls. Reorganize dry storage according to storage standards.", "title_es": "Detalla el almacén seco. Saca todo, pasa la estantería por el lavado y sécala antes de armar. Limpia las paredes. Reorganiza según los estándares de guardado.", "proof": [{ "kind": "photo", "prompt": "Dry storage shelves cleared then restocked" }] }
       ]
@@ -313,7 +315,7 @@
         { "section": "THURSDAY", "title": "Detail walk-in floors. Sweep, squeegee, and mop corner to corner to remove all food debris and staining.", "title_es": "Detalla el piso de la cámara fría. Barre, pasa el jalador y trapea de esquina a esquina para quitar residuos y manchas.", "proof": [{ "kind": "photo", "prompt": "The walk-in floor clean corner to corner" }] },
         { "section": "FRIDAY", "title": "Detail front wire rack display in the walk-in. Scrub down shelves and organize product. Detail doors and frame.", "title_es": "Detalla el rack de alambre del frente en la cámara fría. Talla los estantes y organiza el producto. Detalla puertas y marco.", "proof": [{ "kind": "photo", "prompt": "The walk-in wire rack clean and organized" }] },
         { "section": "SATURDAY", "title": "Detail mop sink and organize.", "title_es": "Detalla el lavadero de trapeadores y organiza.", "proof": [{ "kind": "photo", "prompt": "The mop sink clean and organized" }] },
-        { "section": "SUNDAY", "title": "Detail speed rack in walk-in.", "title_es": "Detalla el speed rack de la cámara fría.", "proof": [{ "kind": "photo", "prompt": "The walk-in speed rack clean" }] }
+        { "section": "SUNDAY", "title": "Wipe and sanitize ceilings in the back kitchen", "proof": [{ "kind": "photo", "prompt": "kitchen ceilings cleaned" }] }
       ]
     },
     {
@@ -323,9 +325,9 @@
       "phase": "mid",
       "room": "AM Dish",
       "items": [
-        { "section": "MONDAY", "title": "Detail handwashing sink in back kitchen and make sure it is stocked with hand soap and paper towels.", "title_es": "Detalla el lavamanos de la cocina de atrás y asegúrate de que tenga jabón y toallas de papel.", "proof": [{ "kind": "photo", "prompt": "The back kitchen hand sink clean and stocked" }] },
+        { "section": "MONDAY", "title": "Detail handwashing sink in back kitchen and make sure it is stocked with hand soap and paper towels. Detail pipes below handwashing sink with bleach.", "title_es": "Detalla el lavamanos de la cocina de atrás y asegúrate de que tenga jabón y toallas de papel.", "proof": [{ "kind": "photo", "prompt": "The back kitchen hand sink clean and stocked" }] },
         { "section": "TUESDAY", "title": "Detail dishpit shelving. Remove all items, scrub and sanitize shelves, and reorganize items according to storage standards.", "title_es": "Detalla la estantería del lavaloza. Saca todo, talla y sanitiza los estantes, y reorganiza según los estándares de guardado.", "proof": [{ "kind": "photo", "prompt": "The dishpit shelving clean and organized" }] },
-        { "section": "WEDNESDAY", "title": "Organize and consolidate chemicals and cleaning supplies on storage rack. Organize chemicals in storage downstairs, remove from boxes, organize by type, and ensure proper storage.", "title_es": "Organiza y consolida los químicos y artículos de limpieza en el rack. Organiza los químicos del almacén de abajo, sácalos de las cajas, ordénalos por tipo y guárdalos bien.", "proof": [{ "kind": "photo", "prompt": "The chemical storage organized by type" }] },
+        { "section": "WEDNESDAY", "title": "Detail vent cover above locker area to remove dust and debris.", "title_es": "Limpia la rejilla de ventilación situada sobre la zona de los casilleros para eliminar el polvo y los residuos.", "proof": [{ "kind": "photo", "prompt": "the vent cover cleaned" }] },
         { "section": "THURSDAY", "title": "Wash milk crates being used for lid storage, organize lids according to size. Organize lexans and hotel pans.", "title_es": "Lava las cajas de leche que se usan para guardar tapas, ordena las tapas por tamaño. Organiza los lexans y las charolas hotel.", "proof": [{ "kind": "photo", "prompt": "The lids and lexans organized" }] },
         { "section": "FRIDAY", "title": "Organize downstairs storage. Sweep up floor debris, move pallets to the dumpster area.", "title_es": "Organiza el almacén de abajo. Barre los residuos del piso, lleva las tarimas al área del contenedor.", "proof": [{ "kind": "photo", "prompt": "Downstairs storage swept and organized" }] },
         { "section": "SUNDAY", "title": "Detail table legs under dish pit to remove any buildup and debris.", "title_es": "Detalla las patas de las mesas debajo del lavaloza para quitar mugre y residuos.", "proof": [{ "kind": "photo", "prompt": "The dishpit table legs clean" }] }
@@ -338,12 +340,12 @@
       "phase": "mid",
       "room": "PM Dish",
       "items": [
-        { "section": "MONDAY", "title": "De-lime steam wells, bring to a simmer, remove liquid, and wipe out buildup. Detail outside of units to remove any food debris.", "title_es": "Quita el sarro de los baños María, hazlos hervir suave, saca el líquido y limpia la mugre. Detalla el exterior para quitar residuos.", "proof": [{ "kind": "photo", "prompt": "The steam wells de-limed and clean" }] },
-        { "section": "TUESDAY", "title": "Detail dishpit. Wipe down all chemical dispensers, walls, and counters top to bottom.", "title_es": "Detalla el lavaloza. Limpia todos los dispensadores de químicos, paredes y mesas de arriba a abajo.", "proof": [{ "kind": "photo", "prompt": "The dishpit dispensers, walls and counters clean" }] },
+        { "section": "MONDAY", "title": "Detail walk-in walls. Scrub, sanitize, and dry walls to remove food debris and buildup.", "title_es": "Limpie a fondo las paredes del refrigerador. Friegue, desinfecte y seque las paredes para eliminar restos de comida y acumulación de suciedad.", "proof": [{ "kind": "photo", "prompt": "The Wall-in walls clean" }] },
+        { "section": "TUESDAY", "title": "Wash Walk-in shelving to remove food debris and buildup. reassemble shelving and organize according to walk-in organization standard.", "title_es": "Detalla las paredes de la cámara fría. Talla, sanitiza y seca para quitar residuos y mugre.", "proof": [{ "kind": "photo", "prompt": "The walk-in walls clean" }] },
         { "section": "WEDNESDAY", "title": "Detail dishwasher inside and out. Scrub and sanitize exterior top to bottom. Degrease and scrub top of the machine to remove debris and dust buildup. Clean all filters and traps.", "title_es": "Detalla la lavalozas por dentro y por fuera. Talla y sanitiza el exterior de arriba a abajo. Desengrasa la parte de arriba. Limpia todos los filtros y trampas.", "proof": [{ "kind": "photo", "prompt": "The dish machine clean, filters and traps done" }] },
-        { "section": "THURSDAY", "title": "Wash walk-in shelving to remove food debris and buildup. Reassemble shelving and organize according to walk-in organization standard.", "title_es": "Lava la estantería de la cámara fría para quitar residuos y mugre. Arma de nuevo y organiza según el estándar de la cámara.", "proof": [{ "kind": "photo", "prompt": "The walk-in shelving clean and organized" }] },
-        { "section": "FRIDAY", "title": "Wash all trash cans, leave to dry overnight.", "title_es": "Lava todos los botes de basura, déjalos secar toda la noche.", "proof": [{ "kind": "photo", "prompt": "The trash cans washed and drying" }] },
-        { "section": "SATURDAY", "title": "Detail walk-in walls. Scrub, sanitize, and dry walls to remove food debris and buildup.", "title_es": "Detalla las paredes de la cámara fría. Talla, sanitiza y seca para quitar residuos y mugre.", "proof": [{ "kind": "photo", "prompt": "The walk-in walls clean" }] },
+        { "section": "THURSDAY", "title": "De-lime steam wells, bring to a simmer, remove liquid, and wipe out buildup. Detail outside of units to remove any food debris.", "title_es": "Quita el sarro de los baños María, hazlos hervir suave, saca el líquido y limpia la mugre. Detalla el exterior para quitar residuos.", "proof": [{ "kind": "photo", "prompt": "The steam wells de-limed and clean" }] },
+        { "section": "FRIDAY", "title": "Detail dishpit. Wipe down all chemical dispensers, walls, and counters top to bottom.", "title_es": "Detalla el lavaloza. Limpia todos los dispensadores de químicos, paredes y mesas de arriba a abajo.", "proof": [{ "kind": "photo", "prompt": "The dishpit dispensers, walls and counters clean" }] },
+        { "section": "SATURDAY", "title": "Wash all trash cans, leave to dry overnight.", "title_es": "Lava todos los botes de basura, déjalos secar toda la noche.", "proof": [{ "kind": "photo", "prompt": "The trash cans washed and drying" }] },
         { "section": "SUNDAY", "title": "Bleach cutting boards overnight.", "title_es": "Deja las tablas de cortar en cloro toda la noche.", "proof": [{ "kind": "photo", "prompt": "The cutting boards soaking in bleach" }] },
         { "section": "SUNDAY", "title": "Detail dunnage racks and equipment shelves. Remove all items, wash racks, scrub and sanitize shelves, and reorganize equipment according to storage standards.", "title_es": "Detalla las tarimas y los estantes de equipo. Saca todo, lava las tarimas, talla y sanitiza los estantes y reorganiza el equipo según los estándares.", "proof": [{ "kind": "photo", "prompt": "The dunnage racks and equipment shelves clean and organized" }] }
       ]
@@ -1712,62 +1714,26 @@
       "phase": "close",
       "items": [
         {
-          "section": "PRE-CLOSE",
-          "title": "I topped off the slushie machine and flagged it if there is no backup slushie in the walk-in, so it gets on the prep list."
-        },
-        {
-          "section": "PRE-CLOSE",
-          "title": "I filled the empty bottles in the crate, high use items first."
-        },
-        {
-          "section": "PRE-CLOSE",
-          "title": "I broke down and cleaned the second well, the Hamilton included, washed every tool and tin and reset it for tomorrow.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The second well reset, nothing sticky"
-            }
-          ]
-        },
-        {
-          "section": "PRE-CLOSE",
-          "title": "I wiped down every cabinet and lowboy from B6 to B18: handles not sticky, gaskets clear. Cutting board cleaned and reset, knife present."
-        },
-        {
-          "section": "PRE-CLOSE",
-          "title": "I restocked the champagne lowboy and the fruit bowl, full and pretty.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The champagne lowboy and the fruit bowl"
-            }
-          ]
-        },
-        {
-          "section": "PRE-CLOSE",
-          "title": "The to-go area and accessories are stocked to schematic, and the straw and drink napkin containers are full and neat in the stainless cabinet."
-        },
-        {
           "section": "LAST CALL",
           "title": "I checked with every guest at last call and sent the last call ticket to the kitchen."
         },
         {
-          "section": "LIQUOR",
-          "title": "I unpacked and stocked today's liquor delivery. First pour cabinet stocked to schematic, excess above 31-32, bottles dusted, no extra cases behind the cafe.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The cafe stock and the shelf above 31-32"
-            }
-          ]
-        },
-        {
           "section": "THE CLEAN UP",
-          "title": "I cleaned left to right, top to bottom: server pickup station cleared and sanitized, service well cleaned, drip tray pulled and wiped, well top brushed, drink mixer clip in sanitizer and the Hamilton free of buildup.",
+          "title": "I broke down the serivce station, along with removing versa mats, ran them through dish. the low boy clean, backsplash and underside of the statio is free of stickiness. the area was reset.",
           "proof": [
             {
               "kind": "photo",
               "prompt": "The service well and pickup station, clean"
+            }
+          ],
+          "reference": [
+            {
+              "path": "close/ref/e99cbca0-c69c-460a-a086-d7416089609f/0-1797542482188.jpg",
+              "caption": "underside is free of stickiness."
+            },
+            {
+              "path": "close/ref/e99cbca0-c69c-460a-a086-d7416089609f/1-1797542560381.jpg",
+              "caption": "versa mats clean, low boy clean. free of stickiness."
             }
           ]
         },
@@ -1777,11 +1743,21 @@
         },
         {
           "section": "THE CLEAN UP",
-          "title": "Beer tap area cleaned: lowboy gaskets, doors and hinges. Taps free of rust buildup. Salt, sugar and Tajin saved or dumped if clumpy. See-through two-door lowboy wiped inside and stocked with NA Aplos Ume, Dei Soi Golden Hour, elderflower tonic and NA beer.",
+          "title": "I wiped down every bottle in the well and refrigerated the batch bottles in their lowboys to set up."
+        },
+        {
+          "section": "THE CLEAN UP",
+          "title": "Beer tap area cleaned: lowboy gaskets, doors and hinges. Taps free of rust buildup. Salt, sugar and Tajin saved or dumped if clumpy.",
           "proof": [
             {
               "kind": "photo",
               "prompt": "The beer taps and the stocked two-door lowboy"
+            }
+          ],
+          "reference": [
+            {
+              "path": "close/ref/6344ef0d-b3e4-4abd-817c-49066aaa8bb2/0-1797541764060.jpg",
+              "caption": "I ENSURED THE TOP OF DOORS WHERE THEY MEET WHEN CLOSED ARE CLEAN"
             }
           ]
         },
@@ -1804,24 +1780,6 @@
           "title": "I ran the mats and cutting board from the lowboy through dish and wiped the area top to bottom, gasket crevices, hinges and door included."
         },
         {
-          "section": "THE CLEAN UP",
-          "title": "I wiped down every bottle in the well and refrigerated the batch bottles in their lowboys to set up."
-        },
-        {
-          "section": "FINAL CLOSE",
-          "title": "Bar lamps and heaters off. Every device wiped with screen cleaner and charging."
-        },
-        {
-          "section": "FINAL CLOSE",
-          "title": "I stocked straws, MG flags and bev napkins on the bar top, then wiped the bar top. Nothing sticky.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "The bar top, wiped and set"
-            }
-          ]
-        },
-        {
           "section": "FINAL CLOSE",
           "title": "Bar server station reset to schematic and fully stocked, 10-12 water containers full behind the bar, fruit bowl stocked. Every surface clean.",
           "proof": [
@@ -1832,8 +1790,26 @@
           ]
         },
         {
+          "section": "the clean up",
+          "title": "See-through two-door lowboy wiped inside and stocked with NA Aplos Ume, Dei Soi Golden Hour, elderflower tonic and NA beer."
+        },
+        {
+          "section": "LIQUOR",
+          "title": "I unpacked and stocked today's liquor delivery. First pour cabinet stocked to schematic, excess above 31-32, bottles dusted, no extra cases behind the cafe.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The cafe stock and the shelf above 31-32"
+            }
+          ]
+        },
+        {
           "section": "FINAL CLOSE",
-          "title": "I locked the front door, closed the windows and posted any 86'd items in the bar chat."
+          "title": "Bar lamps and heaters off. Every device wiped with screen cleaner and charging."
+        },
+        {
+          "section": "FINAL STOCK",
+          "title": "I stocked straws, MG flags and bev napkins on the bar top."
         },
         {
           "section": "FINAL CLOSE",
@@ -1841,8 +1817,45 @@
         },
         {
           "section": "FINAL CLOSE",
+          "title": "I locked the front door, closed the windows and posted any 86'd items in the bar chat."
+        },
+        {
+          "section": "FINAL CLOSE",
           "title": "I checked in with the barback and the MOD before clocking out."
+        },
+        {
+          "section": "the clean up - OJ JUICER",
+          "title": "I broke down the juicer, clean all the parts. no residue left on juicer such as pulp, and stickiness. The stainless steel was cleaned with fresh sanitizer and reset."
+        },
+        {
+          "section": "BAR TOP FINAL CLEAN",
+          "title": "Cleaned the bar top and verified by touch that both the top surface and undersides are completely free of stickiness. Also cleaned the area around the mid-bar fridges + beer low boy.",
+          "reference": [
+            {
+              "path": "close/ref/ad1c0660-5a3e-4c54-a3df-cd57f325d19b/0-1797544914767.jpg",
+              "caption": "area shown"
+            },
+            {
+              "path": "close/ref/ad1c0660-5a3e-4c54-a3df-cd57f325d19b/1-1797544927176.jpg",
+              "caption": "area shown"
+            }
+          ]
         }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Bartender",
+      "role_es": "Bartender",
+      "phase": "mid",
+      "phase_label": "PRE-CLOSE",
+      "items": [
+        { "title": "I filled the empty bottles in the crate, high use items first." },
+        { "title": "I topped off the slushie machine and flagged it if there is no backup slushie in the walk-in, so it gets on the prep list." },
+        { "title": "I broke down and cleaned the second well, the Hamilton included, washed every tool and tin and reset it for tomorrow.", "proof": [{ "kind": "photo", "prompt": "The second well reset, nothing sticky" }] },
+        { "title": "I wiped down every cabinet and lowboy from B6 to B18: handles not sticky, gaskets clear. Cutting board cleaned and reset, knife present." },
+        { "title": "I restocked the champagne lowboy and the fruit bowl, full and pretty.", "proof": [{ "kind": "photo", "prompt": "The champagne lowboy and the fruit bowl" }] },
+        { "title": "The to-go area and accessories are stocked to schematic, and the straw and drink napkin containers are full and neat in the stainless cabinet." }
       ]
     },
     {
