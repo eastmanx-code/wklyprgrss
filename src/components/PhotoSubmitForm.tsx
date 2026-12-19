@@ -525,7 +525,11 @@ export function PhotoSubmitForm({
           />
           <div className="dotfield flex items-center justify-center rounded-xl px-4 py-6 text-center">
             <span className="label text-ink bg-paper rounded-full px-3 py-1.5 shadow-[0_0_0_4px_var(--color-paper)]">
-              {doc ? "Document attached · tap to replace" : "Tap to choose a PDF"}
+              {photosLocked
+                ? "Approved · only an admin can change it"
+                : doc
+                  ? "Document attached · tap to replace"
+                  : "Tap to choose a PDF"}
             </span>
           </div>
         </label>
