@@ -65,6 +65,27 @@ async function ownedItem(itemId: string) {
   return item;
 }
 
+/**
+ * Whether this week's entry on an item has been approved.
+ *
+ * Once a week is approved, only an admin changes its photos. A leader could
+ * otherwise swap the approved picture, or file a second entry over it, and
+ * the board would show a photo nobody signed off on (decided 2026-12-19).
+ */
+async function approvedThisWeek(itemId: string, weekStart: string) {
+  const { data } = await db()
+    .from("submissions")
+    .select("review")
+    .eq("item_id", itemId)
+    .eq("week_start", weekStart)
+    .order("created_at", { ascending: false })
+    .limit(1);
+  return (data as { review: string }[] | null)?.[0]?.review === "approved";
+}
+
+const APPROVED_PHOTO_LOCKED =
+  "This week is approved. Only an admin can change its photos now.";
+
 async function venueCode(venueId: string): Promise<string> {
   const { data } = await db()
     .from("venues")
@@ -205,6 +226,13 @@ export async function submitItem(
   // rather than the one that has already passed.
   const weekStart = filingWeekStart();
 
+  const session = await getSession();
+  if (session?.role !== "admin" && (await approvedThisWeek(item.id, weekStart))) {
+    const orphans = [photoUrl, docUrl, beforePhotoUrl].filter(Boolean) as string[];
+    if (orphans.length) await db().storage.from(PHOTO_BUCKET).remove(orphans);
+    return { error: APPROVED_PHOTO_LOCKED };
+  }
+
   const { error: insertError } = await db().from("submissions").insert({
     item_id: item.id,
     week_start: weekStart,
@@ -313,6 +341,15 @@ export async function editSubmission(
     return { error: "That entry was sent back. Submit a new one instead." };
   }
 
+  const session = await getSession();
+  const isAdmin = session?.role === "admin";
+  const changesFiles = Boolean(photoUrl || docUrl || beforeRaw || dropBefore);
+  if (existing.review === "approved" && changesFiles && !isAdmin) {
+    const orphans = [photoUrl, docUrl, beforeRaw].filter(Boolean) as string[];
+    if (orphans.length) await db().storage.from(PHOTO_BUCKET).remove(orphans);
+    return { error: APPROVED_PHOTO_LOCKED };
+  }
+
   // Newest wins everywhere else in the app; editing an older entry of the same
   // week would change something no screen is showing.
   const { data: newest } = await db()
@@ -350,8 +387,9 @@ export async function editSubmission(
       doc_url: docUrl || existing.doc_url,
       before_photo_url: nextBefore,
       // Back to pending only if it had been approved — the admin signed off on
-      // what this said before.
-      ...(existing.review === "approved"
+      // what this said before. Not when an admin makes the change: the person
+      // who approves is the one changing it.
+      ...(existing.review === "approved" && !isAdmin
         ? { review: "pending", reviewed_at: null }
         : {}),
     })
