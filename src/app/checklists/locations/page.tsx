@@ -62,8 +62,16 @@ export default async function LocationsPage() {
       .select("id, code, name, active, close_active")
       .order("code"),
     nightCompliance(night),
-    groupRollupDetailed(),
+    // The thirty-night report is the heaviest read in the app. When it cannot
+    // finish, the page still shows last night and says the averages are
+    // catching up, rather than replacing everything with an error. On
+    // 2026-12-18 at 6pm the whole page went down over this one panel.
+    groupRollupDetailed().catch((error: unknown) => {
+      console.error("group report failed", error);
+      return undefined;
+    }),
   ]);
+  const reportFailed = detailed === undefined;
 
   const venues = (venueRows ?? []) as {
     id: string;
@@ -173,6 +181,14 @@ export default async function LocationsPage() {
           </p>
         </div>
         <hr className="border-divider mt-3 mb-1 border-0 border-t" />
+        {reportFailed ? (
+          <p className="label text-muted mt-2">
+            <T
+              en="30-night averages are catching up. Last night is current. Try again in a minute."
+              es="Los promedios de 30 noches se están actualizando. Anoche está al día. Intenta en un minuto."
+            />
+          </p>
+        ) : null}
 
       {rows.length > 0 ? (
         <ul className="divide-divider divide-y">
@@ -196,7 +212,11 @@ export default async function LocationsPage() {
               ontrack: <T en="on track" es="al día" />,
               watch: <T en="watch" es="ojo" />,
               behind: <T en="behind" es="atrasada" />,
-              none: <T en="not started" es="sin empezar" />,
+              none: reportFailed ? (
+                <T en="catching up" es="actualizando" />
+              ) : (
+                <T en="not started" es="sin empezar" />
+              ),
             }[state];
             return (
               <li key={s.code} className="first:pt-0 last:pb-0">

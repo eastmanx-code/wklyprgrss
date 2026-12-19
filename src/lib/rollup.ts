@@ -71,11 +71,12 @@ const READS_AT_ONCE = 3;
  * How long a finished report is kept and handed to the next person who asks.
  *
  * The window ends at the last closed night, so the answer only moves when
- * somebody goes back and signs or ticks a night that is already over. Five
+ * somebody goes back and signs or ticks a night that is already over. Fifteen
  * minutes behind on that is nothing. Rebuilding thirty nights for every tap
- * on the page is what was not affordable.
+ * on the page is what was not affordable, and at five minutes the rebuild ran
+ * often enough to land in the busiest part of service.
  */
-const REPORT_SECONDS = 300;
+const REPORT_SECONDS = 900;
 
 type StoredNight = Omit<NightRow, "signed"> & { list_at_signing: unknown };
 
@@ -150,7 +151,11 @@ async function load(
           .in("checklist_id", ids)
           .gte("night", window[0])
           .lte("night", window[window.length - 1])
-          .order("id")
+          // Paged in the order of the (checklist_id, night) index, which is
+          // unique, so pages cannot overlap or skip and the database walks the
+          // index instead of sorting every night in the window on each page.
+          .order("checklist_id")
+          .order("night")
           .range(from, to),
       ),
   );
@@ -198,7 +203,9 @@ async function load(
           .from("close_ticks")
           .select("night_id, item_id")
           .in("night_id", ids)
-          .order("id")
+          // The (night_id, item_id) index is unique: stable pages, no sort.
+          .order("night_id")
+          .order("item_id")
           .range(from, to),
       ),
   );
