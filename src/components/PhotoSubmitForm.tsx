@@ -83,6 +83,7 @@ export function PhotoSubmitForm({
   itemId,
   currentPhotoUrl = null,
   editing = null,
+  photosLocked = false,
 }: {
   /** Where to land after submitting — the board the person came from. */
   doneHref: string;
@@ -94,6 +95,11 @@ export function PhotoSubmitForm({
    * The photos become optional — leave them and the ones already filed stay.
    */
   editing?: Editing | null;
+  /**
+   * This week is approved and the person is not an admin: the photos and the
+   * document stay as approved. The comment can still be fixed.
+   */
+  photosLocked?: boolean;
 }) {
   const router = useRouter();
   const [state, formAction, pending] = useActionState(
@@ -389,7 +395,7 @@ export function PhotoSubmitForm({
             accept="image/*"
             className="sr-only"
             onChange={handleBeforePick}
-            disabled={busy}
+            disabled={busy || photosLocked}
           />
           <div className="dotfield relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl">
             {(beforePreview ?? (beforeDropped ? null : editing?.beforeUrl)) ? (
@@ -416,7 +422,7 @@ export function PhotoSubmitForm({
 
         {/* Only when amending: a before attached by mistake had no way off
             the entry except filing a whole second one. */}
-        {editing?.beforeUrl && !beforePhoto && !beforeDropped ? (
+        {editing?.beforeUrl && !beforePhoto && !beforeDropped && !photosLocked ? (
           <button
             type="button"
             className="btn-ghost"
@@ -466,7 +472,7 @@ export function PhotoSubmitForm({
             accept="image/*"
             className="sr-only"
             onChange={handlePick}
-            disabled={busy}
+            disabled={busy || photosLocked}
           />
           <div
             className={`bg-panel relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl ${
@@ -483,7 +489,9 @@ export function PhotoSubmitForm({
                 />
                 {!preview ? (
                   <span className="label text-ink bg-paper absolute bottom-3 rounded-full px-3 py-1.5">
-                    This week&apos;s · tap to replace
+                    {photosLocked
+                      ? "Approved · only an admin can change it"
+                      : "This week\u2019s · tap to replace"}
                   </span>
                 ) : null}
               </>
@@ -513,7 +521,7 @@ export function PhotoSubmitForm({
             accept="application/pdf"
             className="sr-only"
             onChange={handleDocPick}
-            disabled={busy}
+            disabled={busy || photosLocked}
           />
           <div className="dotfield flex items-center justify-center rounded-xl px-4 py-6 text-center">
             <span className="label text-ink bg-paper rounded-full px-3 py-1.5 shadow-[0_0_0_4px_var(--color-paper)]">
@@ -649,9 +657,10 @@ export function PhotoSubmitForm({
           handled on press, with a message naming what's left. */}
       {editing ? (
         <p className="label">
-          Amending this week&apos;s entry. Leave a photo alone to keep the one
-          already filed.
-          {editing.wasApproved
+          {photosLocked
+            ? "Amending this week\u2019s entry. It is approved, so the photos stay as they are and only an admin can change them. Saving a new comment sends it back for review."
+            : "Amending this week\u2019s entry. Leave a photo alone to keep the one already filed."}
+          {!photosLocked && editing.wasApproved
             ? " It was approved, so saving sends it back for review."
             : ""}
         </p>
