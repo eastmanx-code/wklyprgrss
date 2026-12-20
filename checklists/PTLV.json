@@ -1,0 +1,1274 @@
+{
+  "venue": "PTLV",
+  "lists": [
+    {
+      "house": "FOH",
+      "role": "Bartender",
+      "role_es": "Cantinero",
+      "phase": "open",
+      "items": [
+        {
+          "title": "I CLOCKED IN AND CHECKED SLACK FOR NOTES RELEVANT TO TODAY'S SERVICE, RELAYING ANY LOW OR 86 ITEMS FOR THE DAY"
+        },
+        {
+          "title": "I TURNED ON ALL BAR LIGHTS AND AC, AND CONFIRMED THE RESTROOM TO THE APPROPRIATE LEVELS. RELAYED TO MANAGER IF BATHROOMS WERE NOT SET THE NIGHT BEFORE"
+        },
+        {
+          "title": "I SET UP TRASH CANS AT EACH RECEPTACLE BEHIND THE BAR AND IN THE PREP AREA."
+        },
+        {
+          "title": "I SET UP EACH WELL WITH ALL SYRUPS & JUICES NEEDED FOR SERVICE, WHILE ALSO ENSURING EACH BOTTLE WAS REPLENISHED. (AFTER STRAW TASTING THEM FOR QUALITY ASSURANCE)",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Each well with its syrups and juices full and in place"
+            }
+          ]
+        },
+        {
+          "title": "I ENSURED ALL BITTERS BOTTLES WERE FILLED FOR SERVICE."
+        },
+        {
+          "title": "I FILLED FRUIT BOWLS WITH WASHED LEMONS, ORANGES & GRAPEFRUIT AND ENSURED THEY ARE FREE OF STICKERS.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The fruit bowls full of washed citrus, no stickers"
+            }
+          ]
+        },
+        {
+          "title": "I TURNED ON THE DISHWASHER AND ENSURED ALL THE CHEMICALS WERE NOT EMPTY, AND THE DISHWASHER WAS WORKING EFFICIENTLY."
+        },
+        {
+          "title": "I RETRIEVED SUPER ROCKS FOR SERVICE AND PLACED THEM IN THE FREEZER DRAWERS FOR EACH WELL."
+        },
+        {
+          "title": "I REMOVED ALL RUBBER TOPS FROM POUR SPOUTS."
+        },
+        {
+          "title": "I ENSURED ALL BATCHES WERE REPLENISHED FOR SERVICE, AND ALL WELL SPIRITS IN PLACE."
+        },
+        {
+          "title": "I ENSURED ALL SPIRITS AND LIQUOR UTILIZED IN SERVICE WERE STOCKED IN EACH WELL, AND BACK UPS AVAILABLE FOR ANY LOW BOTTLES."
+        },
+        {
+          "title": "I BEGAN ICING EACH WELL, ENSURING I AM NOT DROPPING ICE ALONG THE WAY AND LEAVING PUDDLES OF WATER."
+        },
+        {
+          "title": "I ENSURED MINT SPRIGS, CUCUMBER RIBBONS, OLIVES, CHERRIES, LIMES & STRAWBERRIES IN EACH WELL.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "One well's garnishes: mint, cucumber ribbons, olives, cherries, limes, strawberries"
+            }
+          ]
+        },
+        {
+          "title": "I ENSURED ALL OF THE FORTIFIED WINES WERE UP TO STANDARD AND NOT OVERLY OXIDIZED. TRASHING ANY OLD PRODUCT, CLEANING THE BOTTLE, AND REFILLING PRIOR TO SERVICE."
+        },
+        {
+          "title": "I ENSURED ALL SODAS/MIXERS WERE FULLY STOCKED FOR SERVICE"
+        },
+        {
+          "title": "I CONFIRMED THAT EACH WELL WAS SET UP WITH THE NECESSARY BAR TOOLS: STIRRING SPOONS, JIGGERS, TWEEZER, TINS, STIRRING GLASSES, BOTTLE OPENER, PEELER, AND PICK",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "One well's full tool set laid out"
+            }
+          ]
+        },
+        {
+          "title": "I ENSURED BOTH SERVICE TOWELS (10) AND POLISHING TOWELS (6) WERE FOLDED AND STOCKED FOR SERVICE.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "10 service towels and 6 polishing towels, folded"
+            }
+          ]
+        },
+        {
+          "title": "I FILLED EACH OF THE WATER CARAFES FOR SERVICE"
+        },
+        {
+          "title": "I ENSURED EACH WELL HAD A COMPLETE TOOL SET"
+        },
+        {
+          "title": "I ENSURED THE BAR SPACE AND BAR TOP WAS THOROUGHLY WIPED DOWN.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The bar top wiped and clear, ready for service"
+            }
+          ]
+        },
+        {
+          "title": "I COUNTED THE REGISTER ENSURING IT WAS $300",
+          "proof": [
+            {
+              "kind": "note",
+              "prompt": "The register count"
+            }
+          ]
+        },
+        {
+          "title": "I CONNECTED WITH MY FLOOR TEAM AND MOD TO ASSIST WITH ANY ADDITIONAL OPENING NEEDS."
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Bartender",
+      "role_es": "Cantinero",
+      "phase": "close",
+      "items": [
+        {
+          "title": "I BURNED THE ICE IN EACH WELL DUMPING IT OUT BACK BY THE DUMPSTER"
+        },
+        {
+          "title": "I THOROUGHLY WIPED AND SEALED ALL JUICES, SYRUPS, FORTIFIED WINES, AND SPARKLING WINES AND REFRIGERATED THEM IF STILL FRESH AND UNFERMENTED IN THE LOW BOY"
+        },
+        {
+          "title": "I THOROUGHLY CLEANED AND WIPED DOWN ALL BATCH AND BOOZE BOTTLES AND RAILS WITH A CLEAN AND SANITIZED TOWEL"
+        },
+        {
+          "title": "I CLEANED BOTH THE GRATE AND UNDERNEATH THE GRATE OF MY WELL THOROUGHLY ENSURING ALL DEBRIS WAS CLEARED AND RINSED DOWN THE DRAIN. FINAL WIPE, LEAVING IT BONE DRY",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Your well with the grate lifted, clean and bone dry underneath"
+            }
+          ]
+        },
+        {
+          "title": "I DETAILED MY DUMP SINK, WIPING THE BACK PLATE BEHIND THE FAUCET, THE FAUCET ITSELF, THE FAUCET HANDLES, THE BASE OF THE RINSER. THERE WERE NO BERRIES OR MINT LEFT BEHIND",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The dump sink, faucet and rinser base, no berries or mint"
+            }
+          ]
+        },
+        {
+          "title": "I ENSURED THE SYRUP/ CHEATER HOLDERS WERE DETAILED AND CLEANED, INCLUDING THE VERSA MATS THEMSELVES. NOTHING WAS LEFT STICKY"
+        },
+        {
+          "title": "I SWEPT UNDERNEATH THE CHILLERS BY EACH WELL TO ENSURE NO GARNISHES OR DEBRIS WERE LEFT BEHIND. ENSURED ALL TRASH WAS REMOVED AND SWEPT FROM THE AREA"
+        },
+        {
+          "title": "I WIPED DOWN ALL BITTERS (ESPECIALLY THE CAP/TIP POINT). I WIPED DOWN MY BITTERS TOWERS AS WELL BEFORE PLACING BITTERS BACK ON THE TOWER."
+        },
+        {
+          "title": "I ENSURED 5.75 AND 7.75 STRAWS WERE REPLENISHED ALONGSIDE NAPKINS"
+        },
+        {
+          "title": "I ENSURED ALL TOOLS WERE THOROUGHLY WASHED AND SET UP BAR FOR OPENER WITH TOOLS ON BAR TOP",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Clean tools set out on the bar top for the opener"
+            }
+          ]
+        },
+        {
+          "title": "I ENSURED THE GLASS CHILLER DOORS AND ALL CUPBOARD DOORS WIPED DOWN."
+        },
+        {
+          "title": "I CAREFULLY WIPED DOWN BAR TERMINALS INCLUDING COMPUTER SCREENS, PRINTERS, & UNDER THEM. BE MINDFUL OF PLUGS & OUTLETS, AND NOT DAMAGING THEM."
+        },
+        {
+          "title": "I PLACED ALL USED RAGS IN THE DIRTY LINEN BIN IN THE HALLWAY."
+        },
+        {
+          "title": "I WIPED DOWN AND SANITIZED THE TOKI MACHINE"
+        },
+        {
+          "title": "RESTOCK BACK BAR, RELAYED PULLED ITEMS TO INVENTORY BOARD, ENSURE 86'D ITEMS ARE COMMUNICATED TO THE TEAM",
+          "proof": [
+            {
+              "kind": "note",
+              "prompt": "What you pulled, and anything 86'd"
+            }
+          ]
+        },
+        {
+          "title": "I ENSURED THE REEL 2 REEL EQUIPMENT WAS CLEAN AND WIPED OF ANY SPLASH BACK"
+        },
+        {
+          "title": "I ENSURED THE AREA UNDERNEATH THE DJ BOOTH WHERE ALL OF THE CLEANING SUPPLIES LIVE IS CLEAN AND WELL ORGANIZED"
+        },
+        {
+          "title": "I CLEANED AND WIPED DOWN ANYTHING STICKY ON THE UNDERSIDE OF THE TOP WELL AND UNDER THE ICE WELL."
+        },
+        {
+          "title": "I DID A FINAL WIPE OF THE ENTIRE BAR TOP & BOTTOM WITH GLASS CLEANER",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The whole bar top, clean and streak free"
+            }
+          ]
+        },
+        {
+          "title": "I WIPED DOWN TAP HANDLES, GRATES, AND DRAINS OF THE WINE AND BEER AND I CAPPED ALL TAPS",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Every tap capped, handles and drains wiped"
+            }
+          ]
+        },
+        {
+          "title": "I ENSURED ALL POS TERMINALS AND HANDHELDS WERE WIPED DOWN WITH SANITIZER AND ALL HANDHELD WERE PLACED ON CHARGING DOCK",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Every handheld on its charging dock"
+            }
+          ]
+        },
+        {
+          "title": "I ENSURED FREEZERS ARE ORGANIZED AND TIDY"
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Barback",
+      "role_es": "Ayudante de barra",
+      "phase": "close",
+      "items": [
+        {
+          "title": "I BROKE DOWN THE DISH PIT. I ENSURED THE GRATE AND UNDERNEATH THE GRATE WAS WIPED BOTH NEXT TO THE DISHWASHER AND BY THE FILTERED WATER SPOUT"
+        },
+        {
+          "title": "I ENSURED APPROPRIATE LEVEL OF DISHWASHER CHEMICALS AND REPLACED ANY THAT WERE LOW"
+        },
+        {
+          "title": "I DRAINED THE WATER, CLEANED THE FILTER, TURNED OFF THE DISHWASHER, AND SWEPT UNDER & BEHIND IT",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The dishwasher open and drained, filter clean, machine off"
+            }
+          ]
+        },
+        {
+          "title": "I SWEPT UNDERNEATH THE CHILLERS BY EACH WELL TO ENSURE NO GARNISHES OR DEBRIS WERE LEFT BEHIND. ENSURED ALL TRASH WAS REMOVED AND SWEPT FROM THE AREA"
+        },
+        {
+          "title": "I ENSURED ALL ZESTED FRUIT WERE PLACED IN THE PREP AREA AND LEFT FOR JUICING THE NEXT DAY"
+        },
+        {
+          "title": "I ENSURED ALL BROKEN GLASS WAS SAFELY CONTAINED AND PROPERLY DISPOSED OF"
+        },
+        {
+          "title": "I HAD MY CLOSING TEAM ASSIST ME WITH TRASH PRIOR TO STEPPING OFF; ALWAYS LOCKING THE GATE AND BACK DOOR BEHIND ME"
+        },
+        {
+          "title": "I DETAILED THE JUICE FRIDGE AND POURED HOT WATER ON THE CEMENT IN FRONT TO WASH AWAY ANY SPILLED JUICE, SWEEPING IN FRONT OF THE FRIDGE TO PREVENT OVERNIGHT POOLING AND FRUIT FLIES",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The juice fridge detailed and the cement in front washed, no pooling"
+            }
+          ]
+        },
+        {
+          "title": "DUST LAMP OVER DJ BOOTH AND ALL LEDGES ON THE WALL OF THE RECORD STORE ENTRANCE INCLUDING DOOR MOLDINGS AND WHITE TRIM"
+        },
+        {
+          "title": "I ENSURED ALL FRUIT WAS PLACED IN THE PREP AREA AND SPENT FRUIT WAS PLACED IN COVERED BIN"
+        },
+        {
+          "title": "LIFT/WEIGH KEGS AND CHILL ANY BACKUPS IF WE ARE LOW. REPORT LIMITED TO SLACK AND WHITEBOARD",
+          "proof": [
+            {
+              "kind": "note",
+              "prompt": "Kegs running low, if any"
+            }
+          ]
+        },
+        {
+          "title": "I STOCKED AND ORGANIZED THE BATCH BOTTLE STORAGE, REFILLED ALL BATCHED 750s"
+        },
+        {
+          "title": "I REPLENISHED BATCH BOTTLES AND I ENSURED ALL FILLED BATCH BOTTLES WERE WIPED DOWN AND PLACED IN THE APPROPRIATE AREA, NOT MIXED AMONGST EACHOTHER",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The batch bottle storage, wiped and sorted, nothing mixed"
+            }
+          ]
+        },
+        {
+          "title": "I WASHED ALL GLASSWARE, POLISHED ALL WINE GLASSES, AND RESTOCKED ALL GLASS CHILLERS. I ALSO ENSURED ALL 750'S WERE RINSED WITH HOT WATER AND RAN THROUGH THE DISHWASHER",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The glass chillers full"
+            }
+          ]
+        },
+        {
+          "title": "I ENSURED THE PREP AREA WAS FULLY WIPED DOWN AND ALL ITEMS LEFT BEHIND PROPERLY CLEANED, PUT AWAY IN THEIR DESIGNATED AREA AND CLEARED OF ANY TRASH OR MISC ITEMS",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The prep area wiped down and cleared"
+            }
+          ]
+        },
+        {
+          "title": "I ENSURED ANY LOW OR EMPTY BATCHES/JUICES HAD BEEN PUT INTO A DELI, REMOVED TAPE/DATES. I ENSURED THE CARBOY WAS CLEANED OUT WITH SOAP, AND PUT UPSTAIRS ON THE RACK FOR PREP TO USE THE NEXT DAY"
+        },
+        {
+          "title": "I ENSURED THE PREP SINK IN THE BACK WAS WIPED DOWN AND ORGANIZED, NO DIRTY DELIS OR CARBOYS LEFT BEHIND"
+        },
+        {
+          "title": "I ENSURED EMPTY TRASH CANS WERE WIPED DOWN, CLEANED AND PUT UPSIDE DOWN"
+        },
+        {
+          "title": "I ENSURED ALL FRUIT BOWLS WERE WASHED AND REPLACED NEXT TO EACH DESIGNATED WELL"
+        },
+        {
+          "title": "I CONSOLIDATED THE CAMBROS & MAKE SURE TO CLEAN WITH SOAP & WATER"
+        },
+        {
+          "title": "I CHECKED UNDERNEATH ICE MACHINES AND PREP SINK FOR ANY FRUIT OR DEBRIS AND THREW IT IN THE TRASH"
+        },
+        {
+          "title": "WIPE DOWN ICE MACHINE, CONFIRM NO MOLD ON INSIDE OF DOOR",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The inside of the ice machine door, no mold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Floor",
+      "role_es": "Piso",
+      "phase": "open",
+      "items": [
+        {
+          "title": "I WIPED THE GOLD DOOR SWEEP AND SWEPT THE ENTRY AND SURROUNDING BUSINESSES (SKATESHOP/GEORGES) INCLUDING SIDEWALK ON 30TH TO ENSURE NO DEBRIS, TRASH/CIGARETTE BUTTS ARE PRESENT",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The entry and the 30th St sidewalk swept, no butts or trash"
+            }
+          ]
+        },
+        {
+          "title": "I CLEANED THE OUTSIDE LEDGES NEXT TO THE FRONT ENTRANCE. I CLEANED THE STAINLESS STEEL ON THE ENTIRE FRONT DOOR"
+        },
+        {
+          "title": "I ENSURED EACH TABLE WAS THOROUGHLY WIPED DOWN WITH 50/50 WATER AND SADDLE SOAP MIX AND CLEAN OF DEBRIS. I SPOT CHECKED THE FLOORS AND MADE SURE THE TABLES AND CHAIRS WERE IN THEIR PROPER ARRANGEMENT",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The room set: tables wiped, chairs in place"
+            }
+          ]
+        },
+        {
+          "title": "I TURNED ON AND DUSTED/WIPED ALL THE LAMPS, LIGHT FIXTURES AND LEDGES ON THE BANQUETTES"
+        },
+        {
+          "title": "I WIPED DOWN/DETAILED THE STANCHIONS"
+        },
+        {
+          "title": "I SET MENUS ACROSS THE BAR AND NOTIFIED AN MOD AND SLACKED FOR LOW INVENTORY"
+        },
+        {
+          "title": "I MOVED ANY DELIVERIES TO THEIR PROPER STORAGE AREA"
+        },
+        {
+          "title": "I HIT THE SCONCES OUTSIDE THE RECORDSTORE WITH FURNITURE POLISH"
+        },
+        {
+          "title": "I LIT ALL THE CANDLES AND VOTIVES INCLUDING RESTROOMS. I PREPARED THE PALO SANTO, AND INCENSE",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Candles lit in the room and the restrooms"
+            }
+          ]
+        },
+        {
+          "title": "I ENSURED THE PILLOWS WERE MASSAGED AND FLUFFED FROM NIGHT BEFORE; PRESENTABLE AND POSITIONED FOR SERVICE"
+        },
+        {
+          "title": "I DID A WALKTHROUGH OF THE SPACE TO COMPLETE AN AMBIANCE CHECK, CUED RECORD STORE FRIENDS 5 MINUTE PRIOR TO SERVICE TO ENSURE THE VOLUME OF MUSIC WAS IDEAL"
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Floor",
+      "role_es": "Piso",
+      "phase": "close",
+      "items": [
+        {
+          "title": "I CLEARED THE ROOM AND LOCKED THE FRONT DOOR"
+        },
+        {
+          "title": "I ENSURED THE GLASS PETALS ON THE ENTRY WAY SCONCES WERE STRAIGHTENED AND POLISHED/WIPED DOWN"
+        },
+        {
+          "title": "I BLEW OUT ALL CANDLES AND RESET ALL LIQUID REFILLS IF CANDLES ARE LESS THAN 1/3 FULL"
+        },
+        {
+          "title": "I THOROUGHLY CLEANED ALL LEATHER TABLES WITH THE WATER/SADDLE SOAP HYBRID"
+        },
+        {
+          "title": "THOROUGHLY SCRAPED ALL WAX FROM COFFEE TABLES AND CLEANED THEM WITH GLASS CLEANER",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The coffee tables, no wax, clean glass"
+            }
+          ]
+        },
+        {
+          "title": "I REPLENISHED ALL LIQUID CANDLES LESS THAN 1/4 FULL, AND ALL CANDLESTICKS LESS THAN HALF TALL"
+        },
+        {
+          "title": "I CLEANED ALL MENUS, TOSSED ALL BEAT ONES, AND STORED THEM ON THE HUTCH TO DRY",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The cleaned menus drying on the hutch"
+            }
+          ]
+        },
+        {
+          "title": "I THOROUGHLY CLEANED THE BAR BASE AND FOOT REST"
+        },
+        {
+          "title": "I WALKED THE ENTIRE BAR TO ENSURE THE FLOOR AND BATHROOMS WERE CLEAR OF ANY GLASSWARE, BRINGING IT TO THE DISHPIT TO BE CLEANED."
+        },
+        {
+          "title": "I ENSURED THE PILLOWS WERE MASSAGED AND FLUFFED; PRESENTABLE AND POSITIONED FOR SERVICE"
+        },
+        {
+          "title": "I ENSURED THE SHELVES/POTS IN DEN ARE FREE OF DEBRIS AND CLEAN"
+        },
+        {
+          "title": "I RESET ALL RESTROOMS WITH 6 - UNWRAPPED TP OVER EACH TOILET, A FULL BUNDLE OF MULTIFOLD TOWELS IN BOTH DISPENSERS, AND FRESH LINERS IN EACH WALL-TRASH-HOLSTER",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Each restroom reset: 6 rolls over the toilet, towels full, fresh liners"
+            }
+          ]
+        },
+        {
+          "title": "I REMOVED THE TRASH FROM THE BATHROOM AND REPLACED WITH A NEW CAN LINER"
+        },
+        {
+          "title": "I HIT THE ARM RAIL WITH THE SADDLESOAP SOLUTION"
+        },
+        {
+          "title": "I VACUUMED SEAT CREVICES IN BOOTHS AND FURNITURE CHAIRS",
+          "days": [
+            "FRIDAY",
+            "SATURDAY"
+          ]
+        },
+        {
+          "title": "I HAD DOOR ASSIST IN SWAPPING OUT THE LINEN HAMPER AND MADE SURE THE FULL ONE WAS PROPERLY CLOSED AND NEATLY PUT WITH THE EMPTY KEGS",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The full linen hamper closed and set with the empty kegs"
+            }
+          ]
+        },
+        {
+          "title": "I CHECKED OUT WITH MOD, OR CLOSING BARTENDERS IF MOD WAS NOT PRESENT, AND OFFERED A HELPING HAND BEFORE DEPARTING."
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Bar prep",
+      "role_es": "Preparación de barra",
+      "phase": "open",
+      "items": [
+        {
+          "title": "I CLOCKED IN AND CHECKED SLACK FOR NOTES RELEVANT TO TODAYS SHIFT"
+        },
+        {
+          "title": "I CONFIRMED AND ENSURED INVENTORY FOR THE DAY TO PREP, INCLUDING ZESTING FRUIT. IF NEEDED, I PLACED AN ORDER WITH VESTA BY 11AM FOR AFTERNOON EMERGENCY DELIVERY"
+        },
+        {
+          "title": "I ENSURED ALL PARS WERE MET FOR BATCHES, JUICES, SYRUPS AND GARNISHES.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Batches, juices, syrups and garnishes at par"
+            }
+          ]
+        },
+        {
+          "title": "I ENSURED THE SUGAR STORAGE IS CLEANED AND 100% SEALED TO PREVENT FRUIT FLIES.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The sugar storage clean and sealed"
+            }
+          ]
+        },
+        {
+          "title": "I COMMUNICATED ANY LOW OR 86'D LIQUOR TO THE TEAM"
+        },
+        {
+          "title": "I CLEANED OUT THE FRUIT BINS, ROTATING OLD FRUIT TO THE TOP, ENSURING FIFO (FIRST IN, FIRST OUT)"
+        },
+        {
+          "title": "I CHECKED FOR EXPIRED FRUIT IN THE FRUIT BINS"
+        },
+        {
+          "title": "I PREPARED ALL TRASH CANS WITH LINERS FOR SERVICE (5 BEHIND BAR, 1 IN PREP)"
+        },
+        {
+          "title": "I PLACED AN ORDER AFTER 11AM WITH VESTA FOR NEXT DAY DELIVERY (NO DELIVERY ON SUNDAY-ENSURE BULK ORDER ON FRIDAY)",
+          "proof": [
+            {
+              "kind": "note",
+              "prompt": "What you ordered from Vesta"
+            }
+          ]
+        },
+        {
+          "title": "I ENSURED THAT UNDER THE ICE MACHINES WERE CLEAN AND DEBRIS FREE",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Under the ice machines, clean"
+            }
+          ]
+        },
+        {
+          "title": "I ENSURED PREP AREA WAS CLEAN, WIPED DOWN AND PREPARED FOR SERVICE BEFORE CLOCKING OUT.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The prep area clean and set for service"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "MOD",
+      "role_es": "Gerente",
+      "phase": "close",
+      "items": [
+        {
+          "title": "I CLOCKED IN AND CHECKED SLACK FOR NOTES RELEVANT TO TODAY'S SERVICE.",
+          "section": "MANAGER CLOSING",
+          "detail": [
+            "About 2 minutes"
+          ]
+        },
+        {
+          "title": "I CONFIRMED TORCHES WERE RESET FOR THE FOLLOWING DAY",
+          "section": "MANAGER CLOSING",
+          "detail": [
+            "About 3 minutes"
+          ]
+        },
+        {
+          "title": "I CONFIRMED THE PRODUCE ORDER WAS PLACED.",
+          "section": "MANAGER CLOSING",
+          "detail": [
+            "About 1 minute"
+          ]
+        },
+        {
+          "title": "I CONFIRMED THE KOLD-DRAFT AND SCOTSMAN MACHINES ARE WORKING PROPERLY AND ICE IS BEING MADE.",
+          "section": "MANAGER CLOSING",
+          "detail": [
+            "About 2 minutes"
+          ]
+        },
+        {
+          "title": "I CONFIRMED THE HALLWAY IS TIDY",
+          "section": "MANAGER CLOSING",
+          "detail": [
+            "About 3 minutes"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The hallway, tidy"
+            }
+          ]
+        },
+        {
+          "title": "I PULLED BOTTLES FORWARD IN UPPER CABINETS SO THEY ARE DISPLAYED PROPERLY",
+          "section": "MANAGER CLOSING",
+          "detail": [
+            "About 5 minutes"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The upper cabinets, bottles pulled forward"
+            }
+          ]
+        },
+        {
+          "title": "I CONFIRMED ALL TRASH AND RECYCLING HAS BEEN TAKEN OUT",
+          "section": "MANAGER CLOSING",
+          "detail": [
+            "About 3 minutes"
+          ]
+        },
+        {
+          "title": "I TURNED OFF AC/HEAT BY PUSHING THE MODE BUTTON UNTIL IT READS OFF.",
+          "section": "MANAGER CLOSING",
+          "detail": [
+            "About 1 minute"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The thermostat reading OFF"
+            }
+          ]
+        },
+        {
+          "title": "I WRAPPED ANY LEFT CC'S IN RECEIPT OR DATED PAPER AND PLACED THEM ALPHABETICALLY IN CC ROLODEX IN OFFICE.",
+          "section": "MANAGER CLOSING",
+          "detail": [
+            "About 3 minutes"
+          ]
+        },
+        {
+          "title": "I PLUGGED IN THE OFFICE IPOD TO CHARGE OVERNIGHT.",
+          "section": "MANAGER CLOSING",
+          "detail": [
+            "About 1 minute"
+          ]
+        },
+        {
+          "title": "I CONFIRMED THE LIQUOR ROOM IS LOCKED.",
+          "section": "MANAGER CLOSING",
+          "detail": [
+            "About 1 minute"
+          ]
+        },
+        {
+          "title": "I CONFIRMED EVERY USED RAG HAS BEEN PLACED IN DIRTY LINEN BIN.",
+          "section": "MANAGER CLOSING",
+          "detail": [
+            "About 1 minute"
+          ]
+        },
+        {
+          "title": "I CHECKED THE FORTUNATE SON AND POLITE PROVISION CHECKLISTS TO ENSURE THEY WERE COMPLETED THOROUGHLY AS WELL AS ANY WEEKLY SIDEWORK.",
+          "section": "MANAGER CLOSING",
+          "detail": [
+            "About 5 minutes"
+          ]
+        },
+        {
+          "title": "I CONFIRMED BATHROOM CANDLES WERE EXTINGUISHED.",
+          "section": "MANAGER CLOSING",
+          "detail": [
+            "About 1 minute"
+          ]
+        },
+        {
+          "title": "I CONFIRMED ALL OUTDOOR TORCHES ARE EXTINGUISHED AND THE GAS IS OFF.",
+          "section": "MANAGER CLOSING",
+          "detail": [
+            "About 2 minutes"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The outdoor torches out and the gas off"
+            }
+          ]
+        },
+        {
+          "title": "I TURNED OFF ALL LIGHTS (EXCEPT LEDS) AND FANS AND LOCKED ALL WINDOWS AND DOORS.",
+          "section": "MANAGER CLOSING",
+          "detail": [
+            "About 5 minutes"
+          ]
+        },
+        {
+          "title": "I DID A THOROUGH WALKTHROUGH OF POLITE PROVISIONS & FORTUNATE SON TO ENSURE THAT ALL DESIGNATED AREAS WERE PROPERLY CLEANED, RESTOCKED, AND PREPARED FOR NEXT DAY OF SERVICE PER THE DUTIES ON THE CHECKLISTS.",
+          "section": "MANAGER CLOSING",
+          "detail": [
+            "About 10 minutes"
+          ],
+          "proof": [
+            {
+              "kind": "video",
+              "prompt": "Walk the bar, prep and back areas and say out loud anything that still needs attention"
+            }
+          ]
+        },
+        {
+          "title": "I ENSURED ALL EMPLOYEES ARE CLOCKED OUT INCLUDING MYSELF.",
+          "section": "MANAGER CLOSING",
+          "detail": [
+            "About 1 minute"
+          ]
+        },
+        {
+          "title": "I ENSURED THAT ALL ENTRY WAYS ARE PROPERLY LOCKED AND SECURED.",
+          "section": "MANAGER CLOSING",
+          "detail": [
+            "About 3 minutes"
+          ]
+        },
+        {
+          "title": "86'D ITEMS HAVE BEEN COMMUNICATED TO STAFF VIA WHATSAPP & GROUP CHAT",
+          "section": "CLOSE OUT DAY",
+          "proof": [
+            {
+              "kind": "note",
+              "prompt": "Tonight's 86 list"
+            }
+          ]
+        },
+        {
+          "title": "PRINT THE Z REPORT ONCE ALL CHECKS HAD BEEN PAID FOR, CLOSED, AND CAPTURED. DETERMINED THE CASH DUE AND CASH TIPS.",
+          "section": "CLOSE OUT DAY",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The Z report"
+            }
+          ]
+        },
+        {
+          "title": "COLLECT ALL OF THE CASH DUE, AND CASH TIPS FROM THE BARTENDERS AND COMBINED THEM ALL INTO AN ORGANIZED CASH DROP BUNDLE. THE BUNDLE WAS TURNED IN WITH THE Z REPORT SUMMARY.",
+          "section": "CLOSE OUT DAY"
+        },
+        {
+          "title": "COUNT THE BANK DOWN TO $300.00 FOR NEXT DAYS TILL",
+          "section": "CLOSE OUT DAY",
+          "proof": [
+            {
+              "kind": "note",
+              "prompt": "The till count for tomorrow"
+            }
+          ]
+        },
+        {
+          "title": "ORGANIZE CASH TIPS, AND TRADE OUT FOR LARGE BILLS IN DRAWER. NOTE AMOUNT, AND PUT ASIDE.",
+          "section": "CLOSE OUT DAY",
+          "proof": [
+            {
+              "kind": "note",
+              "prompt": "Cash tips total"
+            }
+          ]
+        },
+        {
+          "title": "PUT THE \"EXPECTED DEPOSIT\" CASH INSIDE THE FOLDED REPORT, AND CASH TIPS OUTSIDE, RUBBER BAND ALL.",
+          "section": "CLOSE OUT DAY"
+        },
+        {
+          "title": "I TOOK THE CASH DROP BUNDLE AND PLACED IT IN THE SAFE AND ENSURED IT WAS SECURED WITHIN THE SAFE DROP",
+          "section": "CLOSE OUT DAY"
+        },
+        {
+          "title": "I ENSURED THE PREP DOOR TO THE ALLEY WAS BOLTED SHUT AFTER TAKING OUT TRASH; LOCKING THE TRASH GATE BEHIND ME",
+          "section": "CLOSE OUT DAY"
+        },
+        {
+          "title": "I WIPED THE FLOOR NEXT TO THE HUTCH WHERE THE SQUEEGEE LIVES AND WIPED DOWN THE HUTCH WITH FURNITURE POLISH",
+          "section": "CLOSE OUT DAY"
+        },
+        {
+          "title": "I DID A FINAL WIPE OF THE ENTIRE BAR, AND SURFACES TO SPOT CHECK ALL AREAS, ESPECIALLY UNDER VERSA MATS",
+          "section": "CLOSE OUT DAY",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The bar after the final wipe"
+            }
+          ]
+        },
+        {
+          "title": "I ENSURED THE SOUND SYSTEM WAS SHUT OFF PROPERLY, AND THE VOLUME LOWERED",
+          "section": "CLOSE OUT DAY"
+        },
+        {
+          "title": "CONFIRM THAT CAMBROS WERE CONSOLIDATED & CLEANED MAKING SURE EVERYTHING IS PUT AWAY",
+          "section": "CLOSE OUT DAY"
+        },
+        {
+          "title": "IF I USED THE STAFF COMPUTER I PUT IT BACK ON THE CHARGER",
+          "section": "CLOSE OUT DAY"
+        },
+        {
+          "title": "I ENSURED EACH WELL HAD A COMPLETE TOOL SET",
+          "section": "CLOSE OUT DAY"
+        },
+        {
+          "title": "TAKE A GENUINE LOOK AROUND, LEAVE THE SPACE AS YOU'D LIKE TO RECEIVE. CLOCK OUT, LIVE THE DREAM.",
+          "section": "CLOSE OUT DAY"
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Deep clean",
+      "role_es": "Limpieza profunda",
+      "phase": "mid",
+      "room": "Bar",
+      "items": [
+        {
+          "title": "DISINFECTED THE FLOOR DRAINS",
+          "section": "MONDAY",
+          "detail": [
+            "AM"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The floor drains, clean"
+            }
+          ]
+        },
+        {
+          "title": "I WIPED DOWN FRONT DOOR (INSIDE AND OUT) AS WELL AS THE FRONT PILLARS ON THE PATIO",
+          "section": "MONDAY",
+          "detail": [
+            "AM"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The front door and patio pillars, wiped"
+            }
+          ]
+        },
+        {
+          "title": "I WIPED DOWN THE LEGS IN WELL 1 WITH STEEL WOOL",
+          "section": "MONDAY",
+          "detail": [
+            "PM"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The legs under well 1, scrubbed"
+            }
+          ]
+        },
+        {
+          "title": "CLEAN OUT FREEZER BY WELL 1",
+          "section": "MONDAY",
+          "detail": [
+            "PM"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Inside the freezer by well 1, clean"
+            }
+          ]
+        },
+        {
+          "title": "I WIPED DOWN ALL WHITE TRIM ON RECORD STORE WALL",
+          "section": "MONDAY",
+          "detail": [
+            "AM"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The white trim on the record store wall"
+            }
+          ]
+        },
+        {
+          "title": "I DUSTED THE BLINDS, CLEANED THE WINDOWS AND PULLED THE BLINDS TO VACUUM THE WINDOW SILLS",
+          "section": "MONDAY",
+          "detail": [
+            "AM"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Blinds pulled up, clean windows and sills"
+            }
+          ]
+        },
+        {
+          "title": "CLEAN OUT FREEZER BY WELL 2",
+          "section": "TUESDAY",
+          "days": [
+            "TUESDAY",
+            "SUNDAY"
+          ],
+          "detail": [
+            "Tuesday PM, Sunday AM"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Inside the freezer by well 2, clean"
+            }
+          ]
+        },
+        {
+          "title": "I CLEANED UNDERNEATH CASH DRAWER, DETAILED THE FLOOR & WIPED THE LEDGE UNDER THE WINE FRIDGE",
+          "section": "TUESDAY",
+          "detail": [
+            "AM"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Under the cash drawer and the ledge under the wine fridge"
+            }
+          ]
+        },
+        {
+          "title": "I DETAILED THE TABLE LEGS ON THE FLOOR",
+          "section": "TUESDAY",
+          "detail": [
+            "AM"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The table legs, detailed"
+            }
+          ]
+        },
+        {
+          "title": "I MOVED THE FRONT FURNITURE AND REMOVED ANY DEBRIS ON THE FLOOR",
+          "section": "TUESDAY",
+          "detail": [
+            "PM"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The floor under the front furniture, clear"
+            }
+          ]
+        },
+        {
+          "title": "I DUSTED AND CLEANED ALL LAMP BASES AND SHADES, LED COLUMN BASES AND CUBBYS WITHIN THE BOOTH SEATING",
+          "section": "TUESDAY",
+          "detail": [
+            "AM"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The lamps and booth cubbies, dusted"
+            }
+          ]
+        },
+        {
+          "title": "I WIPED DOWN THE LEGS IN WELL 2 WITH STEEL WOOL",
+          "section": "TUESDAY",
+          "detail": [
+            "PM"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The legs under well 2, scrubbed"
+            }
+          ]
+        },
+        {
+          "title": "I CLEANED THE SINK BEHIND THE BAR NEXT TO THE WINE FRIDGE",
+          "section": "WEDNESDAY",
+          "detail": [
+            "AM"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The sink next to the wine fridge, clean"
+            }
+          ]
+        },
+        {
+          "title": "I WIPED DOWN THE LEGS IN WELL 3 WITH STEEL WOOL",
+          "section": "WEDNESDAY",
+          "detail": [
+            "PM"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The legs under well 3, scrubbed"
+            }
+          ]
+        },
+        {
+          "title": "I WENT THROUGH THE CHILLER BEHIND DJ WELL AND THREW OUT ANY EXPIRED PRODUCT AND WIPED UP ANY SPILLS IN THE CHILLER",
+          "section": "WEDNESDAY",
+          "detail": [
+            "AM"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Inside the chiller behind the DJ well"
+            }
+          ]
+        },
+        {
+          "title": "I HIT THE AREA ABOVE THE REEL TO REELS WITH FURNITURE POLISH",
+          "section": "THURSDAY",
+          "detail": [
+            "AM"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The area above the reel to reels, polished"
+            }
+          ]
+        },
+        {
+          "title": "WITH THE SCRAPER, I REMOVED ALL GUM FROM UNDER THE BAR TOP AND TABLES ON THE FLOOR",
+          "section": "THURSDAY",
+          "detail": [
+            "PM"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Under the bar top, no gum"
+            }
+          ]
+        },
+        {
+          "title": "I BROUGHT ALL STOOLS INTO THE BACK OF FOLKARTS",
+          "section": "FRIDAY",
+          "detail": [
+            "AM"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The stools stored in the back of Folkarts"
+            }
+          ]
+        },
+        {
+          "title": "I REPLACED ANY GEMS FOR THE DIMMERS AND PUT THEM IN THEIR RESPECTIVE SPOTS",
+          "section": "FRIDAY",
+          "detail": [
+            "AM"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The dimmer gems in place"
+            }
+          ]
+        },
+        {
+          "title": "I CLEANED THE GLASS DOORS ON THE ENTRANCES TO THE RECORD STORE",
+          "section": "SATURDAY",
+          "detail": [
+            "PM"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The record store glass doors, clean"
+            }
+          ]
+        },
+        {
+          "title": "I BROUGHT THE STOOLS OUT FROM FOLKARTS AND SET THEM UP ACCORDINGLY",
+          "section": "SUNDAY",
+          "detail": [
+            "AM"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The stools set back out"
+            }
+          ]
+        },
+        {
+          "title": "I DELIMED THE DISHWASHER",
+          "section": "SUNDAY",
+          "detail": [
+            "AM"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The dishwasher after deliming"
+            }
+          ]
+        },
+        {
+          "title": "I CLEANED AND ORGANIZED THE DOGHOUSE MAKING SURE IT IS NOT STICKY :)",
+          "section": "SUNDAY",
+          "detail": [
+            "AM"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The doghouse, clean and organized"
+            }
+          ]
+        },
+        {
+          "title": "WITH THE DUSTER, I DUSTED THE TOPS AND SURROUNDING AREAS OF ALL SPEAKERS AROUND THE BAR.",
+          "section": "SUNDAY",
+          "detail": [
+            "AM"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The speaker tops, dusted"
+            }
+          ]
+        },
+        {
+          "title": "I HIT THE TOPS OF THE SPEAKERS WITH FURNITURE POLISH AFTER DUSTING",
+          "section": "SUNDAY",
+          "detail": [
+            "AM"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The speaker tops, polished"
+            }
+          ]
+        },
+        {
+          "title": "I ENSURED THE HUTCH WAS ORGANIZED AND FREE OF CLUTTER INSIDE AND OUT",
+          "section": "SUNDAY",
+          "detail": [
+            "AM or PM"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The hutch, inside and out"
+            }
+          ]
+        },
+        {
+          "title": "I WIPED DOWN ALL BOTTLES ON BACK BAR AND INSPECTED FOR BUGS",
+          "section": "SUNDAY",
+          "detail": [
+            "AM or PM"
+          ],
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The back bar bottles, wiped"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "house": "FOH",
+      "role": "Deep clean",
+      "role_es": "Limpieza profunda",
+      "phase": "mid",
+      "room": "Prep",
+      "items": [
+        {
+          "title": "Empty the contents of the batch containers and thoroughly clean with dish brush & soap",
+          "section": "WEEKLY",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The batch containers, empty and scrubbed"
+            }
+          ]
+        },
+        {
+          "title": "Deep clean under the ice machines, scrub the exterior of the ice machines, and clean the air filters on the ice machine",
+          "section": "WEEKLY",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The ice machines scrubbed, filters clean, floor under them clean"
+            }
+          ]
+        },
+        {
+          "title": "Deep clean the fruit bins; both fresh and old.",
+          "section": "WEEKLY",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Both fruit bins, empty and clean"
+            }
+          ]
+        },
+        {
+          "title": "Bleach and scrub the floor drains",
+          "section": "WEEKLY",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The prep floor drains, scrubbed"
+            }
+          ]
+        },
+        {
+          "title": "Remove product and appliances from all of the shelves to scrub and disinfect all surfaces",
+          "section": "WEEKLY",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The prep shelves cleared and scrubbed"
+            }
+          ]
+        },
+        {
+          "title": "Scrub the walls with a brillo pad to remove all stains, pulp, and debris",
+          "section": "WEEKLY",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The prep walls, no stains or pulp"
+            }
+          ]
+        },
+        {
+          "title": "Remove all containers and debris from under the sink; deep clean the area with wash n walk",
+          "section": "WEEKLY",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Under the prep sink, cleared and clean"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
