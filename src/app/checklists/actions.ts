@@ -11,6 +11,7 @@ import { satisfiedEarlierThisPeriod } from "@/lib/close-cadence";
 import { isCadenceOnly, owedTonightOnList } from "@/lib/due";
 import { matchSlug } from "@/lib/slug";
 import { PHOTO_BUCKET, db } from "@/lib/supabase";
+import { storeSignature } from "@/lib/signature-store";
 
 export type CloseState = { error: string | null };
 
@@ -505,6 +506,10 @@ export async function certifyNight(
     };
   }
 
+  // The drawing goes to file storage and the row keeps a pointer. Falls back
+  // to the drawing itself if storage will not take it; see signature-store.
+  const kept = await storeSignature(db(), PHOTO_BUCKET, night, "sign", signature);
+
   const { error } = await db()
     .from("close_nights")
     .update({
@@ -516,7 +521,8 @@ export async function certifyNight(
       // Verbatim: if the wording ever changes, the record still shows what
       // this person put their name to.
       attestation,
-      signature,
+      signature: kept.value,
+      signature_moved: kept.stored,
       open_at_signing: leftOpen,
       // Next to the list of what was open, for the manager reading it.
       open_reason: anyOpen ? openReason : null,
@@ -600,12 +606,17 @@ export async function verifyNight(
     };
   }
 
+  const kept = await storeSignature(db(), PHOTO_BUCKET, row.id, "check", signature);
+
   const { error } = await db()
     .from("close_nights")
     .update({
       verified_at: new Date().toISOString(),
       verified_by: who,
-      verified_signature: signature,
+      verified_signature: kept.value,
+      // A first signature already in storage stays marked as moved only if
+      // this one made it too; otherwise the mover comes back for this one.
+      ...(kept.stored ? {} : { signature_moved: false }),
       verified_device: device || null,
     })
     .eq("id", row.id);
