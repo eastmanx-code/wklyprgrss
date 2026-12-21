@@ -83,6 +83,10 @@ export default async function ItemPage({
   // comment, and quietly editing the rejected one past a review is a different
   // thing. Everything else this week can be corrected in place.
   const editable = Boolean(current) && !sentBack;
+  // Approved this week: the photos stay as approved unless an admin changes
+  // them (decided 2026-12-19). The comment can still be fixed.
+  const photosLocked =
+    current?.review === "approved" && session.role !== "admin";
   const amending = editable && edit === "1";
 
   // On an ongoing item the most recent earlier photo is the before. Uses the
@@ -282,6 +286,7 @@ export default async function ItemPage({
                 : null,
               wasApproved: current.review === "approved",
             }}
+            photosLocked={photosLocked}
           />
         </>
       ) : (
@@ -295,21 +300,29 @@ export default async function ItemPage({
                 Edit this week&apos;s entry
               </Link>
               <p className="label mt-2">
-                Fix the comment or swap a photo without filing a second entry.
+                {photosLocked
+                  ? "Fix the comment. The approved photos stay."
+                  : "Fix the comment or swap a photo without filing a second entry."}
               </p>
             </div>
           ) : null}
 
-          <PhotoSubmitForm
-            key="new"
-            doneHref="/venue"
-            itemId={item.id}
-            currentPhotoUrl={
-              current && !sentBack && current.photo_url
-                ? (photos.get(current.photo_url) ?? null)
-                : null
-            }
-          />
+          {photosLocked ? (
+            <p className="note text-muted">
+              This week is approved. Only an admin can change its photos now.
+            </p>
+          ) : (
+            <PhotoSubmitForm
+              key="new"
+              doneHref="/venue"
+              itemId={item.id}
+              currentPhotoUrl={
+                current && !sentBack && current.photo_url
+                  ? (photos.get(current.photo_url) ?? null)
+                  : null
+              }
+            />
+          )}
         </>
       )}
 
