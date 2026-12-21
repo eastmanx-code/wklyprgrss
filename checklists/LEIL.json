@@ -959,13 +959,7 @@
           "title": "I removed bottle caps / covers for service as applicable and stored clean covers in their designated place."
         },
         {
-          "title": "I wiped bar tops, back bars, POS exteriors, guest-facing surfaces, and bar seats; removed sticky residue and clutter.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Bar tops, back bars and bar seats wiped, nothing sticky"
-            }
-          ]
+          "title": "I wiped bar tops, back bars, POS exteriors, guest-facing surfaces, and bar seats; removed sticky residue and clutter."
         },
         {
           "title": "I organized service shelves and cabinets, checked trash liners, and spot-cleaned the bar floor as needed."
@@ -991,22 +985,28 @@
       "phase": "close",
       "items": [
         {
-          "title": "I finished restocking NA beverges & beer in mezzanine bar."
+          "title": "I finished restocking NA beverges & beer in mezzanine bar.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Mezzanine beer and NA fridges stocked, labels facing out"
+            }
+          ]
         },
         {
-          "title": "I finished restocking NA beverges & beer in main bar."
+          "title": "I finished restocking NA beverges & beer in main bar.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Main bar beer and NA fridges stocked, labels facing out"
+            }
+          ]
         },
         {
           "title": "I brought all bus tubs back to dish pit no later than 45 minutes after kitchen's last call."
         },
         {
-          "title": "I sprayed down & clean bus tubs ready for tomorrow's service.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Bus tubs sprayed down and clean for tomorrow"
-            }
-          ]
+          "title": "I sprayed down & clean bus tubs ready for tomorrow's service."
         },
         {
           "title": "I made sure every glass & bar tool has been cleaned & polished & dried & set up for tomorrow's service.",
@@ -1021,13 +1021,7 @@
           "title": "I properly disposed of broken glass and cleaned out buckets as needed."
         },
         {
-          "title": "I wiped down my station ensuring nothing sticky was left behind, underneath marble, bottom of dish station & all areas visible to guests & any surfaces I have used from the night.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Your station wiped, under the marble and the dish station included"
-            }
-          ]
+          "title": "I wiped down my station ensuring nothing sticky was left behind, underneath marble, bottom of dish station & all areas visible to guests & any surfaces I have used from the night."
         },
         {
           "title": "I emptied sanitizer buckets and placed dirty towels in their designated collection area."
@@ -1055,7 +1049,13 @@
       "items": [
         {
           "section": "RESTOCK & RESET",
-          "title": "I restocked liquor, wine, beer, NA beverages, service cabinets, and to-go items upstairs to the established pars."
+          "title": "I restocked liquor, wine, beer, NA beverages, service cabinets, and to-go items upstairs to the established pars.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Fridges, wells and service cabinets stocked to par"
+            }
+          ]
         },
         {
           "section": "RESTOCK & RESET",
@@ -1079,23 +1079,11 @@
         },
         {
           "section": "CLEAN & BREAK DOWN",
-          "title": "I fully closed both wells only after all drinks were complete; burned ice and washed, rinsed, sanitized, and air-dried ice wells and scoops.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Ice wells and scoops washed, sanitized and air-drying"
-            }
-          ]
+          "title": "I fully closed both wells only after all drinks were complete; burned ice and washed, rinsed, sanitized, and air-dried ice wells and scoops."
         },
         {
           "section": "CLEAN & BREAK DOWN",
-          "title": "I washed removable bar mats and drain trays and left them in the designated place to air-dry.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Bar mats and drain trays washed, air-drying in their place"
-            }
-          ]
+          "title": "I washed removable bar mats and drain trays and left them in the designated place to air-dry."
         },
         {
           "section": "CLEAN & BREAK DOWN",
@@ -1107,29 +1095,17 @@
           "proof": [
             {
               "kind": "photo",
-              "prompt": "Wells clean, every bottle capped"
+              "prompt": "One shot of the closed bar: ice wells and scoops air-drying, bar mats and drain trays drying in their place, wells clean with every bottle capped"
             }
           ]
         },
         {
           "section": "CLEAN & BREAK DOWN",
-          "title": "I wiped bar tops, back bars, POS exteriors, guest-facing surfaces, and bar seats; removed sticky residue and dried surfaces.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Bar tops, back bars and bar seats wiped and dry"
-            }
-          ]
+          "title": "I wiped bar tops, back bars, POS exteriors, guest-facing surfaces, and bar seats; removed sticky residue and dried surfaces."
         },
         {
           "section": "CLEAN & BREAK DOWN",
-          "title": "I wiped beneath bar edges and syrup areas, spot-cleaned shelving, and removed spills from refrigerator interiors, handles, and door seals.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Under the bar edges and syrup areas, wiped clean"
-            }
-          ]
+          "title": "I wiped beneath bar edges and syrup areas, spot-cleaned shelving, and removed spills from refrigerator interiors, handles, and door seals."
         },
         {
           "section": "CLEAN & BREAK DOWN",
@@ -1184,7 +1160,13 @@
       "items": [
         {
           "section": "RESTOCK & RESET",
-          "title": "I restocked liquor, wine, beer, NA beverages, service cabinets, and to-go items upstairs and downstairs to the established pars."
+          "title": "I restocked liquor, wine, beer, NA beverages, service cabinets, and to-go items upstairs and downstairs to the established pars.",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Fridges, wells and service cabinets stocked to par"
+            }
+          ]
         },
         {
           "section": "RESTOCK & RESET",
@@ -1208,23 +1190,11 @@
         },
         {
           "section": "CLEAN & BREAK DOWN",
-          "title": "I fully closed both wells only after all drinks were complete; burned ice and washed, rinsed, sanitized, and air-dried ice wells and scoops.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Ice wells and scoops washed, sanitized and air-drying"
-            }
-          ]
+          "title": "I fully closed both wells only after all drinks were complete; burned ice and washed, rinsed, sanitized, and air-dried ice wells and scoops."
         },
         {
           "section": "CLEAN & BREAK DOWN",
-          "title": "I washed removable bar mats and drain trays and left them in the designated place to air-dry.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Bar mats and drain trays washed, air-drying in their place"
-            }
-          ]
+          "title": "I washed removable bar mats and drain trays and left them in the designated place to air-dry."
         },
         {
           "section": "CLEAN & BREAK DOWN",
@@ -1236,29 +1206,17 @@
           "proof": [
             {
               "kind": "photo",
-              "prompt": "Wells clean, every bottle capped"
+              "prompt": "One shot of the closed bar: ice wells and scoops air-drying, bar mats and drain trays drying in their place, wells clean with every bottle capped"
             }
           ]
         },
         {
           "section": "CLEAN & BREAK DOWN",
-          "title": "I wiped bar tops, back bars, POS exteriors, guest-facing surfaces, and bar seats; removed sticky residue and dried surfaces.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Bar tops, back bars and bar seats wiped and dry"
-            }
-          ]
+          "title": "I wiped bar tops, back bars, POS exteriors, guest-facing surfaces, and bar seats; removed sticky residue and dried surfaces."
         },
         {
           "section": "CLEAN & BREAK DOWN",
-          "title": "I wiped beneath bar edges and syrup areas, spot-cleaned shelving, and removed spills from refrigerator interiors, handles, and door seals.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Under the bar edges and syrup areas, wiped clean"
-            }
-          ]
+          "title": "I wiped beneath bar edges and syrup areas, spot-cleaned shelving, and removed spills from refrigerator interiors, handles, and door seals."
         },
         {
           "section": "CLEAN & BREAK DOWN",
@@ -1308,13 +1266,7 @@
           "title": "I double checked with the team that everyone had clocked out & payed for their food as well as completed the check out for both bars."
         },
         {
-          "title": "I physically touched heavy points of contacts underneath wells & on high traffic surfaces to confirm no stickiness was left behind.",
-          "proof": [
-            {
-              "kind": "photo",
-              "prompt": "Under the wells: clean, nothing sticky"
-            }
-          ]
+          "title": "I physically touched heavy points of contacts underneath wells & on high traffic surfaces to confirm no stickiness was left behind."
         },
         {
           "title": "I confirmed that any finished bottles on backbar have been replinished and noted in case reorder is needed."
