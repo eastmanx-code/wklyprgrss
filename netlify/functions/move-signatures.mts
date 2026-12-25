@@ -18,7 +18,8 @@ import {
  * Runs every five minutes from 2 to 6 AM Pacific (10:00 to 13:59 UTC in
  * winter), after the last closes and before anyone opens. Once nothing is
  * left, each run reads one empty page and stops. Safe to run twice at once:
- * the swap only lands on a row whose value is still the drawing it read.
+ * the swap only lands on a row that has not been signed, checked or reopened
+ * since it was read.
  */
 export const config = { schedule: "*/5 10-13 * * *" };
 
@@ -30,6 +31,8 @@ type Row = {
   id: string;
   signature: string | null;
   verified_signature: string | null;
+  certified_at: string | null;
+  verified_at: string | null;
 };
 
 export default async function moveSignatures(): Promise<Response> {
@@ -47,7 +50,7 @@ export default async function moveSignatures(): Promise<Response> {
   // work costs nothing; the drawings are only read for the rows taken.
   const { data, error } = await db
     .from("close_nights")
-    .select("id, signature, verified_signature")
+    .select("id, signature, verified_signature, certified_at, verified_at")
     .eq("signature_moved", false)
     .or("signature.not.is.null,verified_signature.not.is.null")
     .order("id")
@@ -80,14 +83,28 @@ export default async function moveSignatures(): Promise<Response> {
           failed += 1;
           return;
         }
-        // Only onto the drawing that was read: a reopen or a re-sign between
-        // the read and this write changes the row, and then it waits for the
-        // next run instead of being overwritten.
-        let update = db.from("close_nights").update(patch).eq("id", row.id);
-        if (row.signature) update = update.eq("signature", row.signature);
-        else update = update.is("signature", null);
-        const { error: writeError } = await update;
-        if (writeError) failed += 1;
+        // Only onto the row as it was read. Every write of a drawing also writes
+        // its time (certified_at on a sign-off, verified_at on a check) and a
+        // reopen clears certified_at, so matching the two times catches any
+        // change between the read and this write; the row then waits for the
+        // next run instead of being overwritten. Matching the drawing itself
+        // put tens of kilobytes into the request URL, which the API refused.
+        let update = db
+          .from("close_nights")
+          .update(patch)
+          .eq("id", row.id)
+          .eq("signature_moved", false);
+        update = row.certified_at
+          ? update.eq("certified_at", row.certified_at)
+          : update.is("certified_at", null);
+        update = row.verified_at
+          ? update.eq("verified_at", row.verified_at)
+          : update.is("verified_at", null);
+        const { data: written, error: writeError } = await update.select("id");
+        if (writeError) {
+          console.error("move-signatures: write failed", row.id, writeError.message);
+          failed += 1;
+        } else if (!written || written.length === 0) failed += 1;
         else if (allStored) moved += 1;
         else failed += 1;
       }),
