@@ -96,8 +96,18 @@ export async function adminLogin(
   // ADMINS ONLY. A manager code reaching an admin screen is bounced straight
   // back out, so honouring the destination for them would be a round trip to
   // the same door. They keep going home.
+  //
+  // The one screen a manager is sent to this door for is CH Tasks, which is
+  // theirs as much as an admin's, so that destination is honoured for both.
   const next = String(formData.get("next") ?? "");
-  redirect(holder.kind === "admin" ? safeNext(next, "/admin") : "/home");
+  const managerMay = next === "/tasks" || next.startsWith("/tasks?");
+  redirect(
+    holder.kind === "admin"
+      ? safeNext(next, "/admin")
+      : managerMay
+        ? safeNext(next)
+        : "/home",
+  );
 }
 
 /**

@@ -168,8 +168,10 @@ export function TaskComposer({
   ];
 
   return (
-    <div className="panel space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2">
+    <div className="panel space-y-5">
+      {/* Where and what, side by side on a computer: the two things every
+          task has. On a phone they stack, location first. */}
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,14rem)_minmax(0,1fr)]">
         <div className="space-y-2">
           <label className="label" htmlFor="task-venue">
             Location
@@ -198,6 +200,31 @@ export function TaskComposer({
         </div>
 
         <div className="space-y-2">
+          <label className="label" htmlFor="task-title">
+            What needs doing
+          </label>
+          <input
+            id="task-title"
+            ref={titleInput}
+            className="field"
+            maxLength={300}
+            placeholder="Replace the rusted Metro racks"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                void onAdd();
+              }
+            }}
+          />
+        </div>
+      </div>
+
+      {/* Who and when. The date box is the answer; the four shortcuts under
+          it set it in one tap and light up when they match. */}
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="space-y-2">
           <label className="label" htmlFor="task-assignee">
             Assignee
           </label>
@@ -217,87 +244,43 @@ export function TaskComposer({
             ))}
           </datalist>
         </div>
-      </div>
 
-      <div className="space-y-2">
-        <label className="label" htmlFor="task-title">
-          What needs doing
-        </label>
-        <input
-          id="task-title"
-          ref={titleInput}
-          className="field"
-          maxLength={300}
-          placeholder="Replace the rusted Metro racks in the back walkway"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") {
-              e.preventDefault();
-              void onAdd();
-            }
-          }}
-        />
-      </div>
-
-      <div className="space-y-2">
-        <label className="label" htmlFor="task-due">
-          Due
-        </label>
-        <div className="flex flex-wrap items-center gap-2">
-          {chips.map((c) => {
-            const value = plusDays(today, c.days);
-            const on = due === value;
-            return (
-              <button
-                key={c.label}
-                type="button"
-                className={
-                  on
-                    ? "btn-ghost bg-ink text-paper hover:bg-ink min-h-11"
-                    : "btn-ghost min-h-11"
-                }
-                onClick={() => setDue(value)}
-              >
-                {c.label}
-              </button>
-            );
-          })}
+        <div className="space-y-2">
+          <label className="label" htmlFor="task-due">
+            Due
+          </label>
           <input
             id="task-due"
             type="date"
-            className="field w-auto"
+            className="field"
             min={today}
             value={due}
             onChange={(e) => setDue(e.target.value)}
           />
+          <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1">
+            {chips.map((c) => {
+              const value = plusDays(today, c.days);
+              const on = due === value;
+              return (
+                <button
+                  key={c.label}
+                  type="button"
+                  aria-pressed={on}
+                  className={`label min-h-8 underline-offset-4 ${
+                    on ? "text-ink underline" : "hover:text-ink"
+                  }`}
+                  onClick={() => setDue(value)}
+                >
+                  {c.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
-      {nameSaved && !more ? (
-        <p className="label text-muted">
-          Adding as {myName} ·{" "}
-          <button
-            type="button"
-            className="underline"
-            onClick={() => setMore(true)}
-          >
-            change
-          </button>
-        </p>
-      ) : null}
-
-      <button
-        type="button"
-        className="label hover:text-ink"
-        aria-expanded={more}
-        onClick={() => setMore((m) => !m)}
-      >
-        {more ? "Less ↑" : "More: details, photo ↓"}
-      </button>
-
       {more ? (
-        <div className="space-y-4">
+        <div className="border-divider grid gap-4 border-0 border-t pt-5 sm:grid-cols-2">
           <div className="space-y-2">
             <label className="label" htmlFor="task-me">
               Your name
@@ -314,6 +297,44 @@ export function TaskComposer({
           </div>
 
           <div className="space-y-2">
+            <span className="label">Photo</span>
+            <div className="flex min-h-12 flex-wrap items-center gap-3">
+              {preview ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={preview}
+                  alt="What needs doing"
+                  className="bg-inset h-12 w-12 shrink-0 rounded object-cover"
+                />
+              ) : null}
+              <input
+                ref={fileInput}
+                type="file"
+                accept="image/*"
+                capture="environment"
+                className="sr-only"
+                onChange={(e) => onPhoto(e.target.files?.[0] ?? undefined)}
+              />
+              <button
+                type="button"
+                className="btn-ghost min-h-11"
+                disabled={uploading}
+                onClick={() => fileInput.current?.click()}
+              >
+                {uploading ? "Uploading…" : preview ? "Retake" : "Add a photo"}
+              </button>
+              <label className="label flex min-h-11 items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={needsPhoto}
+                  onChange={(e) => setNeedsPhoto(e.target.checked)}
+                />
+                Needs a done photo
+              </label>
+            </div>
+          </div>
+
+          <div className="space-y-2 sm:col-span-2">
             <label className="label" htmlFor="task-detail">
               Details
             </label>
@@ -326,41 +347,6 @@ export function TaskComposer({
               value={detail}
               onChange={(e) => setDetail(e.target.value)}
             />
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            {preview ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={preview}
-                alt="What needs doing"
-                className="bg-inset h-16 w-16 shrink-0 rounded object-cover"
-              />
-            ) : null}
-            <input
-              ref={fileInput}
-              type="file"
-              accept="image/*"
-              capture="environment"
-              className="sr-only"
-              onChange={(e) => onPhoto(e.target.files?.[0] ?? undefined)}
-            />
-            <button
-              type="button"
-              className="btn-ghost min-h-11"
-              disabled={uploading}
-              onClick={() => fileInput.current?.click()}
-            >
-              {uploading ? "Uploading…" : preview ? "Retake photo" : "Add a photo"}
-            </button>
-            <label className="label flex min-h-11 items-center gap-2">
-              <input
-                type="checkbox"
-                checked={needsPhoto}
-                onChange={(e) => setNeedsPhoto(e.target.checked)}
-              />
-              Needs a done photo
-            </label>
           </div>
         </div>
       ) : null}
@@ -376,14 +362,40 @@ export function TaskComposer({
         </p>
       ) : null}
 
-      <button
-        type="button"
-        className="btn w-full"
-        disabled={saving || uploading}
-        onClick={onAdd}
-      >
-        {saving ? "Adding…" : "Add task"}
-      </button>
+      {/* The button on the right on a computer, full width on a phone, with
+          the quiet links beside it. */}
+      <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="label flex flex-wrap gap-x-4 gap-y-1">
+          <button
+            type="button"
+            className="hover:text-ink min-h-8"
+            aria-expanded={more}
+            onClick={() => setMore((m) => !m)}
+          >
+            {more ? "Fewer options ↑" : "Details, photo ↓"}
+          </button>
+          {nameSaved && !more ? (
+            <span>
+              as {myName} ·{" "}
+              <button
+                type="button"
+                className="hover:text-ink underline underline-offset-4"
+                onClick={() => setMore(true)}
+              >
+                change
+              </button>
+            </span>
+          ) : null}
+        </p>
+        <button
+          type="button"
+          className="btn w-full sm:w-auto sm:min-w-48"
+          disabled={saving || uploading}
+          onClick={onAdd}
+        >
+          {saving ? "Adding…" : "Add task"}
+        </button>
+      </div>
     </div>
   );
 }
