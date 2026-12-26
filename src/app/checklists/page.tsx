@@ -9,7 +9,8 @@ import { PHASE_ES, phaseName } from "@/lib/checklists";
 import { BackLink } from "@/components/ui";
 import { formatNight } from "@/lib/night";
 import { venueRollup } from "@/lib/rollup";
-import { openCount } from "@/lib/ch-tasks";
+import { openFollowupCounts } from "@/lib/followups";
+import { todayPacific } from "@/lib/walkthroughs";
 import { closeVenueId, closeVenueName } from "@/lib/close-venue";
 import { getSession, mayManage } from "@/lib/session";
 
@@ -38,13 +39,16 @@ export default async function ChecklistsPage() {
   }
 
   // The report is not in this list on purpose. See the Suspense below.
-  const [name, chOpen] = await Promise.all([
+  const [name, ch] = await Promise.all([
     closeVenueName(venue),
     // CH Tasks are the MOD's, so this is for managers only. It rides at the very
     // top of the screen because an owner's walk-around flag has to be the first
     // thing seen, not a tap down inside the checklists.
-    mayManage(session) ? openCount(venue) : Promise.resolve(0),
+    mayManage(session)
+      ? openFollowupCounts(venue, todayPacific())
+      : Promise.resolve({ open: 0, overdue: 0 }),
   ]);
+  const chOpen = ch.open;
 
   const backHref = session.role === "admin" ? "/checklists/locations" : "/home";
   const backLabel =
@@ -69,7 +73,7 @@ export default async function ChecklistsPage() {
   // when the board is clear. The crew on the venue code never see it.
   const ChBanner = mayManage(session) ? (
     <Link
-      href="/checklists/tasks"
+      href="/tasks"
       className={`mt-4 flex min-h-14 items-center justify-between gap-3 rounded-[6px] px-5 py-4 text-title tracking-[0.02em] ${
         chOpen > 0
           ? "bg-warn text-on-warn hover:bg-warn/90"
@@ -81,6 +85,12 @@ export default async function ChecklistsPage() {
         {chOpen > 0 ? (
           <span className="label ml-2 tabular-nums">
             {chOpen} <T en="open" es="abiertas" />
+            {ch.overdue > 0 ? (
+              <>
+                {" · "}
+                {ch.overdue} <T en="overdue" es="vencidas" />
+              </>
+            ) : null}
           </span>
         ) : null}
       </span>

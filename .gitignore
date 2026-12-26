@@ -53,6 +53,7 @@ next-env.d.ts
 .adopt-check
 .due-check
 .name-check
+.followups-check
 .slug-check
 .trouble-check
 .reset-check
