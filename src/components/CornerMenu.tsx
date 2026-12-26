@@ -72,6 +72,7 @@ export async function CornerMenu() {
             <SectionNav
               isAdmin={isAdmin}
               canWalkthroughs={canWalkthroughs}
+              canTasks={canEdit}
               deadlineMs={deadlineMs}
             />
           ) : null}

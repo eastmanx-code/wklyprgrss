@@ -23,16 +23,20 @@ import { T } from "@/components/Lang";
 export function SectionNav({
   isAdmin,
   canWalkthroughs = false,
+  canTasks = false,
   deadlineMs,
 }: {
   isAdmin: boolean;
   /** Manager or admin: the two who reach the walkthroughs section. */
   canWalkthroughs?: boolean;
+  /** Manager or admin: the two who reach CH Tasks. */
+  canTasks?: boolean;
   deadlineMs: number;
 }) {
   const pathname = usePathname();
   const inChecklists = pathname.startsWith("/checklists");
   const inWalkthroughs = pathname.startsWith("/walkthroughs");
+  const inTasks = pathname === "/tasks" || pathname.startsWith("/tasks/");
   const inWeekly = ["/venue", "/board", "/admin"].some(
     (root) => pathname === root || pathname.startsWith(`${root}/`),
   );
@@ -61,6 +65,13 @@ export function SectionNav({
       {canWalkthroughs ? (
         <Link href="/walkthroughs" className={tab(inWalkthroughs)}>
           <T en="Walkthroughs" es="Recorridos" />
+        </Link>
+      ) : null}
+      {/* Follow-ups a CH leader assigns, with due dates. Its own section,
+          apart from the lists, the week and the walks. */}
+      {canTasks ? (
+        <Link href="/tasks" className={tab(inTasks)}>
+          <T en="CH Tasks" es="Tareas CH" />
         </Link>
       ) : null}
 

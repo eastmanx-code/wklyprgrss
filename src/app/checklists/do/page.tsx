@@ -13,7 +13,8 @@ import {
   type Phase,
 } from "@/lib/checklists";
 import { boardNight } from "@/lib/active-night";
-import { openCount } from "@/lib/ch-tasks";
+import { openFollowupCounts } from "@/lib/followups";
+import { todayPacific } from "@/lib/walkthroughs";
 import { closeStatus } from "@/lib/close-status";
 import { formatNight, formatNightEs } from "@/lib/night";
 import { closeVenueId, closeVenueName } from "@/lib/close-venue";
@@ -76,7 +77,11 @@ export default async function DoChecklistsPage() {
 
   // CH Tasks are the MOD's walk-around punch list, so the way in shows for
   // managers only, not the whole crew on the venue code.
-  const chOpen = mayManage(session) && venue ? await openCount(venue) : 0;
+  const ch =
+    mayManage(session) && venue
+      ? await openFollowupCounts(venue, todayPacific())
+      : { open: 0, overdue: 0 };
+  const chOpen = ch.open;
 
   const { data: listRows } = venue
     ? await db()
@@ -258,14 +263,24 @@ export default async function DoChecklistsPage() {
 
       {mayManage(session) ? (
         <Link
-          href="/checklists/tasks"
-          className="mb-5 flex min-h-14 items-center justify-between gap-3 rounded-[6px] px-5 py-4 text-title tracking-[0.02em] ring-1 ring-inset ring-divider hover:bg-inset"
+          href="/tasks"
+          className={`mb-5 flex min-h-14 items-center justify-between gap-3 rounded-[6px] px-5 py-4 text-title tracking-[0.02em] ${
+            chOpen > 0
+              ? "bg-warn text-on-warn hover:bg-warn/90"
+              : "ring-1 ring-inset ring-divider hover:bg-inset"
+          }`}
         >
           <span>
             <T en="CH Tasks" es="Tareas CH" />
             {chOpen > 0 ? (
-              <span className="label text-muted ml-2 tabular-nums">
+              <span className="label ml-2 tabular-nums">
                 {chOpen} <T en="open" es="abiertas" />
+                {ch.overdue > 0 ? (
+                  <>
+                    {" · "}
+                    {ch.overdue} <T en="overdue" es="vencidas" />
+                  </>
+                ) : null}
               </span>
             ) : null}
           </span>

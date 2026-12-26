@@ -67,7 +67,7 @@ export default async function AdminDashboardPage() {
     <main>
       {chOpen > 0 ? (
         <Link
-          href="/admin/tasks"
+          href="/tasks"
           className="bg-warn text-on-warn hover:bg-warn/90 mb-5 flex min-h-14 items-center justify-between gap-3 rounded-[6px] px-5 py-4 text-title tracking-[0.02em]"
         >
           <span>
@@ -97,7 +97,7 @@ export default async function AdminDashboardPage() {
           <Link href="/admin/report" className="btn-ghost">
             Report
           </Link>
-          <Link href="/admin/tasks" className="btn-ghost">
+          <Link href="/tasks" className="btn-ghost">
             CH Tasks
           </Link>
           <Link href="/admin/codes" className="btn-ghost">
