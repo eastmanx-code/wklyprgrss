@@ -31,6 +31,12 @@
 
 /* Same treatment the other way up: white cards need the page to step back
    from them, so the page darkens rather than the card brightening. */
+/* The browser draws the date picker's calendar icon itself, black unless told
+   the box is dark. Told only for date boxes so nothing else native changes. */
+:root:not([data-theme="light"]) input[type="date"] {
+  color-scheme: dark;
+}
+
 :root[data-theme="light"] {
   --paper: #e7e7e3;
   --surface: #ffffff;

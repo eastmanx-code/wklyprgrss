@@ -20,6 +20,8 @@ import { dueLabel, todayPacific } from "@/lib/walkthroughs";
 
 export const dynamic = "force-dynamic";
 
+export const metadata = { title: "CH TASKS" };
+
 const DONE_SHOWN = 25;
 
 function shortDate(iso: string): string {

@@ -163,12 +163,12 @@ export function TaskComposer({
   const chips: { label: string; days: number }[] = [
     { label: "Today", days: 0 },
     { label: "Tomorrow", days: 1 },
-    { label: "1 week", days: 7 },
-    { label: "2 weeks", days: 14 },
+    { label: "1 wk", days: 7 },
+    { label: "2 wk", days: 14 },
   ];
 
   return (
-    <div className="panel space-y-5">
+    <div className="space-y-5">
       {/* Where and what, side by side on a computer: the two things every
           task has. On a phone they stack, location first. */}
       <div className="grid gap-4 lg:grid-cols-[minmax(0,14rem)_minmax(0,1fr)]">
@@ -208,7 +208,7 @@ export function TaskComposer({
             ref={titleInput}
             className="field"
             maxLength={300}
-            placeholder="Replace the rusted Metro racks"
+            placeholder="Describe the task"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             onKeyDown={(e) => {
@@ -221,13 +221,17 @@ export function TaskComposer({
         </div>
       </div>
 
-      {/* Who and when. The date box is the answer; the four shortcuts under
-          it set it in one tap and light up when they match. */}
+      {/* Who and when. The date box is the answer; the four shortcuts beside
+          the word Due set it in one tap and underline when they match. */}
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
-          <label className="label" htmlFor="task-assignee">
-            Assignee
-          </label>
+          {/* Same flex row as the Due label beside it, so the two boxes sit
+              on one line. */}
+          <div className="flex items-baseline">
+            <label className="label" htmlFor="task-assignee">
+              Assignee
+            </label>
+          </div>
           <input
             id="task-assignee"
             className="field"
@@ -246,9 +250,32 @@ export function TaskComposer({
         </div>
 
         <div className="space-y-2">
-          <label className="label" htmlFor="task-due">
-            Due
-          </label>
+          {/* The shortcuts ride in the label row, beside the word Due, so the
+              date box lines up with the assignee box and nothing dangles. */}
+          <div className="flex items-baseline justify-between gap-3">
+            <label className="label" htmlFor="task-due">
+              Due
+            </label>
+            <span className="flex gap-3">
+              {chips.map((c) => {
+                const value = plusDays(today, c.days);
+                const on = due === value;
+                return (
+                  <button
+                    key={c.label}
+                    type="button"
+                    aria-pressed={on}
+                    className={`label underline-offset-4 ${
+                      on ? "text-ink underline" : "hover:text-ink"
+                    }`}
+                    onClick={() => setDue(value)}
+                  >
+                    {c.label}
+                  </button>
+                );
+              })}
+            </span>
+          </div>
           <input
             id="task-due"
             type="date"
@@ -257,25 +284,6 @@ export function TaskComposer({
             value={due}
             onChange={(e) => setDue(e.target.value)}
           />
-          <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1">
-            {chips.map((c) => {
-              const value = plusDays(today, c.days);
-              const on = due === value;
-              return (
-                <button
-                  key={c.label}
-                  type="button"
-                  aria-pressed={on}
-                  className={`label min-h-8 underline-offset-4 ${
-                    on ? "text-ink underline" : "hover:text-ink"
-                  }`}
-                  onClick={() => setDue(value)}
-                >
-                  {c.label}
-                </button>
-              );
-            })}
-          </div>
         </div>
       </div>
 

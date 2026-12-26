@@ -47,7 +47,7 @@ export function TasksView({
   assigneeFilter?: string;
 }) {
   return (
-    <main>
+    <main className="mx-auto max-w-5xl">
       <BackLink href="/home">Home</BackLink>
 
       <header className="mt-4 mb-6">
@@ -62,8 +62,10 @@ export function TasksView({
           ) : null}
         </h1>
         <p className="note text-muted mt-3 leading-relaxed">
-          {summary.done} of {summary.total} done in the last 60 days ·{" "}
-          {summary.dueToday} due today
+          <span className="whitespace-nowrap">
+            {summary.done} of {summary.total} done in the last 60 days
+          </span>{" "}
+          · <span className="whitespace-nowrap">{summary.dueToday} due today</span>
         </p>
       </header>
 
@@ -125,18 +127,19 @@ export function TasksView({
       </Card>
 
       {isLeader ? (
-        <section className="mt-6">
-          <h2 className="card-title mb-3">Add a task</h2>
+        <Card className="mt-6" title="Add a task" hint="where · what · who · when">
           <TaskComposer
             venues={venues}
             assigneesByVenue={assigneesByVenue}
             today={today}
             defaultVenueId={defaultVenueId}
           />
-        </section>
+        </Card>
       ) : null}
 
-
+      {/* The list only once there is something on it. Empty, the tracker
+          above already says so. */}
+      {summary.total === 0 ? null : (
       <section className="mt-8">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="card-title">
@@ -149,13 +152,7 @@ export function TasksView({
           ) : null}
         </div>
         {openCards.length === 0 ? (
-          <p className="note text-muted">
-            {summary.total === 0
-              ? isLeader
-                ? "No tasks yet. Add the first one above."
-                : "No tasks for this location yet."
-              : "Nothing open here."}
-          </p>
+          <p className="note text-muted">Nothing open here.</p>
         ) : (
           <ul className="space-y-3">
             {openCards.map(({ task, assignees }) => (
@@ -170,6 +167,7 @@ export function TasksView({
           </ul>
         )}
       </section>
+      )}
 
       {doneCards.length > 0 ? (
         <details className="mt-8">
