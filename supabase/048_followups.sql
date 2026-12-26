@@ -54,3 +54,8 @@ create index if not exists followup_comments_task_idx
   on public.followup_comments (followup_id, created_at);
 
 alter table public.followup_comments enable row level security;
+
+-- "Got it": the assignee or the venue's manager confirms they saw the task.
+alter table public.followups
+  add column if not exists ack_at timestamptz,
+  add column if not exists ack_by text check (ack_by is null or char_length(ack_by) <= 80);
