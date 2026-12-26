@@ -68,13 +68,7 @@ export function TasksView({
       </header>
 
       <Card title="Tracking" hint="last 60 days · overdue lit">
-        {summary.total === 0 ? (
-          <p className="note text-muted leading-relaxed">
-            Nothing to track yet. Each task added shows up here, with a dial
-            for how much is done and who is behind.
-          </p>
-        ) : (
-          <>
+        <>
             <div className="grid gap-x-8 gap-y-6 sm:grid-cols-[160px_minmax(0,1fr)] sm:items-center">
               <div className="mx-auto w-full max-w-[160px] sm:mx-0">
                 <Dial
@@ -110,6 +104,7 @@ export function TasksView({
                 <div>
                   <p className="label mb-2">By location · worst first</p>
                   <TallyBars
+                    empty="No tasks at any location yet."
                     tallies={summary.byVenue}
                     hrefFor={(t) => `/tasks?v=${t.key}`}
                     activeKey={venueFilter}
@@ -119,14 +114,14 @@ export function TasksView({
               <div>
                 <p className="label mb-2">By assignee · worst first</p>
                 <TallyBars
+                  empty="No one assigned yet."
                   tallies={summary.byAssignee}
                   hrefFor={(t) => `/tasks?a=${encodeURIComponent(t.key)}`}
                   activeKey={assigneeFilter}
                 />
               </div>
             </div>
-          </>
-        )}
+        </>
       </Card>
 
       {isLeader ? (
@@ -233,11 +228,16 @@ function TallyBars({
   tallies,
   hrefFor,
   activeKey,
+  empty,
 }: {
   tallies: Tally[];
+  empty: string;
   hrefFor: (t: Tally) => string;
   activeKey?: string;
 }) {
+  if (tallies.length === 0) {
+    return <p className="note text-muted">{empty}</p>;
+  }
   return (
     <ul className="space-y-2">
       {tallies.map((t) => {
