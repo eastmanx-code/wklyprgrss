@@ -51,7 +51,7 @@ function stamp(iso: string): string {
 export default async function TasksPage({
   searchParams,
 }: {
-  searchParams: Promise<{ v?: string; a?: string }>;
+  searchParams: Promise<{ v?: string; a?: string; next?: string }>;
 }) {
   const session = await getSession();
   // Signed out: the manager door, which takes both a CH leader's and a venue
@@ -61,7 +61,16 @@ export default async function TasksPage({
 
   const isLeader = session.role === "admin";
   const ownVenue = venueOfSession(session);
-  const { v: venueFilter, a: assigneeFilter } = await searchParams;
+  const { v: venueFilter, a: assigneeFilter, next } = await searchParams;
+  // Coming back from the sign-in door can carry its ?next= along. Drop it so
+  // the address is just CH Tasks.
+  if (next !== undefined) {
+    const keep = new URLSearchParams();
+    if (venueFilter) keep.set("v", venueFilter);
+    if (assigneeFilter) keep.set("a", assigneeFilter);
+    const qs = keep.toString();
+    redirect(qs ? `/tasks?${qs}` : "/tasks");
+  }
 
   const [venues, tasks, bank] = await Promise.all([
     followupVenues(),
