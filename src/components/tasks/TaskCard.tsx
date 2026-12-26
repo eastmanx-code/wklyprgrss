@@ -182,9 +182,21 @@ export function TaskCard({
             added by {task.createdBy} · {task.createdLabel}
             {open ? (
               task.ackBy ? (
-                <> · seen by {task.ackBy} {task.ackLabel}</>
+                <>
+                  {" · "}
+                  <span className="whitespace-nowrap">
+                    seen by {task.ackBy} {task.ackLabel}
+                  </span>
+                </>
               ) : (
-                <span className={late ? "text-warn" : ""}> · not seen yet</span>
+                <>
+                  {" · "}
+                  <span
+                    className={`whitespace-nowrap ${late ? "text-warn" : ""}`}
+                  >
+                    not seen yet
+                  </span>
+                </>
               )
             ) : null}
           </p>
