@@ -204,7 +204,10 @@ export async function assigneeBank(): Promise<AssigneeBank> {
   ]);
 
   const managers = new Map<string, string[]>();
-  for (const p of (pins ?? []) as { label: string | null; venue_id: string | null }[]) {
+  for (const p of (pins ?? []) as {
+    label: string | null;
+    venue_id: string | null;
+  }[]) {
     const name = tidyName(p.label ?? "");
     if (!isFullName(name)) continue;
     if (p.venue_id) {
@@ -274,4 +277,48 @@ export async function openFollowupCounts(
     open: rows.length,
     overdue: rows.filter((r) => r.due < today).length,
   };
+}
+
+export type OpenTaskLine = {
+  id: string;
+  title: string;
+  assignee: string;
+  due: string;
+  daysLate: number;
+};
+
+/**
+ * The open tasks themselves for one venue, oldest due first, for the venue's
+ * own screens. A count with a link was easy to walk past; the lines are what
+ * the assignee needs to see every time the screen opens.
+ */
+export async function openFollowupsForVenue(
+  venueId: string,
+  today: string,
+): Promise<OpenTaskLine[]> {
+  const { data } = await db()
+    .from("followups")
+    .select("id, title, assignee, due")
+    .eq("venue_id", venueId)
+    .eq("active", true)
+    .is("done_at", null)
+    .order("due", { ascending: true })
+    .limit(50);
+  return (
+    (data ?? []) as {
+      id: string;
+      title: string;
+      assignee: string;
+      due: string;
+    }[]
+  ).map((r) => ({
+    ...r,
+    daysLate: Math.max(
+      0,
+      Math.round(
+        (Date.parse(`${today}T00:00:00Z`) - Date.parse(`${r.due}T00:00:00Z`)) /
+          86_400_000,
+      ),
+    ),
+  }));
 }

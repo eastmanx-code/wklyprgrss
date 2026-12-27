@@ -13,7 +13,8 @@ import {
   type Phase,
 } from "@/lib/checklists";
 import { boardNight } from "@/lib/active-night";
-import { openFollowupCounts } from "@/lib/followups";
+import { OpenTasksPanel } from "@/components/tasks/OpenTasksPanel";
+import { openFollowupsForVenue } from "@/lib/followups";
 import { todayPacific } from "@/lib/walkthroughs";
 import { closeStatus } from "@/lib/close-status";
 import { formatNight, formatNightEs } from "@/lib/night";
@@ -79,9 +80,8 @@ export default async function DoChecklistsPage() {
   // managers only, not the whole crew on the venue code.
   const ch =
     mayManage(session) && venue
-      ? await openFollowupCounts(venue, todayPacific())
-      : { open: 0, overdue: 0 };
-  const chOpen = ch.open;
+      ? await openFollowupsForVenue(venue, todayPacific())
+      : [];
 
   const { data: listRows } = venue
     ? await db()
@@ -262,30 +262,7 @@ export default async function DoChecklistsPage() {
       </header>
 
       {mayManage(session) ? (
-        <Link
-          href="/tasks"
-          className={`mb-5 flex min-h-14 items-center justify-between gap-3 rounded-[6px] px-5 py-4 text-title tracking-[0.02em] ${
-            chOpen > 0
-              ? "bg-warn text-on-warn hover:bg-warn/90"
-              : "ring-1 ring-inset ring-divider hover:bg-inset"
-          }`}
-        >
-          <span>
-            <T en="CH Tasks" es="Tareas CH" />
-            {chOpen > 0 ? (
-              <span className="label ml-2 tabular-nums">
-                {chOpen} <T en="open" es="abiertas" />
-                {ch.overdue > 0 ? (
-                  <>
-                    {" · "}
-                    {ch.overdue} <T en="overdue" es="vencidas" />
-                  </>
-                ) : null}
-              </span>
-            ) : null}
-          </span>
-          <span aria-hidden>→</span>
-        </Link>
+        <OpenTasksPanel tasks={ch} className="mb-5" />
       ) : null}
 
       {lists.length === 0 ? (
