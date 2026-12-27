@@ -48,6 +48,7 @@ import {
 import { HOUSES, houseName, type House } from "@/lib/types";
 import {
   currentWeekStart,
+  filingWeekStart,
   formatLastUpload,
   formatTimestamp,
   formatWeekStart,
@@ -75,7 +76,16 @@ export default async function AdminVenuePage({
   );
   const photos = await signedUrls(livePhotoPaths(submissions));
 
-  const weekStart = currentWeekStart();
+  /**
+   * The week venues are filing into right now, the same week their own board
+   * shows. From Thursday's deadline until Monday that is next week, not the
+   * calendar one: reading the calendar week here put a photo filed on Saturday
+   * under "carried from" a week that had not started, and counted the closed
+   * week's auto-fail as "0 awaiting review" over a card that said Needs review.
+   * The closed week is graded in its own section below.
+   */
+  const weekStart = filingWeekStart();
+  const calendarWeek = currentWeekStart();
   const thisWeek = submissions.filter((s) => s.week_start === weekStart);
   const doneThisWeek = doneItemIdsFrom(thisWeek);
 
@@ -182,6 +192,12 @@ export default async function AdminVenuePage({
         <p className="label">Venue</p>
         <h1 className="mt-2 font-mono text-metric font-medium">{venue.code}</h1>
         <p className="label mt-3">Week of {formatWeekStart(weekStart)}</p>
+        {weekStart !== calendarWeek ? (
+          <p className="note text-muted mt-1 max-w-prose leading-relaxed">
+            The week of {formatWeekStart(calendarWeek)} has closed and is graded
+            below. The cards show what venues are filing for next week.
+          </p>
+        ) : null}
         <div className="mt-2 space-y-1.5">
           {houses.map((house) => (
             <div key={house.house} className="flex items-center gap-2">
@@ -263,9 +279,19 @@ export default async function AdminVenuePage({
               // thing being judged.
               const submission =
                 latestThisWeek.get(item.id) ?? latestEver.get(item.id);
+              // Only an older week's work carries. One filed for this week or
+              // ahead of it is not carried from anywhere.
               const carried = submission
-                ? submission.week_start !== weekStart
+                ? submission.week_start < weekStart
                 : false;
+              // The pill says Needs review only where this screen can rule on
+              // it, the same test as the heading's count: pending, called done
+              // by the leader, on a board that has not auto-failed. A card still
+              // rolling, or on a locked fail, gets no review pill.
+              const showReview =
+                submission &&
+                (submission.review !== "pending" ||
+                  (submission.progress === "done" && !group.autoFailed));
               const url =
                 submission && submission.photo_url
                   ? photos.get(submission.photo_url)
@@ -301,7 +327,7 @@ export default async function AdminVenuePage({
                       ) : (
                         <PhotoPlaceholder />
                       )}
-                      {submission ? (
+                      {submission && showReview ? (
                         <span className="absolute top-2 right-2">
                           <ReviewPill review={submission.review} />
                         </span>

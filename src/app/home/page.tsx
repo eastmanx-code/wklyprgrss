@@ -12,11 +12,16 @@ import {
 } from "@/lib/night";
 import { boardNight } from "@/lib/active-night";
 import { closeStatus, previousNight } from "@/lib/close-status";
-import { openFollowupCounts } from "@/lib/followups";
+import { OpenTasksPanel } from "@/components/tasks/OpenTasksPanel";
+import { openFollowupCounts, openFollowupsForVenue } from "@/lib/followups";
 import { getSession, mayManage, mayReachVenue } from "@/lib/session";
 import { WEEKLY_ITEM_TARGET, getLeaderBoard, getVenue } from "@/lib/status";
 import { db } from "@/lib/supabase";
-import { loadPortfolio, portfolioTotals, todayPacific } from "@/lib/walkthroughs";
+import {
+  loadPortfolio,
+  portfolioTotals,
+  todayPacific,
+} from "@/lib/walkthroughs";
 import { formatDeadline } from "@/lib/week";
 
 export const dynamic = "force-dynamic";
@@ -110,7 +115,7 @@ export default async function Home() {
   // CH Tasks, a manager's: what the CH leaders assigned this venue. Shown on
   // every visit so an open task is seen each shift, lit when anything is open.
   const tasks = mayManage(session)
-    ? await openFollowupCounts(session.venueId, todayPacific())
+    ? await openFollowupsForVenue(session.venueId, todayPacific())
     : null;
 
   return (
@@ -208,27 +213,21 @@ export default async function Home() {
           />
         ) : null}
 
+        {/* Open tasks listed, not counted, so the assignee reads what is
+            owed every time this screen opens. Clear board: the plain door. */}
         {tasks ? (
-          <Card
-            href="/tasks"
-            title={<T en="CH Tasks" es="Tareas CH" />}
-            lit={tasks.open > 0}
-            note={
-              tasks.open === 0 ? (
-                <T en="Nothing open" es="Nada pendiente" />
-              ) : tasks.overdue > 0 ? (
-                <T
-                  en={`${tasks.open} open · ${tasks.overdue} overdue`}
-                  es={`${tasks.open} abiertas · ${tasks.overdue} vencidas`}
-                />
-              ) : (
-                <T
-                  en={`${tasks.open} open`}
-                  es={`${tasks.open} abiertas`}
-                />
-              )
-            }
-          />
+          tasks.length > 0 ? (
+            <li>
+              <OpenTasksPanel tasks={tasks} />
+            </li>
+          ) : (
+            <Card
+              href="/tasks"
+              title={<T en="CH Tasks" es="Tareas CH" />}
+              lit={false}
+              note={<T en="Nothing open" es="Nada pendiente" />}
+            />
+          )
         ) : null}
       </ul>
 
@@ -365,7 +364,10 @@ async function AdminHome() {
           lit={tasks.overdue > 0}
           note={
             tasks.open === 0 ? (
-              <T en="Nothing open · add a task" es="Nada pendiente · agrega una" />
+              <T
+                en="Nothing open · add a task"
+                es="Nada pendiente · agrega una"
+              />
             ) : tasks.overdue > 0 ? (
               <T
                 en={`${tasks.open} open · ${tasks.overdue} overdue`}

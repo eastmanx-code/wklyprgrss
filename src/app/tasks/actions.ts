@@ -197,10 +197,16 @@ export async function editTask(
 ): Promise<ActionState> {
   if (!(await isLeader())) return { error: "CH leaders edit tasks." };
   const id = clean(formData.get("id"));
+  const venueId = clean(formData.get("venueId"));
   const title = String(formData.get("title") ?? "").trim();
   const assignee = clean(formData.get("assignee"));
   const due = clean(formData.get("due"));
+  const detail = String(formData.get("detail") ?? "").trim();
+  const needsPhoto = formData.get("needsPhoto") === "on";
+  // "keep", "remove", or the path of a photo just uploaded for this task.
+  const photo = clean(formData.get("photo")) || "keep";
   if (!UUID.test(id)) return { error: "Something went wrong." };
+  if (!UUID.test(venueId)) return { error: "Pick a location." };
   if (!title) return { error: "Say what needs doing." };
   if (title.length > MAX_TITLE) return { error: "Keep it shorter." };
   if (!assignee) return { error: "Who is it assigned to?" };
@@ -209,10 +215,39 @@ export async function editTask(
     return { error: "Assign it to one person, first and last name." };
   }
   if (!validDate(due)) return { error: "Pick a due date." };
+  if (detail.length > MAX_DETAIL) return { error: "The details are too long." };
+  if (
+    photo !== "keep" &&
+    photo !== "remove" &&
+    !photo.startsWith(`followups/ask/${id}-`)
+  ) {
+    return { error: "That photo did not upload. Try again." };
+  }
+
+  const { data: venue } = await db()
+    .from("venues")
+    .select("id")
+    .eq("id", venueId)
+    .maybeSingle();
+  if (!venue) return { error: "That location is not available." };
+
+  // Everything a task was added with can be put right here, so a wrong venue
+  // or a missing photo never means cancelling and adding it again.
+  const changes: Record<string, unknown> = {
+    venue_id: venueId,
+    title,
+    assignee,
+    due,
+    detail: detail || null,
+    needs_photo: needsPhoto,
+    updated_at: new Date().toISOString(),
+  };
+  if (photo === "remove") changes.photo_path = null;
+  else if (photo !== "keep") changes.photo_path = photo;
 
   const { error } = await db()
     .from("followups")
-    .update({ title, assignee, due, updated_at: new Date().toISOString() })
+    .update(changes)
     .eq("id", id)
     .eq("active", true)
     .is("done_at", null);

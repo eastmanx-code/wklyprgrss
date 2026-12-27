@@ -14,10 +14,15 @@ import {
 } from "@/app/tasks/actions";
 import { compressToJpeg, decodeMessage } from "@/lib/compress";
 
-const NAME_KEY = "ch-tasks-my-name";
+import {
+  readRememberedName,
+  rememberName as saveName,
+  SignedAs,
+} from "./SignedAs";
 
 export type TaskCardData = {
   id: string;
+  venueId: string;
   venueCode: string;
   title: string;
   detail: string | null;
@@ -54,34 +59,39 @@ export function TaskCard({
   isLeader,
   canAct,
   assignees,
+  venues,
+  assigneesByVenue,
 }: {
   task: TaskCardData;
   isLeader: boolean;
   /** May mark done and comment: a CH leader, or this venue's manager. */
   canAct: boolean;
   assignees: string[];
+  /** A CH leader's: every venue, so Edit can move a task. */
+  venues?: { id: string; code: string; name: string | null }[];
+  /** A CH leader's: names per venue, so the edit box follows the venue. */
+  assigneesByVenue?: Record<string, string[]>;
 }) {
   const [panel, setPanel] = useState<Panel>(null);
   const [name, setName] = useState("");
+  const [remembered, setRemembered] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  // Read after hydration so the server render and the first client render
+  // agree.
   useEffect(() => {
-    try {
-      const n = localStorage.getItem(NAME_KEY);
+    const n = readRememberedName();
+    if (n) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      if (n) setName(n);
-    } catch {
-      // Fine.
+      setName(n);
+      setRemembered(n);
     }
   }, []);
 
   function rememberName(value: string) {
-    try {
-      localStorage.setItem(NAME_KEY, value.trim());
-    } catch {
-      // Fine.
-    }
+    saveName(value);
+    setRemembered(value.trim());
   }
 
   async function run(
@@ -224,8 +234,10 @@ export function TaskCard({
               className="btn min-h-11"
               disabled={busy}
               onClick={() => {
+                // Asked every time, with the remembered name filled in, so a
+                // shared iPad never records the last person as having seen it.
                 const who = (
-                  name.trim() || window.prompt("Your first and last name") || ""
+                  window.prompt("Your first and last name", name.trim()) || ""
                 ).trim();
                 if (!who) return;
                 setName(who);
@@ -293,6 +305,7 @@ export function TaskCard({
       {panel === "comment" ? (
         <CommentForm
           name={name}
+          remembered={remembered}
           setName={setName}
           busy={busy}
           onSubmit={async (body) => {
@@ -311,6 +324,7 @@ export function TaskCard({
           taskId={task.id}
           needsPhoto={task.needsPhoto}
           name={name}
+          remembered={remembered}
           setName={setName}
           busy={busy}
           setError={setError}
@@ -329,12 +343,19 @@ export function TaskCard({
         <EditForm
           task={task}
           assignees={assignees}
+          venues={venues ?? []}
+          assigneesByVenue={assigneesByVenue ?? {}}
           busy={busy}
-          onSave={(title, assignee, due) => {
+          setError={setError}
+          onSave={(edit) => {
             const data = new FormData();
-            data.set("title", title);
-            data.set("assignee", assignee);
-            data.set("due", due);
+            data.set("venueId", edit.venueId);
+            data.set("title", edit.title);
+            data.set("assignee", edit.assignee);
+            data.set("due", edit.due);
+            data.set("detail", edit.detail);
+            if (edit.needsPhoto) data.set("needsPhoto", "on");
+            data.set("photo", edit.photo);
             void run(editTask, data);
           }}
           onCancelTask={() => {
@@ -354,40 +375,15 @@ export function TaskCard({
   );
 }
 
-function NameField({
-  id,
-  name,
-  setName,
-}: {
-  id: string;
-  name: string;
-  setName: (v: string) => void;
-}) {
-  return (
-    <div className="space-y-1">
-      <label className="label" htmlFor={id}>
-        Your name
-      </label>
-      <input
-        id={id}
-        className="field"
-        autoComplete="name"
-        maxLength={80}
-        placeholder="First and last"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-      />
-    </div>
-  );
-}
-
 function CommentForm({
   name,
+  remembered,
   setName,
   busy,
   onSubmit,
 }: {
   name: string;
+  remembered: string | null;
   setName: (v: string) => void;
   busy: boolean;
   onSubmit: (body: string) => Promise<boolean>;
@@ -406,7 +402,15 @@ function CommentForm({
         value={body}
         onChange={(e) => setBody(e.target.value)}
       />
-      {name ? null : <NameField id={id} name={name} setName={setName} />}
+      <SignedAs
+        key={remembered ?? ""}
+        id={id}
+        verb="Commenting"
+        label="Your name"
+        name={name}
+        setName={setName}
+        remembered={remembered}
+      />
       <button
         type="button"
         className="btn w-full sm:w-auto"
@@ -425,6 +429,7 @@ function DoneForm({
   taskId,
   needsPhoto,
   name,
+  remembered,
   setName,
   busy,
   setError,
@@ -433,6 +438,7 @@ function DoneForm({
   taskId: string;
   needsPhoto: boolean;
   name: string;
+  remembered: string | null;
   setName: (v: string) => void;
   busy: boolean;
   setError: (v: string | null) => void;
@@ -482,7 +488,15 @@ function DoneForm({
 
   return (
     <div className="mt-3 space-y-3">
-      <NameField id={id} name={name} setName={setName} />
+      <SignedAs
+        key={remembered ?? ""}
+        id={id}
+        verb="Marking done"
+        label="Your name"
+        name={name}
+        setName={setName}
+        remembered={remembered}
+      />
       <textarea
         className="field resize-y"
         rows={2}
@@ -501,11 +515,12 @@ function DoneForm({
             className="h-14 w-14 shrink-0 rounded object-cover"
           />
         ) : null}
+        {/* No capture attribute: the phone offers the camera and the photo
+            library both. */}
         <input
           ref={fileInput}
           type="file"
           accept="image/*"
-          capture="environment"
           className="sr-only"
           onChange={(e) => onPhoto(e.target.files?.[0] ?? undefined)}
         />
@@ -518,11 +533,24 @@ function DoneForm({
           {uploading
             ? "Uploading…"
             : preview
-              ? "Retake photo"
+              ? "Change photo"
               : needsPhoto
                 ? "Add the done photo"
                 : "Add a photo (optional)"}
         </button>
+        {preview && !uploading ? (
+          <button
+            type="button"
+            className="btn-ghost min-h-11"
+            onClick={() => {
+              setPhotoPath(null);
+              setPreview(null);
+              if (fileInput.current) fileInput.current.value = "";
+            }}
+          >
+            Remove
+          </button>
+        ) : null}
       </div>
       <button
         type="button"
@@ -536,61 +564,250 @@ function DoneForm({
   );
 }
 
+type TaskEdit = {
+  venueId: string;
+  title: string;
+  assignee: string;
+  due: string;
+  detail: string;
+  needsPhoto: boolean;
+  /** "keep", "remove", or the path of a photo just uploaded. */
+  photo: string;
+};
+
+/**
+ * Everything a task was added with, open to change: venue, what, who, when,
+ * details, the photo of the problem and whether a done photo is required. A
+ * wrong venue or a missing photo is fixed here, not by cancelling and adding
+ * it again.
+ */
 function EditForm({
   task,
   assignees,
+  venues,
+  assigneesByVenue,
   busy,
+  setError,
   onSave,
   onCancelTask,
 }: {
   task: TaskCardData;
   assignees: string[];
+  venues: { id: string; code: string; name: string | null }[];
+  assigneesByVenue: Record<string, string[]>;
   busy: boolean;
-  onSave: (title: string, assignee: string, due: string) => void;
+  setError: (v: string | null) => void;
+  onSave: (edit: TaskEdit) => void;
   onCancelTask: () => void;
 }) {
+  const [venueId, setVenueId] = useState(task.venueId);
   const [title, setTitle] = useState(task.title);
   const [assignee, setAssignee] = useState(task.assignee);
   const [due, setDue] = useState(task.due);
+  const [detail, setDetail] = useState(task.detail ?? "");
+  const [needsPhoto, setNeedsPhoto] = useState(task.needsPhoto);
+  const [photo, setPhoto] = useState("keep");
+  const [preview, setPreview] = useState<string | null>(task.photoUrl);
+  const [uploading, setUploading] = useState(false);
+  const fileInput = useRef<HTMLInputElement | null>(null);
+  const base = useId();
   const listId = `edit-names-${task.id}`;
+  const names =
+    venueId === task.venueId
+      ? assignees
+      : (assigneesByVenue[venueId] ?? []);
+
+  async function onPhoto(file: File | undefined) {
+    if (!file) return;
+    setUploading(true);
+    setError(null);
+    let upload: File;
+    try {
+      upload = await compressToJpeg(file);
+    } catch (thrown) {
+      setUploading(false);
+      setError(decodeMessage(thrown));
+      return;
+    }
+    const target = await taskUploadTarget(task.id, "ask");
+    if (target.error || !target.signedUrl || !target.path) {
+      setUploading(false);
+      setError(target.error ?? "Could not start the upload.");
+      return;
+    }
+    try {
+      const res = await fetch(target.signedUrl, {
+        method: "PUT",
+        headers: { "content-type": "image/jpeg" },
+        body: upload,
+      });
+      if (!res.ok) throw new Error(String(res.status));
+    } catch {
+      setUploading(false);
+      setError("Could not upload that. Check your signal and try again.");
+      return;
+    }
+    setPhoto(target.path);
+    setPreview(URL.createObjectURL(upload));
+    setUploading(false);
+  }
+
   return (
-    <div className="mt-3 space-y-3">
-      <input
-        className="field"
-        aria-label="What needs doing"
-        maxLength={300}
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-      />
-      <div className="grid gap-3 sm:grid-cols-2">
+    <div className="mt-3 space-y-4">
+      <div className="space-y-2">
+        <label className="label" htmlFor={`${base}-venue`}>
+          Location
+        </label>
+        <span className="select-wrap">
+          <select
+            id={`${base}-venue`}
+            className="field"
+            value={venueId}
+            onChange={(e) => setVenueId(e.target.value)}
+          >
+            {venues.length === 0 ? (
+              <option value={task.venueId}>{task.venueCode}</option>
+            ) : (
+              venues.map((v) => (
+                <option key={v.id} value={v.id}>
+                  {v.code}
+                  {v.name && v.name !== v.code ? ` · ${v.name}` : ""}
+                </option>
+              ))
+            )}
+          </select>
+        </span>
+      </div>
+      <div className="space-y-2">
+        <label className="label" htmlFor={`${base}-title`}>
+          What needs doing
+        </label>
         <input
+          id={`${base}-title`}
           className="field"
-          aria-label="Assignee"
-          list={listId}
-          autoComplete="off"
-          maxLength={80}
-          value={assignee}
-          onChange={(e) => setAssignee(e.target.value)}
+          maxLength={300}
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
         />
-        <datalist id={listId}>
-          {assignees.map((n) => (
-            <option key={n} value={n} />
-          ))}
-        </datalist>
-        <input
-          type="date"
-          className="field"
-          aria-label="Due"
-          value={due}
-          onChange={(e) => setDue(e.target.value)}
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="space-y-2">
+          <label className="label" htmlFor={`${base}-assignee`}>
+            Assignee
+          </label>
+          <input
+            id={`${base}-assignee`}
+            className="field"
+            list={listId}
+            autoComplete="off"
+            maxLength={80}
+            value={assignee}
+            onChange={(e) => setAssignee(e.target.value)}
+          />
+          <datalist id={listId}>
+            {names.map((n) => (
+              <option key={n} value={n} />
+            ))}
+          </datalist>
+        </div>
+        <div className="space-y-2">
+          <label className="label" htmlFor={`${base}-due`}>
+            Due
+          </label>
+          <input
+            id={`${base}-due`}
+            type="date"
+            className="field"
+            value={due}
+            onChange={(e) => setDue(e.target.value)}
+          />
+        </div>
+      </div>
+      <div className="space-y-2">
+        <label className="label" htmlFor={`${base}-detail`}>
+          Details
+        </label>
+        <textarea
+          id={`${base}-detail`}
+          className="field resize-y"
+          rows={3}
+          maxLength={1000}
+          placeholder="Anything the assignee needs to know"
+          value={detail}
+          onChange={(e) => setDetail(e.target.value)}
         />
+      </div>
+      <div className="space-y-2">
+        <span className="label">Photo</span>
+        <div className="flex flex-wrap items-center gap-3">
+          {preview ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={preview}
+              alt="The problem"
+              className="bg-inset h-12 w-12 shrink-0 rounded object-cover"
+            />
+          ) : null}
+          {/* No capture attribute: camera or photo library. */}
+          <input
+            ref={fileInput}
+            type="file"
+            accept="image/*"
+            className="sr-only"
+            onChange={(e) => onPhoto(e.target.files?.[0] ?? undefined)}
+          />
+          <button
+            type="button"
+            className="btn-ghost min-h-11"
+            disabled={uploading}
+            onClick={() => fileInput.current?.click()}
+          >
+            {uploading
+              ? "Uploading…"
+              : preview
+                ? "Change photo"
+                : "Add a photo of the problem"}
+          </button>
+          {preview && !uploading ? (
+            <button
+              type="button"
+              className="btn-ghost min-h-11"
+              onClick={() => {
+                setPhoto("remove");
+                setPreview(null);
+                if (fileInput.current) fileInput.current.value = "";
+              }}
+            >
+              Remove
+            </button>
+          ) : null}
+        </div>
+        <label className="text-body flex min-h-11 items-center gap-3">
+          <input
+            type="checkbox"
+            className="size-5 shrink-0 accent-[var(--ink)]"
+            checked={needsPhoto}
+            onChange={(e) => setNeedsPhoto(e.target.checked)}
+          />
+          Require a photo when done
+        </label>
       </div>
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
           className="btn"
-          disabled={busy}
-          onClick={() => onSave(title.trim(), assignee.trim(), due)}
+          disabled={busy || uploading}
+          onClick={() =>
+            onSave({
+              venueId,
+              title: title.trim(),
+              assignee: assignee.trim(),
+              due,
+              detail: detail.trim(),
+              needsPhoto,
+              photo,
+            })
+          }
         >
           {busy ? "Saving…" : "Save"}
         </button>

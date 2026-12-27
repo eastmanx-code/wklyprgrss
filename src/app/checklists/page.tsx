@@ -9,7 +9,8 @@ import { PHASE_ES, phaseName } from "@/lib/checklists";
 import { BackLink } from "@/components/ui";
 import { formatNight } from "@/lib/night";
 import { venueRollup } from "@/lib/rollup";
-import { openFollowupCounts } from "@/lib/followups";
+import { OpenTasksPanel } from "@/components/tasks/OpenTasksPanel";
+import { openFollowupsForVenue } from "@/lib/followups";
 import { todayPacific } from "@/lib/walkthroughs";
 import { closeVenueId, closeVenueName } from "@/lib/close-venue";
 import { getSession, mayManage } from "@/lib/session";
@@ -45,10 +46,9 @@ export default async function ChecklistsPage() {
     // top of the screen because an owner's walk-around flag has to be the first
     // thing seen, not a tap down inside the checklists.
     mayManage(session)
-      ? openFollowupCounts(venue, todayPacific())
-      : Promise.resolve({ open: 0, overdue: 0 }),
+      ? openFollowupsForVenue(venue, todayPacific())
+      : Promise.resolve([]),
   ]);
-  const chOpen = ch.open;
 
   const backHref = session.role === "admin" ? "/checklists/locations" : "/home";
   const backLabel =
@@ -72,30 +72,7 @@ export default async function ChecklistsPage() {
   // the warn accent when something is open so it cannot be walked past, quiet
   // when the board is clear. The crew on the venue code never see it.
   const ChBanner = mayManage(session) ? (
-    <Link
-      href="/tasks"
-      className={`mt-4 flex min-h-14 items-center justify-between gap-3 rounded-[6px] px-5 py-4 text-title tracking-[0.02em] ${
-        chOpen > 0
-          ? "bg-warn text-on-warn hover:bg-warn/90"
-          : "ring-divider ring-1 ring-inset hover:bg-inset"
-      }`}
-    >
-      <span>
-        <T en="CH Tasks" es="Tareas CH" />
-        {chOpen > 0 ? (
-          <span className="label ml-2 tabular-nums">
-            {chOpen} <T en="open" es="abiertas" />
-            {ch.overdue > 0 ? (
-              <>
-                {" · "}
-                {ch.overdue} <T en="overdue" es="vencidas" />
-              </>
-            ) : null}
-          </span>
-        ) : null}
-      </span>
-      <span aria-hidden>→</span>
-    </Link>
+    <OpenTasksPanel tasks={ch} className="mt-4" />
   ) : null;
 
   // The way in comes first and waits on nothing. The thirty-night report
@@ -201,7 +178,9 @@ async function Report({ venue, name }: { venue: string; name: string | null }) {
   const repeated = tooNew
     ? []
     : missed
-        .filter((m) => m.of > 0 && m.open >= MIN_MISSES && m.open / m.of >= MIN_RATE)
+        .filter(
+          (m) => m.of > 0 && m.open >= MIN_MISSES && m.open / m.of >= MIN_RATE,
+        )
         .sort((a, b) => b.open / b.of - a.open / a.of || b.open - a.open);
   // Last night, split by how bad the miss was, in the same three piles and the
   // same words as the night page and the morning email: never opened, where
@@ -307,7 +286,10 @@ async function Report({ venue, name }: { venue: string; name: string | null }) {
                     {itemsLeft.length}
                   </div>
                   <p className="label text-muted mt-2">
-                    <T en="signed with items left" es="firmada con pendientes" />
+                    <T
+                      en="signed with items left"
+                      es="firmada con pendientes"
+                    />
                   </p>
                 </div>
               </div>
@@ -390,10 +372,16 @@ async function Report({ venue, name }: { venue: string; name: string | null }) {
               {itemsLeft.length > 0 ? (
                 <div className="border-divider mt-6 border-t pt-5">
                   <p className="text-ink/70 text-body tracking-[0.08em]">
-                    <T en="signed with items left" es="firmada con pendientes" />
+                    <T
+                      en="signed with items left"
+                      es="firmada con pendientes"
+                    />
                     <span className="text-muted">
                       {" · "}
-                      <T en="done, left a box open" es="hecha, quedó una casilla" />
+                      <T
+                        en="done, left a box open"
+                        es="hecha, quedó una casilla"
+                      />
                     </span>
                   </p>
                   <ul className="mt-3 space-y-2.5">

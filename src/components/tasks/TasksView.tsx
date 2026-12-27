@@ -13,9 +13,10 @@ export type CardWithNames = { task: TaskCardData; assignees: string[] };
  * The CH Tasks screen, drawn from plain props so it renders the same from the
  * database (app/tasks/page.tsx) or from sample data when checking the layout.
  *
- * Top to bottom: the count, the tracker across the full width (dial, the four
- * numbers, then who is behind by location and by assignee), the add form for
- * a CH leader, then the open list and the done log.
+ * Top to bottom: the count, the add form for a CH leader (first, so on a
+ * phone it is on the first screen and not under a screen of numbers), the
+ * tracker across the full width (dial, the four numbers, then who is behind by
+ * location and by assignee), then the open list and the done log.
  */
 export function TasksView({
   isLeader,
@@ -47,7 +48,8 @@ export function TasksView({
   assigneeFilter?: string;
 }) {
   return (
-    <main className="mx-auto max-w-5xl">
+    // tasks-page lifts the small labels a size and a shade on this screen.
+    <main className="tasks-page mx-auto max-w-5xl">
       <BackLink href="/home">Home</BackLink>
 
       <header className="mt-4 mb-6">
@@ -61,15 +63,33 @@ export function TasksView({
             <span className="text-warn"> · {summary.overdue} overdue</span>
           ) : null}
         </h1>
-        <p className="note text-muted mt-3 leading-relaxed">
-          <span className="whitespace-nowrap">
-            {summary.done} of {summary.total} done in the last 60 days
-          </span>{" "}
-          · <span className="whitespace-nowrap">{summary.dueToday} due today</span>
-        </p>
+        {/* Only once there is something to count; empty, the tracker below
+            already says 0 of 0, and saying it twice was noise. */}
+        {summary.total > 0 ? (
+          <p className="note text-muted mt-3 leading-relaxed">
+            <span className="whitespace-nowrap">
+              {summary.done} of {summary.total} done in the last 60 days
+            </span>{" "}
+            ·{" "}
+            <span className="whitespace-nowrap">
+              {summary.dueToday} due today
+            </span>
+          </p>
+        ) : null}
       </header>
 
-      <Card title="Tracking" hint="last 60 days · overdue lit">
+      {isLeader ? (
+        <Card className="mb-6" title="Add a task" compact>
+          <TaskComposer
+            venues={venues}
+            assigneesByVenue={assigneesByVenue}
+            today={today}
+            defaultVenueId={defaultVenueId}
+          />
+        </Card>
+      ) : null}
+
+      <Card title="Tracking" hint="last 60 days · overdue highlighted">
         <>
             <div className="grid gap-x-8 gap-y-6 sm:grid-cols-[160px_minmax(0,1fr)] sm:items-center">
               <div className="mx-auto w-full max-w-[160px] sm:mx-0">
@@ -126,17 +146,6 @@ export function TasksView({
         </>
       </Card>
 
-      {isLeader ? (
-        <Card className="mt-6" title="Add a task" hint="where · what · who · when">
-          <TaskComposer
-            venues={venues}
-            assigneesByVenue={assigneesByVenue}
-            today={today}
-            defaultVenueId={defaultVenueId}
-          />
-        </Card>
-      ) : null}
-
       {/* The list only once there is something on it. Empty, the tracker
           above already says so. */}
       {summary.total === 0 ? null : (
@@ -162,6 +171,8 @@ export function TasksView({
                 isLeader={isLeader}
                 canAct
                 assignees={assignees}
+                venues={isLeader ? venues : undefined}
+                assigneesByVenue={isLeader ? assigneesByVenue : undefined}
               />
             ))}
           </ul>
@@ -182,6 +193,8 @@ export function TasksView({
                 isLeader={isLeader}
                 canAct
                 assignees={assignees}
+                venues={isLeader ? venues : undefined}
+                assigneesByVenue={isLeader ? assigneesByVenue : undefined}
               />
             ))}
           </ul>

@@ -96,6 +96,7 @@ export default async function TasksPage({
 
   const card = (t: Followup): TaskCardData => ({
     id: t.id,
+    venueId: t.venueId,
     venueCode: codeOf.get(t.venueId) ?? "?",
     title: t.title,
     detail: t.detail,

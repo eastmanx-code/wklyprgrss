@@ -5,10 +5,11 @@ import { useEffect, useRef, useState } from "react";
 import { addTask, taskUploadTarget } from "@/app/tasks/actions";
 import { compressToJpeg, decodeMessage } from "@/lib/compress";
 
+import { readRememberedName, rememberName, SignedAs } from "./SignedAs";
+
 type Venue = { id: string; code: string; name: string | null };
 
 const VENUE_KEY = "ch-tasks-venue";
-const NAME_KEY = "ch-tasks-my-name";
 
 function plusDays(today: string, n: number): string {
   const at = new Date(`${today}T12:00:00Z`);
@@ -16,13 +17,45 @@ function plusDays(today: string, n: number): string {
   return at.toISOString().slice(0, 10);
 }
 
+/** "Fri, Jan 2" beside the Due label, so the day of the week is never a guess. */
+function weekdayDate(iso: string): string {
+  if (!iso) return "";
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+type Field = "venue" | "title" | "assignee" | "due" | "name";
+
+/** A problem with one box, printed right under that box. */
+function FieldError({ message }: { message?: string }) {
+  return message ? (
+    <p role="alert" className="text-body text-warn">
+      {message}
+    </p>
+  ) : null;
+}
+
+/** "Jan 2" for the confirm line. */
+function shortDate(iso: string): string {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
 /**
  * Adding a CH task: where, what, who, when, one button.
  *
- * Built to be done in ten seconds on a phone. The location and your own name
- * are remembered; the due date starts a week out with one-tap chips for the
- * usual ones; the assignee box offers every name already used. Details and a
- * photo are under More for when they help, never in the way.
+ * Built to be done in ten seconds on a phone. The location is remembered and
+ * so is your name, shown in plain words with Not you? beside it for a shared
+ * iPad. The due date starts a week out with one-tap shortcuts; the assignee
+ * box offers that venue's people by full name. Details and a photo are one
+ * tap away, never in the way.
  */
 export function TaskComposer({
   venues,
@@ -44,13 +77,16 @@ export function TaskComposer({
   const [detail, setDetail] = useState("");
   const [needsPhoto, setNeedsPhoto] = useState(false);
   const [myName, setMyName] = useState("");
-  const [nameSaved, setNameSaved] = useState(false);
+  const [remembered, setRemembered] = useState<string | null>(null);
   const [more, setMore] = useState(false);
   const [photoPath, setPhotoPath] = useState<string | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<Field, string>>>(
+    {},
+  );
   const [added, setAdded] = useState<string | null>(null);
   const fileInput = useRef<HTMLInputElement | null>(null);
   const titleInput = useRef<HTMLInputElement | null>(null);
@@ -62,19 +98,19 @@ export function TaskComposer({
       const v = localStorage.getItem(VENUE_KEY);
       // eslint-disable-next-line react-hooks/set-state-in-effect
       if (v && venues.some((x) => x.id === v)) setVenueId(v);
-      const n = localStorage.getItem(NAME_KEY);
+      const n = readRememberedName();
       if (n) {
         setMyName(n);
-        setNameSaved(true);
+        setRemembered(n);
       }
     } catch {
       // Private window. Defaults stand.
     }
   }, [venues]);
 
-  function remember(key: string, value: string) {
+  function rememberVenue(value: string) {
     try {
-      localStorage.setItem(key, value);
+      localStorage.setItem(VENUE_KEY, value);
     } catch {
       // Not remembered next time, that is all.
     }
@@ -115,20 +151,33 @@ export function TaskComposer({
     setUploading(false);
   }
 
+  function clearFieldError(field: Field) {
+    setFieldErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+  }
+
   async function onAdd() {
     setError(null);
     setAdded(null);
-    if (!venueId) return setError("Pick a location.");
-    if (!title.trim()) return setError("Say what needs doing.");
-    if (!assignee.trim()) return setError("Who is it assigned to?");
-    if (assignee.trim().split(/\s+/).length < 2) {
-      return setError("Assign it to one person, first and last name.");
+    // Every problem at once, each under its own box, so nobody fixes one,
+    // taps Add, and only then hears about the next.
+    const problems: Partial<Record<Field, string>> = {};
+    if (!venueId) problems.venue = "Pick a location.";
+    if (!title.trim()) problems.title = "Say what needs doing.";
+    if (!assignee.trim()) problems.assignee = "Who is it assigned to?";
+    else if (assignee.trim().split(/\s+/).length < 2) {
+      problems.assignee = "One person, first and last name.";
     }
-    if (!due) return setError("Pick a due date.");
-    if (!myName.trim()) {
-      setMore(true);
-      return setError("Add your name once so the task shows who asked.");
+    if (!due) problems.due = "Pick a due date.";
+    if (myName.trim().split(/\s+/).length < 2) {
+      problems.name = "Your first and last name, so the task shows who asked.";
     }
+    setFieldErrors(problems);
+    if (Object.keys(problems).length > 0) return;
     setSaving(true);
     const data = new FormData();
     data.set("id", id);
@@ -144,13 +193,16 @@ export function TaskComposer({
     setSaving(false);
     if (result.error) return setError(result.error);
 
-    remember(NAME_KEY, myName.trim());
-    setNameSaved(true);
+    rememberName(myName);
+    setRemembered(myName.trim());
     const code = venues.find((v) => v.id === venueId)?.code ?? "";
-    setAdded(`Added to ${code} for ${assignee.trim()}.`);
-    // Ready for the next one at the same place: keep location, assignee and
-    // due date, clear the rest, cursor back in the first box.
+    setAdded(`Added to ${code} for ${assignee.trim()}, due ${shortDate(due)}.`);
+    // Ready for the next one at the same place: keep the location, clear the
+    // rest. The assignee is cleared on purpose, so Enter on the next task can
+    // never send it to the last person; the due date goes back to a week out.
     setTitle("");
+    setAssignee("");
+    setDue(plusDays(today, 7));
     setDetail("");
     setNeedsPhoto(false);
     setPhotoPath(null);
@@ -183,7 +235,8 @@ export function TaskComposer({
               value={venueId}
               onChange={(e) => {
                 setVenueId(e.target.value);
-                remember(VENUE_KEY, e.target.value);
+                rememberVenue(e.target.value);
+                clearFieldError("venue");
               }}
             >
               <option value="" disabled>
@@ -197,6 +250,7 @@ export function TaskComposer({
               ))}
             </select>
           </span>
+          <FieldError message={fieldErrors.venue} />
         </div>
 
         <div className="space-y-2">
@@ -210,7 +264,10 @@ export function TaskComposer({
             maxLength={300}
             placeholder="Describe the task"
             value={title}
-            onChange={(e) => setTitle(e.target.value)}
+            onChange={(e) => {
+              setTitle(e.target.value);
+              clearFieldError("title");
+            }}
             onKeyDown={(e) => {
               if (e.key === "Enter") {
                 e.preventDefault();
@@ -218,11 +275,13 @@ export function TaskComposer({
               }
             }}
           />
+          <FieldError message={fieldErrors.title} />
         </div>
       </div>
 
-      {/* Who and when. The date box is the answer; the four shortcuts beside
-          the word Due set it in one tap and underline when they match. */}
+      {/* Who and when. The date box is the answer; the four shortcut buttons
+          under it set it in one tap, and the one that matches is filled. The
+          weekday sits beside the word Due. */}
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
           {/* Same flex row as the Due label beside it, so the two boxes sit
@@ -240,8 +299,12 @@ export function TaskComposer({
             maxLength={80}
             placeholder="First and last name"
             value={assignee}
-            onChange={(e) => setAssignee(e.target.value)}
+            onChange={(e) => {
+              setAssignee(e.target.value);
+              clearFieldError("assignee");
+            }}
           />
+          <FieldError message={fieldErrors.assignee} />
           <datalist id="task-assignee-names">
             {(assigneesByVenue[venueId] ?? []).map((name) => (
               <option key={name} value={name} />
@@ -250,31 +313,11 @@ export function TaskComposer({
         </div>
 
         <div className="space-y-2">
-          {/* The shortcuts ride in the label row, beside the word Due, so the
-              date box lines up with the assignee box and nothing dangles. */}
           <div className="flex items-baseline justify-between gap-3">
             <label className="label" htmlFor="task-due">
               Due
             </label>
-            <span className="flex gap-3">
-              {chips.map((c) => {
-                const value = plusDays(today, c.days);
-                const on = due === value;
-                return (
-                  <button
-                    key={c.label}
-                    type="button"
-                    aria-pressed={on}
-                    className={`label underline-offset-4 ${
-                      on ? "text-ink underline" : "hover:text-ink"
-                    }`}
-                    onClick={() => setDue(value)}
-                  >
-                    {c.label}
-                  </button>
-                );
-              })}
-            </span>
+            <span className="label text-ink">{weekdayDate(due)}</span>
           </div>
           <input
             id="task-due"
@@ -282,28 +325,48 @@ export function TaskComposer({
             className="field"
             min={today}
             value={due}
-            onChange={(e) => setDue(e.target.value)}
+            onChange={(e) => {
+              setDue(e.target.value);
+              clearFieldError("due");
+            }}
           />
+          <div className="grid grid-cols-4 gap-2">
+            {chips.map((c) => {
+              const value = plusDays(today, c.days);
+              const on = due === value;
+              return (
+                <button
+                  key={c.label}
+                  type="button"
+                  aria-pressed={on}
+                  className={`btn-ghost min-h-11 px-1 ${
+                    on ? "bg-ink text-paper hover:bg-ink" : ""
+                  }`}
+                  onClick={() => {
+                    setDue(value);
+                    clearFieldError("due");
+                  }}
+                >
+                  {c.label}
+                </button>
+              );
+            })}
+          </div>
+          <FieldError message={fieldErrors.due} />
         </div>
       </div>
 
-      {more ? (
-        <div className="border-divider grid gap-4 border-0 border-t pt-5 sm:grid-cols-2">
-          <div className="space-y-2">
-            <label className="label" htmlFor="task-me">
-              Your name
-            </label>
-            <input
-              id="task-me"
-              className="field"
-              maxLength={80}
-              autoComplete="name"
-              placeholder="First and last"
-              value={myName}
-              onChange={(e) => setMyName(e.target.value)}
-            />
-          </div>
+      <button
+        type="button"
+        className="btn-ghost min-h-11"
+        aria-expanded={more}
+        onClick={() => setMore((m) => !m)}
+      >
+        {more ? "Hide details" : "Add details or a photo"}
+      </button>
 
+      {more ? (
+        <div className="border-divider space-y-5 border-0 border-t pt-5">
           <div className="space-y-2">
             <span className="label">Photo</span>
             <div className="flex min-h-12 flex-wrap items-center gap-3">
@@ -315,11 +378,12 @@ export function TaskComposer({
                   className="bg-inset h-12 w-12 shrink-0 rounded object-cover"
                 />
               ) : null}
+              {/* No capture attribute: the phone offers the camera and the
+                  photo library both. */}
               <input
                 ref={fileInput}
                 type="file"
                 accept="image/*"
-                capture="environment"
                 className="sr-only"
                 onChange={(e) => onPhoto(e.target.files?.[0] ?? undefined)}
               />
@@ -329,20 +393,38 @@ export function TaskComposer({
                 disabled={uploading}
                 onClick={() => fileInput.current?.click()}
               >
-                {uploading ? "Uploading…" : preview ? "Retake" : "Add a photo"}
+                {uploading
+                  ? "Uploading…"
+                  : preview
+                    ? "Change photo"
+                    : "Add a photo of the problem"}
               </button>
-              <label className="label flex min-h-11 items-center gap-2">
+              {preview && !uploading ? (
+                <button
+                  type="button"
+                  className="btn-ghost min-h-11"
+                  onClick={() => {
+                    setPhotoPath(null);
+                    setPreview(null);
+                    if (fileInput.current) fileInput.current.value = "";
+                  }}
+                >
+                  Remove
+                </button>
+              ) : null}
+              <label className="text-body flex min-h-11 items-center gap-3">
                 <input
                   type="checkbox"
+                  className="size-5 shrink-0 accent-[var(--ink)]"
                   checked={needsPhoto}
                   onChange={(e) => setNeedsPhoto(e.target.checked)}
                 />
-                Needs a done photo
+                Require a photo when done
               </label>
             </div>
           </div>
 
-          <div className="space-y-2 sm:col-span-2">
+          <div className="space-y-2">
             <label className="label" htmlFor="task-detail">
               Details
             </label>
@@ -365,36 +447,31 @@ export function TaskComposer({
         </p>
       ) : null}
       {added ? (
-        <p role="status" className="label text-ink">
+        <p role="status" className="text-body">
           {added}
         </p>
       ) : null}
 
-      {/* The button on the right on a computer, full width on a phone, with
-          the quiet links beside it. */}
-      <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="label flex flex-wrap gap-x-4 gap-y-1">
-          <button
-            type="button"
-            className="hover:text-ink min-h-8"
-            aria-expanded={more}
-            onClick={() => setMore((m) => !m)}
-          >
-            {more ? "Fewer options ↑" : "Details, photo ↓"}
-          </button>
-          {nameSaved && !more ? (
-            <span>
-              as {myName} ·{" "}
-              <button
-                type="button"
-                className="hover:text-ink underline underline-offset-4"
-                onClick={() => setMore(true)}
-              >
-                change
-              </button>
-            </span>
-          ) : null}
-        </p>
+      {/* Who is adding sits beside the button that adds, so the name is read
+          at the moment it is used. A shared iPad shows the last person's
+          name with Not you? beside it; a first visit gets the box here instead
+          of an error on Add. Stacked on a phone, button full width. */}
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+        <div className="sm:w-1/2">
+          <SignedAs
+            key={remembered ?? ""}
+            id="task-me"
+            verb="Adding"
+            label="Added by"
+            name={myName}
+            setName={(v) => {
+              setMyName(v);
+              clearFieldError("name");
+            }}
+            remembered={remembered}
+            error={fieldErrors.name}
+          />
+        </div>
         <button
           type="button"
           className="btn w-full sm:w-auto sm:min-w-48"

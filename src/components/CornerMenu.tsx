@@ -39,7 +39,11 @@ export async function CornerMenu() {
   return (
     /* Sized to its content now rather than pinned across the phone, so the
        collapsed state is genuinely small. */
-    <nav className="fixed right-4 bottom-4 z-50">
+    /* On a phone the disc sits at the top right of the page and scrolls away
+       with it, because pinned to the bottom corner it sat on top of form
+       fields and buttons. From tablet width up it stays pinned bottom right,
+       where there is room beside the content. */
+    <nav className="absolute top-3 right-4 z-50 sm:fixed sm:top-auto sm:bottom-4">
       <details className="ww-menu">
         {/* A filled disc, the word running around its rim. The accent is the
             button, not the lettering on it — a yellow word on a dark chip was
@@ -47,7 +51,7 @@ export async function CornerMenu() {
         {/* Two lines rather than a word bent round the rim: at a size you can
             read on a phone, curved type needed a disc half again as big. The
             accent is the button itself, not the lettering on it. */}
-        <summary className="bg-warn text-on-warn grid size-16 shrink-0 place-items-center rounded-full leading-none shadow-[0_0_0_4px_var(--color-paper)]">
+        <summary className="bg-warn text-on-warn grid size-12 shrink-0 place-items-center sm:size-16 rounded-full leading-none shadow-[0_0_0_4px_var(--color-paper)]">
           <span className="text-center text-[11px] leading-none font-medium tracking-[0.08em] whitespace-nowrap">
             Menu
           </span>
