@@ -15,9 +15,8 @@ export type CardWithNames = { task: TaskCardData; assignees: string[] };
  *
  * Top to bottom: the count, the add form for a CH leader (first, so on a
  * phone it is on the first screen and not under a screen of numbers), the
- * tracker across the full width once there is anything to track (dial, the
- * four numbers, then who is behind by location and by assignee), then the open
- * list and the done log.
+ * tracker across the full width (dial, the four numbers, then who is behind by
+ * location and by assignee), then the open list and the done log.
  */
 export function TasksView({
   isLeader,
@@ -90,15 +89,8 @@ export function TasksView({
         </Card>
       ) : null}
 
-      {/* Nothing to track yet: no box of zeros. A manager, who has no add
-          form, gets one plain line instead of an empty page. */}
-      {summary.total === 0 ? (
-        isLeader ? null : (
-          <p className="note text-muted">No CH tasks for this venue yet.</p>
-        )
-      ) : (
-        <Card title="Tracking" hint="last 60 days · overdue highlighted">
-          <>
+      <Card title="Tracking" hint="last 60 days · overdue highlighted">
+        <>
             <div className="grid gap-x-8 gap-y-6 sm:grid-cols-[160px_minmax(0,1fr)] sm:items-center">
               <div className="mx-auto w-full max-w-[160px] sm:mx-0">
                 <Dial
@@ -151,40 +143,39 @@ export function TasksView({
                 />
               </div>
             </div>
-          </>
-        </Card>
-      )}
+        </>
+      </Card>
 
       {/* The list only once there is something on it. Empty, the tracker
           above already says so. */}
       {summary.total === 0 ? null : (
-        <section className="mt-8">
-          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="card-title">
-              Open{filterLabel ? ` · ${filterLabel}` : ""} · {openCards.length}
-            </h2>
-            {filterLabel ? (
-              <Link href="/tasks" className="label hover:text-ink">
-                Show all ×
-              </Link>
-            ) : null}
-          </div>
-          {openCards.length === 0 ? (
-            <p className="note text-muted">Nothing open here.</p>
-          ) : (
-            <ul className="space-y-3">
-              {openCards.map(({ task, assignees }) => (
-                <TaskCard
-                  key={task.id}
-                  task={task}
-                  isLeader={isLeader}
-                  canAct
-                  assignees={assignees}
-                />
-              ))}
-            </ul>
-          )}
-        </section>
+      <section className="mt-8">
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="card-title">
+            Open{filterLabel ? ` · ${filterLabel}` : ""} · {openCards.length}
+          </h2>
+          {filterLabel ? (
+            <Link href="/tasks" className="label hover:text-ink">
+              Show all ×
+            </Link>
+          ) : null}
+        </div>
+        {openCards.length === 0 ? (
+          <p className="note text-muted">Nothing open here.</p>
+        ) : (
+          <ul className="space-y-3">
+            {openCards.map(({ task, assignees }) => (
+              <TaskCard
+                key={task.id}
+                task={task}
+                isLeader={isLeader}
+                canAct
+                assignees={assignees}
+              />
+            ))}
+          </ul>
+        )}
+      </section>
       )}
 
       {doneCards.length > 0 ? (
@@ -260,12 +251,7 @@ function TallyBars({
         const onTime = t.open - t.overdue;
         const parts = [
           { label: "Done", value: t.done, fill: "var(--ink)", opacity: 1 },
-          {
-            label: "Overdue",
-            value: t.overdue,
-            fill: "var(--warn)",
-            opacity: 1,
-          },
+          { label: "Overdue", value: t.overdue, fill: "var(--warn)", opacity: 1 },
           { label: "Open", value: onTime, fill: "var(--ink)", opacity: 0.2 },
         ].filter((p) => p.value > 0);
         const active = activeKey === t.key;
