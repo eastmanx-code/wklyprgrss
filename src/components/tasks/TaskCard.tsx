@@ -14,7 +14,11 @@ import {
 } from "@/app/tasks/actions";
 import { compressToJpeg, decodeMessage } from "@/lib/compress";
 
-const NAME_KEY = "ch-tasks-my-name";
+import {
+  readRememberedName,
+  rememberName as saveName,
+  SignedAs,
+} from "./SignedAs";
 
 export type TaskCardData = {
   id: string;
@@ -63,25 +67,24 @@ export function TaskCard({
 }) {
   const [panel, setPanel] = useState<Panel>(null);
   const [name, setName] = useState("");
+  const [remembered, setRemembered] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  // Read after hydration so the server render and the first client render
+  // agree.
   useEffect(() => {
-    try {
-      const n = localStorage.getItem(NAME_KEY);
+    const n = readRememberedName();
+    if (n) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      if (n) setName(n);
-    } catch {
-      // Fine.
+      setName(n);
+      setRemembered(n);
     }
   }, []);
 
   function rememberName(value: string) {
-    try {
-      localStorage.setItem(NAME_KEY, value.trim());
-    } catch {
-      // Fine.
-    }
+    saveName(value);
+    setRemembered(value.trim());
   }
 
   async function run(
@@ -224,8 +227,10 @@ export function TaskCard({
               className="btn min-h-11"
               disabled={busy}
               onClick={() => {
+                // Asked every time, with the remembered name filled in, so a
+                // shared iPad never records the last person as having seen it.
                 const who = (
-                  name.trim() || window.prompt("Your first and last name") || ""
+                  window.prompt("Your first and last name", name.trim()) || ""
                 ).trim();
                 if (!who) return;
                 setName(who);
@@ -293,6 +298,7 @@ export function TaskCard({
       {panel === "comment" ? (
         <CommentForm
           name={name}
+          remembered={remembered}
           setName={setName}
           busy={busy}
           onSubmit={async (body) => {
@@ -311,6 +317,7 @@ export function TaskCard({
           taskId={task.id}
           needsPhoto={task.needsPhoto}
           name={name}
+          remembered={remembered}
           setName={setName}
           busy={busy}
           setError={setError}
@@ -354,40 +361,15 @@ export function TaskCard({
   );
 }
 
-function NameField({
-  id,
-  name,
-  setName,
-}: {
-  id: string;
-  name: string;
-  setName: (v: string) => void;
-}) {
-  return (
-    <div className="space-y-1">
-      <label className="label" htmlFor={id}>
-        Your name
-      </label>
-      <input
-        id={id}
-        className="field"
-        autoComplete="name"
-        maxLength={80}
-        placeholder="First and last"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-      />
-    </div>
-  );
-}
-
 function CommentForm({
   name,
+  remembered,
   setName,
   busy,
   onSubmit,
 }: {
   name: string;
+  remembered: string | null;
   setName: (v: string) => void;
   busy: boolean;
   onSubmit: (body: string) => Promise<boolean>;
@@ -406,7 +388,15 @@ function CommentForm({
         value={body}
         onChange={(e) => setBody(e.target.value)}
       />
-      {name ? null : <NameField id={id} name={name} setName={setName} />}
+      <SignedAs
+        key={remembered ?? ""}
+        id={id}
+        verb="Commenting"
+        label="Your name"
+        name={name}
+        setName={setName}
+        remembered={remembered}
+      />
       <button
         type="button"
         className="btn w-full sm:w-auto"
@@ -425,6 +415,7 @@ function DoneForm({
   taskId,
   needsPhoto,
   name,
+  remembered,
   setName,
   busy,
   setError,
@@ -433,6 +424,7 @@ function DoneForm({
   taskId: string;
   needsPhoto: boolean;
   name: string;
+  remembered: string | null;
   setName: (v: string) => void;
   busy: boolean;
   setError: (v: string | null) => void;
@@ -482,7 +474,15 @@ function DoneForm({
 
   return (
     <div className="mt-3 space-y-3">
-      <NameField id={id} name={name} setName={setName} />
+      <SignedAs
+        key={remembered ?? ""}
+        id={id}
+        verb="Marking done"
+        label="Your name"
+        name={name}
+        setName={setName}
+        remembered={remembered}
+      />
       <textarea
         className="field resize-y"
         rows={2}
@@ -501,11 +501,12 @@ function DoneForm({
             className="h-14 w-14 shrink-0 rounded object-cover"
           />
         ) : null}
+        {/* No capture attribute: the phone offers the camera and the photo
+            library both. */}
         <input
           ref={fileInput}
           type="file"
           accept="image/*"
-          capture="environment"
           className="sr-only"
           onChange={(e) => onPhoto(e.target.files?.[0] ?? undefined)}
         />
@@ -518,11 +519,24 @@ function DoneForm({
           {uploading
             ? "Uploading…"
             : preview
-              ? "Retake photo"
+              ? "Change photo"
               : needsPhoto
                 ? "Add the done photo"
                 : "Add a photo (optional)"}
         </button>
+        {preview && !uploading ? (
+          <button
+            type="button"
+            className="btn-ghost min-h-11"
+            onClick={() => {
+              setPhotoPath(null);
+              setPreview(null);
+              if (fileInput.current) fileInput.current.value = "";
+            }}
+          >
+            Remove
+          </button>
+        ) : null}
       </div>
       <button
         type="button"

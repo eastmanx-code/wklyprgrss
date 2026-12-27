@@ -5,10 +5,11 @@ import { useEffect, useRef, useState } from "react";
 import { addTask, taskUploadTarget } from "@/app/tasks/actions";
 import { compressToJpeg, decodeMessage } from "@/lib/compress";
 
+import { readRememberedName, rememberName, SignedAs } from "./SignedAs";
+
 type Venue = { id: string; code: string; name: string | null };
 
 const VENUE_KEY = "ch-tasks-venue";
-const NAME_KEY = "ch-tasks-my-name";
 
 function plusDays(today: string, n: number): string {
   const at = new Date(`${today}T12:00:00Z`);
@@ -16,13 +17,23 @@ function plusDays(today: string, n: number): string {
   return at.toISOString().slice(0, 10);
 }
 
+/** "Jan 2" for the confirm line. */
+function shortDate(iso: string): string {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
 /**
  * Adding a CH task: where, what, who, when, one button.
  *
- * Built to be done in ten seconds on a phone. The location and your own name
- * are remembered; the due date starts a week out with one-tap chips for the
- * usual ones; the assignee box offers every name already used. Details and a
- * photo are under More for when they help, never in the way.
+ * Built to be done in ten seconds on a phone. The location is remembered and
+ * so is your name, shown in plain words with Not you? beside it for a shared
+ * iPad. The due date starts a week out with one-tap shortcuts; the assignee
+ * box offers that venue's people by full name. Details and a photo are one
+ * tap away, never in the way.
  */
 export function TaskComposer({
   venues,
@@ -44,7 +55,7 @@ export function TaskComposer({
   const [detail, setDetail] = useState("");
   const [needsPhoto, setNeedsPhoto] = useState(false);
   const [myName, setMyName] = useState("");
-  const [nameSaved, setNameSaved] = useState(false);
+  const [remembered, setRemembered] = useState<string | null>(null);
   const [more, setMore] = useState(false);
   const [photoPath, setPhotoPath] = useState<string | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
@@ -62,19 +73,19 @@ export function TaskComposer({
       const v = localStorage.getItem(VENUE_KEY);
       // eslint-disable-next-line react-hooks/set-state-in-effect
       if (v && venues.some((x) => x.id === v)) setVenueId(v);
-      const n = localStorage.getItem(NAME_KEY);
+      const n = readRememberedName();
       if (n) {
         setMyName(n);
-        setNameSaved(true);
+        setRemembered(n);
       }
     } catch {
       // Private window. Defaults stand.
     }
   }, [venues]);
 
-  function remember(key: string, value: string) {
+  function rememberVenue(value: string) {
     try {
-      localStorage.setItem(key, value);
+      localStorage.setItem(VENUE_KEY, value);
     } catch {
       // Not remembered next time, that is all.
     }
@@ -125,9 +136,8 @@ export function TaskComposer({
       return setError("Assign it to one person, first and last name.");
     }
     if (!due) return setError("Pick a due date.");
-    if (!myName.trim()) {
-      setMore(true);
-      return setError("Add your name once so the task shows who asked.");
+    if (myName.trim().split(/\s+/).length < 2) {
+      return setError("Add your first and last name so the task shows who asked.");
     }
     setSaving(true);
     const data = new FormData();
@@ -144,13 +154,16 @@ export function TaskComposer({
     setSaving(false);
     if (result.error) return setError(result.error);
 
-    remember(NAME_KEY, myName.trim());
-    setNameSaved(true);
+    rememberName(myName);
+    setRemembered(myName.trim());
     const code = venues.find((v) => v.id === venueId)?.code ?? "";
-    setAdded(`Added to ${code} for ${assignee.trim()}.`);
-    // Ready for the next one at the same place: keep location, assignee and
-    // due date, clear the rest, cursor back in the first box.
+    setAdded(`Added to ${code} for ${assignee.trim()}, due ${shortDate(due)}.`);
+    // Ready for the next one at the same place: keep the location, clear the
+    // rest. The assignee is cleared on purpose, so Enter on the next task can
+    // never send it to the last person; the due date goes back to a week out.
     setTitle("");
+    setAssignee("");
+    setDue(plusDays(today, 7));
     setDetail("");
     setNeedsPhoto(false);
     setPhotoPath(null);
@@ -183,7 +196,7 @@ export function TaskComposer({
               value={venueId}
               onChange={(e) => {
                 setVenueId(e.target.value);
-                remember(VENUE_KEY, e.target.value);
+                rememberVenue(e.target.value);
               }}
             >
               <option value="" disabled>
@@ -287,23 +300,17 @@ export function TaskComposer({
         </div>
       </div>
 
-      {more ? (
-        <div className="border-divider grid gap-4 border-0 border-t pt-5 sm:grid-cols-2">
-          <div className="space-y-2">
-            <label className="label" htmlFor="task-me">
-              Your name
-            </label>
-            <input
-              id="task-me"
-              className="field"
-              maxLength={80}
-              autoComplete="name"
-              placeholder="First and last"
-              value={myName}
-              onChange={(e) => setMyName(e.target.value)}
-            />
-          </div>
+      <button
+        type="button"
+        className="btn-ghost min-h-11"
+        aria-expanded={more}
+        onClick={() => setMore((m) => !m)}
+      >
+        {more ? "Hide details" : "Add details or a photo"}
+      </button>
 
+      {more ? (
+        <div className="border-divider space-y-5 border-0 border-t pt-5">
           <div className="space-y-2">
             <span className="label">Photo</span>
             <div className="flex min-h-12 flex-wrap items-center gap-3">
@@ -315,11 +322,12 @@ export function TaskComposer({
                   className="bg-inset h-12 w-12 shrink-0 rounded object-cover"
                 />
               ) : null}
+              {/* No capture attribute: the phone offers the camera and the
+                  photo library both. */}
               <input
                 ref={fileInput}
                 type="file"
                 accept="image/*"
-                capture="environment"
                 className="sr-only"
                 onChange={(e) => onPhoto(e.target.files?.[0] ?? undefined)}
               />
@@ -329,8 +337,21 @@ export function TaskComposer({
                 disabled={uploading}
                 onClick={() => fileInput.current?.click()}
               >
-                {uploading ? "Uploading…" : preview ? "Retake" : "Add a photo"}
+                {uploading ? "Uploading…" : preview ? "Change" : "Add a photo"}
               </button>
+              {preview && !uploading ? (
+                <button
+                  type="button"
+                  className="btn-ghost min-h-11"
+                  onClick={() => {
+                    setPhotoPath(null);
+                    setPreview(null);
+                    if (fileInput.current) fileInput.current.value = "";
+                  }}
+                >
+                  Remove
+                </button>
+              ) : null}
               <label className="label flex min-h-11 items-center gap-2">
                 <input
                   type="checkbox"
@@ -342,7 +363,7 @@ export function TaskComposer({
             </div>
           </div>
 
-          <div className="space-y-2 sm:col-span-2">
+          <div className="space-y-2">
             <label className="label" htmlFor="task-detail">
               Details
             </label>
@@ -365,36 +386,27 @@ export function TaskComposer({
         </p>
       ) : null}
       {added ? (
-        <p role="status" className="label text-ink">
+        <p role="status" className="text-body">
           {added}
         </p>
       ) : null}
 
-      {/* The button on the right on a computer, full width on a phone, with
-          the quiet links beside it. */}
-      <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="label flex flex-wrap gap-x-4 gap-y-1">
-          <button
-            type="button"
-            className="hover:text-ink min-h-8"
-            aria-expanded={more}
-            onClick={() => setMore((m) => !m)}
-          >
-            {more ? "Fewer options ↑" : "Details, photo ↓"}
-          </button>
-          {nameSaved && !more ? (
-            <span>
-              as {myName} ·{" "}
-              <button
-                type="button"
-                className="hover:text-ink underline underline-offset-4"
-                onClick={() => setMore(true)}
-              >
-                change
-              </button>
-            </span>
-          ) : null}
-        </p>
+      {/* Who is adding sits beside the button that adds, so the name is read
+          at the moment it is used. A shared iPad shows the last person's
+          name with Not you? beside it; a first visit gets the box here instead
+          of an error on Add. Stacked on a phone, button full width. */}
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+        <div className="sm:w-1/2">
+          <SignedAs
+            key={remembered ?? ""}
+            id="task-me"
+            verb="Adding"
+            label="Added by"
+            name={myName}
+            setName={setMyName}
+            remembered={remembered}
+          />
+        </div>
         <button
           type="button"
           className="btn w-full sm:w-auto sm:min-w-48"

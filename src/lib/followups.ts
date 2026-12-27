@@ -140,11 +140,16 @@ export async function loadFollowups(
 }
 
 /** Active venues for the location picker, by code. */
+/**
+ * Every venue a task can go to: the ones on the weekly board and the ones on
+ * checklists. A venue can be on checklists without a weekly board (JNTS), and
+ * its manager still gets tasks.
+ */
 export async function followupVenues(): Promise<VenueOption[]> {
   const { data } = await db()
     .from("venues")
     .select("id, code, name")
-    .eq("active", true)
+    .or("active.eq.true,close_active.eq.true")
     .order("code");
   return (data ?? []) as VenueOption[];
 }
@@ -154,9 +159,31 @@ export type AssigneeBank = {
   byVenue: Record<string, string[]>;
 };
 
-function tidyName(raw: string): string {
-  // Admin PIN labels can carry a role after a dot ("Miguel · kitchen").
-  return raw.split("·")[0].trim().replace(/\s+/g, " ");
+/**
+ * One clean spelling of a person's name. PIN labels carry roles two ways,
+ * "Sergio Rosas · Ironside GM" and "Josh Villa (FSON manager)", and some are
+ * all capitals or all lower case. Both tags come off and each word is
+ * capitalised, so the box offers "Jason McLeod", never "JASON (ISFO manager)".
+ */
+export function tidyName(raw: string): string {
+  const bare = raw
+    .split("·")[0]
+    .replace(/\([^)]*\)/g, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+  return bare
+    .split(" ")
+    .map((w) =>
+      w === w.toLowerCase() || w === w.toUpperCase()
+        ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()
+        : w,
+    )
+    .join(" ");
+}
+
+/** Add Task takes first and last, so the box only ever offers both. */
+function isFullName(name: string): boolean {
+  return name.split(" ").filter(Boolean).length >= 2;
 }
 
 /**
@@ -179,7 +206,7 @@ export async function assigneeBank(): Promise<AssigneeBank> {
   const managers = new Map<string, string[]>();
   for (const p of (pins ?? []) as { label: string | null; venue_id: string | null }[]) {
     const name = tidyName(p.label ?? "");
-    if (!name) continue;
+    if (!isFullName(name)) continue;
     if (p.venue_id) {
       const list = managers.get(p.venue_id) ?? [];
       list.push(name);
@@ -190,7 +217,7 @@ export async function assigneeBank(): Promise<AssigneeBank> {
   const counts = new Map<string, Map<string, { label: string; n: number }>>();
   for (const r of (used ?? []) as { venue_id: string; assignee: string }[]) {
     const label = tidyName(r.assignee);
-    if (!label) continue;
+    if (!isFullName(label)) continue;
     const perVenue = counts.get(r.venue_id) ?? new Map();
     const key = label.toLowerCase();
     const hit = perVenue.get(key);
