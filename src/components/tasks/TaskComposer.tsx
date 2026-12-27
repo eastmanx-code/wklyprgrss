@@ -17,6 +17,28 @@ function plusDays(today: string, n: number): string {
   return at.toISOString().slice(0, 10);
 }
 
+/** "Fri, Jan 2" beside the Due label, so the day of the week is never a guess. */
+function weekdayDate(iso: string): string {
+  if (!iso) return "";
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+type Field = "venue" | "title" | "assignee" | "due" | "name";
+
+/** A problem with one box, printed right under that box. */
+function FieldError({ message }: { message?: string }) {
+  return message ? (
+    <p role="alert" className="text-body text-warn">
+      {message}
+    </p>
+  ) : null;
+}
+
 /** "Jan 2" for the confirm line. */
 function shortDate(iso: string): string {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", {
@@ -62,6 +84,9 @@ export function TaskComposer({
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<Field, string>>>(
+    {},
+  );
   const [added, setAdded] = useState<string | null>(null);
   const fileInput = useRef<HTMLInputElement | null>(null);
   const titleInput = useRef<HTMLInputElement | null>(null);
@@ -126,19 +151,33 @@ export function TaskComposer({
     setUploading(false);
   }
 
+  function clearFieldError(field: Field) {
+    setFieldErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+  }
+
   async function onAdd() {
     setError(null);
     setAdded(null);
-    if (!venueId) return setError("Pick a location.");
-    if (!title.trim()) return setError("Say what needs doing.");
-    if (!assignee.trim()) return setError("Who is it assigned to?");
-    if (assignee.trim().split(/\s+/).length < 2) {
-      return setError("Assign it to one person, first and last name.");
+    // Every problem at once, each under its own box, so nobody fixes one,
+    // taps Add, and only then hears about the next.
+    const problems: Partial<Record<Field, string>> = {};
+    if (!venueId) problems.venue = "Pick a location.";
+    if (!title.trim()) problems.title = "Say what needs doing.";
+    if (!assignee.trim()) problems.assignee = "Who is it assigned to?";
+    else if (assignee.trim().split(/\s+/).length < 2) {
+      problems.assignee = "One person, first and last name.";
     }
-    if (!due) return setError("Pick a due date.");
+    if (!due) problems.due = "Pick a due date.";
     if (myName.trim().split(/\s+/).length < 2) {
-      return setError("Add your first and last name so the task shows who asked.");
+      problems.name = "Your first and last name, so the task shows who asked.";
     }
+    setFieldErrors(problems);
+    if (Object.keys(problems).length > 0) return;
     setSaving(true);
     const data = new FormData();
     data.set("id", id);
@@ -197,6 +236,7 @@ export function TaskComposer({
               onChange={(e) => {
                 setVenueId(e.target.value);
                 rememberVenue(e.target.value);
+                clearFieldError("venue");
               }}
             >
               <option value="" disabled>
@@ -210,6 +250,7 @@ export function TaskComposer({
               ))}
             </select>
           </span>
+          <FieldError message={fieldErrors.venue} />
         </div>
 
         <div className="space-y-2">
@@ -223,7 +264,10 @@ export function TaskComposer({
             maxLength={300}
             placeholder="Describe the task"
             value={title}
-            onChange={(e) => setTitle(e.target.value)}
+            onChange={(e) => {
+              setTitle(e.target.value);
+              clearFieldError("title");
+            }}
             onKeyDown={(e) => {
               if (e.key === "Enter") {
                 e.preventDefault();
@@ -231,11 +275,13 @@ export function TaskComposer({
               }
             }}
           />
+          <FieldError message={fieldErrors.title} />
         </div>
       </div>
 
-      {/* Who and when. The date box is the answer; the four shortcuts beside
-          the word Due set it in one tap and underline when they match. */}
+      {/* Who and when. The date box is the answer; the four shortcut buttons
+          under it set it in one tap, and the one that matches is filled. The
+          weekday sits beside the word Due. */}
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
           {/* Same flex row as the Due label beside it, so the two boxes sit
@@ -253,8 +299,12 @@ export function TaskComposer({
             maxLength={80}
             placeholder="First and last name"
             value={assignee}
-            onChange={(e) => setAssignee(e.target.value)}
+            onChange={(e) => {
+              setAssignee(e.target.value);
+              clearFieldError("assignee");
+            }}
           />
+          <FieldError message={fieldErrors.assignee} />
           <datalist id="task-assignee-names">
             {(assigneesByVenue[venueId] ?? []).map((name) => (
               <option key={name} value={name} />
@@ -263,31 +313,11 @@ export function TaskComposer({
         </div>
 
         <div className="space-y-2">
-          {/* The shortcuts ride in the label row, beside the word Due, so the
-              date box lines up with the assignee box and nothing dangles. */}
           <div className="flex items-baseline justify-between gap-3">
             <label className="label" htmlFor="task-due">
               Due
             </label>
-            <span className="flex gap-3">
-              {chips.map((c) => {
-                const value = plusDays(today, c.days);
-                const on = due === value;
-                return (
-                  <button
-                    key={c.label}
-                    type="button"
-                    aria-pressed={on}
-                    className={`label underline-offset-4 ${
-                      on ? "text-ink underline" : "hover:text-ink"
-                    }`}
-                    onClick={() => setDue(value)}
-                  >
-                    {c.label}
-                  </button>
-                );
-              })}
-            </span>
+            <span className="label text-ink">{weekdayDate(due)}</span>
           </div>
           <input
             id="task-due"
@@ -295,8 +325,34 @@ export function TaskComposer({
             className="field"
             min={today}
             value={due}
-            onChange={(e) => setDue(e.target.value)}
+            onChange={(e) => {
+              setDue(e.target.value);
+              clearFieldError("due");
+            }}
           />
+          <div className="grid grid-cols-4 gap-2">
+            {chips.map((c) => {
+              const value = plusDays(today, c.days);
+              const on = due === value;
+              return (
+                <button
+                  key={c.label}
+                  type="button"
+                  aria-pressed={on}
+                  className={`btn-ghost min-h-11 px-1 ${
+                    on ? "bg-ink text-paper hover:bg-ink" : ""
+                  }`}
+                  onClick={() => {
+                    setDue(value);
+                    clearFieldError("due");
+                  }}
+                >
+                  {c.label}
+                </button>
+              );
+            })}
+          </div>
+          <FieldError message={fieldErrors.due} />
         </div>
       </div>
 
@@ -337,7 +393,11 @@ export function TaskComposer({
                 disabled={uploading}
                 onClick={() => fileInput.current?.click()}
               >
-                {uploading ? "Uploading…" : preview ? "Change" : "Add a photo"}
+                {uploading
+                  ? "Uploading…"
+                  : preview
+                    ? "Change photo"
+                    : "Add a photo of the problem"}
               </button>
               {preview && !uploading ? (
                 <button
@@ -352,13 +412,14 @@ export function TaskComposer({
                   Remove
                 </button>
               ) : null}
-              <label className="label flex min-h-11 items-center gap-2">
+              <label className="text-body flex min-h-11 items-center gap-3">
                 <input
                   type="checkbox"
+                  className="size-5 shrink-0"
                   checked={needsPhoto}
                   onChange={(e) => setNeedsPhoto(e.target.checked)}
                 />
-                Needs a done photo
+                Require a photo when done
               </label>
             </div>
           </div>
@@ -403,8 +464,12 @@ export function TaskComposer({
             verb="Adding"
             label="Added by"
             name={myName}
-            setName={setMyName}
+            setName={(v) => {
+              setMyName(v);
+              clearFieldError("name");
+            }}
             remembered={remembered}
+            error={fieldErrors.name}
           />
         </div>
         <button

@@ -31,6 +31,19 @@
 
 /* Same treatment the other way up: white cards need the page to step back
    from them, so the page darkens rather than the card brightening. */
+/* CH Tasks: the small grey capitals were hard to read on a phone, so on this
+   screen they are a size up and closer to full ink. Scoped to the one page for
+   now; the rest of the site keeps its labels until that is decided as a
+   whole. */
+@layer components {
+  /* In the components layer, so a text-ink or text-warn utility on a label
+     still wins over this colour. */
+  .tasks-page .label {
+    font-size: 12.5px;
+    color: color-mix(in srgb, var(--ink) 78%, transparent);
+  }
+}
+
 /* The browser draws the date picker's calendar icon itself, black unless told
    the box is dark. Told only for date boxes so nothing else native changes. */
 :root:not([data-theme="light"]) input[type="date"] {
@@ -164,6 +177,14 @@
   flex-direction: column-reverse;
   align-items: flex-end;
   gap: 8px;
+}
+
+/* At the top of the page on a phone, the panel opens downward under the
+   disc instead of upward from the bottom corner. */
+@media (max-width: 639px) {
+  .ww-menu {
+    flex-direction: column;
+  }
 }
 
 .ww-menu > summary {

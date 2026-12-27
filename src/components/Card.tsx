@@ -15,16 +15,22 @@ export function Card({
   hint,
   children,
   className = "",
+  compact = false,
 }: {
   /** Words, or a <T> that picks which words. */
   title: React.ReactNode;
   hint?: React.ReactNode;
   children: React.ReactNode;
   className?: string;
+  /** No hint and no grid of cards to line up with: drop the fixed header
+      height, which otherwise leaves an empty band under a bare title. */
+  compact?: boolean;
 }) {
   return (
     <section className={`panel flex flex-col ${className}`}>
-      <header className="flex min-h-12 flex-col justify-start">
+      <header
+        className={`flex flex-col justify-start ${compact ? "" : "min-h-12"}`}
+      >
         <h2 className="card-title">{title}</h2>
         {hint ? <p className="label mt-2">{hint}</p> : null}
       </header>

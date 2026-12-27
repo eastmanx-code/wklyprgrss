@@ -35,6 +35,7 @@ export function SignedAs({
   name,
   setName,
   remembered,
+  error,
 }: {
   id: string;
   /** "Adding", "Commenting", "Marking done". */
@@ -45,25 +46,36 @@ export function SignedAs({
   setName: (v: string) => void;
   /** The name saved on this device, or null when there is none yet. */
   remembered: string | null;
+  /** A problem with the name, printed right under it. */
+  error?: string;
 }) {
   const [switching, setSwitching] = useState(false);
 
+  const problem = error ? (
+    <p role="alert" className="text-body text-warn">
+      {error}
+    </p>
+  ) : null;
+
   if (remembered && !switching) {
     return (
-      <div className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1">
-        <p className="text-body">
-          {verb} as <span className="font-medium">{remembered}</span>
-        </p>
-        <button
-          type="button"
-          className="btn-ghost min-h-11"
-          onClick={() => {
-            setSwitching(true);
-            setName("");
-          }}
-        >
-          Not you?
-        </button>
+      <div className="space-y-2">
+        <div className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1">
+          <p className="text-body">
+            {verb} as <span className="font-medium">{remembered}</span>
+          </p>
+          <button
+            type="button"
+            className="btn-ghost min-h-11"
+            onClick={() => {
+              setSwitching(true);
+              setName("");
+            }}
+          >
+            Not you?
+          </button>
+        </div>
+        {problem}
       </div>
     );
   }
@@ -82,6 +94,7 @@ export function SignedAs({
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
+      {problem}
     </div>
   );
 }
