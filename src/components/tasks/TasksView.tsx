@@ -171,6 +171,8 @@ export function TasksView({
                 isLeader={isLeader}
                 canAct
                 assignees={assignees}
+                venues={isLeader ? venues : undefined}
+                assigneesByVenue={isLeader ? assigneesByVenue : undefined}
               />
             ))}
           </ul>
@@ -191,6 +193,8 @@ export function TasksView({
                 isLeader={isLeader}
                 canAct
                 assignees={assignees}
+                venues={isLeader ? venues : undefined}
+                assigneesByVenue={isLeader ? assigneesByVenue : undefined}
               />
             ))}
           </ul>

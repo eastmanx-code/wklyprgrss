@@ -415,7 +415,7 @@ export function TaskComposer({
               <label className="text-body flex min-h-11 items-center gap-3">
                 <input
                   type="checkbox"
-                  className="size-5 shrink-0"
+                  className="size-5 shrink-0 accent-[var(--ink)]"
                   checked={needsPhoto}
                   onChange={(e) => setNeedsPhoto(e.target.checked)}
                 />
