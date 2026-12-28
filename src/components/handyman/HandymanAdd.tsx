@@ -95,7 +95,7 @@ export function HandymanAdd({
       {venues.length > 0 ? (
         <div className="space-y-2">
           <label className="label" htmlFor={venueFieldId}>
-            Where
+            Location
           </label>
           <select
             id={venueFieldId}

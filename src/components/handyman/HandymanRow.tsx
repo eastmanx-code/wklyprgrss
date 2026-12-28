@@ -287,7 +287,10 @@ export function HandymanRow({
         {open && canBeast && !item.escalated ? (
           <button
             type="button"
-            className="btn-ghost text-warn min-h-12 shrink-0 px-3"
+            className="btn-ghost text-warn min-h-12 shrink-0"
+            // Narrow on purpose, so the job keeps the width. Inline because the
+            // button class sets its own padding.
+            style={{ padding: "0 8px", minWidth: 56 }}
             disabled={busy}
             aria-label="Make it BEAST PRIORITY"
             title="BEAST PRIORITY"
@@ -299,9 +302,10 @@ export function HandymanRow({
         {open ? (
           <button
             type="button"
-            className={`min-h-12 shrink-0 px-4 ${
+            className={`min-h-12 shrink-0 ${
               doneOpen ? "btn-ghost bg-ink text-paper hover:bg-ink" : "btn"
             }`}
+            style={{ padding: "0 14px" }}
             onClick={() => setDoneOpen(!doneOpen)}
           >
             Done
@@ -470,6 +474,10 @@ export function HandymanRow({
             </details>
           ) : null}
 
+          {(open && viewer === "staff") ||
+          (open && canBeast && item.escalated) ||
+          !open ||
+          viewer === "admin" ? (
           <div className="flex flex-wrap gap-2">
             {open && viewer === "staff" ? (
               <button
@@ -518,6 +526,7 @@ export function HandymanRow({
               </button>
             ) : null}
           </div>
+          ) : null}
         </div>
       ) : null}
 
