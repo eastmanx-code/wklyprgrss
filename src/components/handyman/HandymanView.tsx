@@ -93,7 +93,7 @@ export function HandymanView({
 
       {doneToday.length > 0 ? (
         <details className="panel mb-4 px-4 py-1">
-          <summary className="label hover:text-ink min-h-11 cursor-pointer py-3">
+          <summary className="label hover:text-ink cursor-pointer py-3.5">
             Done today · {doneToday.length}
           </summary>
           <ul>{doneToday.map((item) => <HandymanRow key={item.id} item={item} viewer={viewer} />)}</ul>
@@ -148,7 +148,7 @@ export function HandymanView({
 
       {notHandyman.length > 0 ? (
         <details id="not-handyman" className="panel mb-4 px-4 py-1" open={filters.f === "urgent"}>
-          <summary className="label text-warn min-h-11 cursor-pointer py-3">
+          <summary className="label text-warn cursor-pointer py-3.5">
             Not handyman work · {notHandyman.length} · needs someone else
           </summary>
           <ul>{notHandyman.map(row)}</ul>
@@ -157,7 +157,7 @@ export function HandymanView({
 
       {done.length > 0 ? (
         <details className="panel mb-4 px-4 py-1">
-          <summary className="label hover:text-ink min-h-11 cursor-pointer py-3">
+          <summary className="label hover:text-ink cursor-pointer py-3.5">
             Fixed in the last 30 days · {done.length}
           </summary>
           <ul>{done.map((item) => <HandymanRow key={item.id} item={item} viewer={viewer} />)}</ul>
