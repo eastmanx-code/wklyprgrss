@@ -121,6 +121,27 @@ export function HandymanView({
         </section>
       ) : null}
 
+      {notHandyman.length > 0 ? (
+        <details className="panel mb-4 px-4 py-1">
+          <summary className="label text-warn min-h-11 cursor-pointer py-3">
+            Not handyman work · {notHandyman.length} · needs someone else
+            {notHandyman.some((i) => i.priority === "urgent")
+              ? ` · ${notHandyman.filter((i) => i.priority === "urgent").length} urgent`
+              : ""}
+          </summary>
+          <ul>
+            {notHandyman.map((item) => (
+              <HandymanRow
+                key={item.id}
+                item={item}
+                viewer={viewer}
+                canBeast={canBeast}
+              />
+            ))}
+          </ul>
+        </details>
+      ) : null}
+
       {tasks.length > 0 ? (
         <section className="panel mb-4 px-4 py-1">
           <h2 className="label pt-3">CH Tasks for Ruben · {tasks.length}</h2>
@@ -164,24 +185,6 @@ export function HandymanView({
             "Nothing open. Add anything that needs fixing above."
           )}
         </p>
-      ) : null}
-
-      {notHandyman.length > 0 ? (
-        <details className="panel mb-4 px-4 py-1">
-          <summary className="label text-warn min-h-11 cursor-pointer py-3">
-            Not handyman work · {notHandyman.length} · needs someone else
-          </summary>
-          <ul>
-            {notHandyman.map((item) => (
-              <HandymanRow
-                key={item.id}
-                item={item}
-                viewer={viewer}
-                canBeast={canBeast}
-              />
-            ))}
-          </ul>
-        </details>
       ) : null}
 
       {done.length > 0 ? (
