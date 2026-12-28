@@ -13,7 +13,8 @@ export type HistoryKind =
   | "bumped"
   | "removed"
   | "answered"
-  | "retagged";
+  | "retagged"
+  | "edited";
 
 export type HandymanItem = {
   id: string;
@@ -25,6 +26,8 @@ export type HandymanItem = {
   due: string;
   dueLabel: string;
   daysLate: number;
+  /** Due within three days and not late yet: the due date shows on the line. */
+  dueSoon: boolean;
   photoUrls: string[];
   requestedBy: string | null;
   /** The day it came onto HANDYMAN. The due date counts from here. */
@@ -39,6 +42,10 @@ export type HandymanItem = {
   question: string | null;
   answer: string | null;
   answeredBy: string | null;
+  /** Where exactly at the venue, when someone said. */
+  locationDetail: string | null;
+  /** Who is on it, for work that is not Ruben's. */
+  assignee: string | null;
   escalated: boolean;
   escalationNote: string | null;
   escalatedBy: string | null;

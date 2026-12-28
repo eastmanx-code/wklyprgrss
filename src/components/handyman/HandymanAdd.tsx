@@ -41,6 +41,8 @@ export function HandymanAdd({
   const [venueId, setVenueId] = useState(defaultVenueId);
   const [title, setTitle] = useState("");
   const [priority, setPriority] = useState<Priority>("normal");
+  const [trade, setTrade] = useState("handyman");
+  const [where, setWhere] = useState("");
   const [photoPath, setPhotoPath] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [remembered, setRemembered] = useState<string | null>(null);
@@ -50,6 +52,8 @@ export function HandymanAdd({
   const nameId = useId();
   const titleId = useId();
   const venueFieldId = useId();
+  const whereId = useId();
+  const tradeId = useId();
 
   useEffect(() => {
     const n = readRememberedName();
@@ -71,6 +75,8 @@ export function HandymanAdd({
     data.set("venueId", venueId);
     data.set("title", title);
     data.set("priority", priority);
+    data.set("trade", trade);
+    data.set("where", where);
     if (photoPath) data.set("photoPath", photoPath);
     if (needsName) data.set("requestedBy", name);
     const result = await addHandymanItem({ error: null }, data);
@@ -86,6 +92,8 @@ export function HandymanAdd({
     setAdded(title.trim());
     setId(newId());
     setTitle("");
+    setWhere("");
+    setTrade("handyman");
     setPriority("normal");
     setPhotoPath(null);
   }
@@ -130,6 +138,38 @@ export function HandymanAdd({
           value={title}
           onChange={(e) => setTitle(e.target.value.replace(/,/g, " "))}
         />
+      </div>
+
+      <div className="space-y-2">
+        <label className="label" htmlFor={whereId}>
+          Where exactly
+        </label>
+        <input
+          id={whereId}
+          className="field min-h-12"
+          maxLength={120}
+          placeholder="Back hallway, left of the walk-in"
+          value={where}
+          onChange={(e) => setWhere(e.target.value)}
+        />
+      </div>
+
+      <div className="space-y-2">
+        <label className="label" htmlFor={tradeId}>
+          Kind of job
+        </label>
+        <select
+          id={tradeId}
+          className="field min-h-12"
+          value={trade}
+          onChange={(e) => setTrade(e.target.value)}
+        >
+          <option value="handyman">Handyman</option>
+          <option value="plumbing">Plumbing</option>
+          <option value="electrical">Electrical</option>
+          <option value="refrigeration">Refrigeration</option>
+          <option value="cleaning">Cleaning</option>
+        </select>
       </div>
 
       <fieldset className="space-y-2">
