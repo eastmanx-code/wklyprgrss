@@ -37,6 +37,7 @@ const UUID =
 const MAX_TITLE = 300;
 const MAX_NOTE = 500;
 const MAX_NAME = 80;
+const TRADES = ["handyman", "plumbing", "electrical", "refrigeration", "cleaning"];
 
 function clean(value: FormDataEntryValue | null): string {
   return String(value ?? "")
@@ -75,7 +76,8 @@ type EventKind =
   | "escalated"
   | "bumped"
   | "removed"
-  | "answered";
+  | "answered"
+  | "edited";
 
 /**
  * The history row. Written after every change and never edited, so a reopen
@@ -257,6 +259,8 @@ export async function addHandymanItem(
   const title = cleanTitle(String(formData.get("title") ?? ""));
   const priority = clean(formData.get("priority"));
   const photoPath = clean(formData.get("photoPath"));
+  const trade = clean(formData.get("trade")) || "handyman";
+  const locationDetail = clean(formData.get("where")).slice(0, MAX_TITLE) || null;
   const requestedBy = doerName(who, clean(formData.get("requestedBy")));
 
   if (!UUID.test(id)) return { error: "Something went wrong. Try again." };
@@ -264,6 +268,7 @@ export async function addHandymanItem(
   if (!title) return { error: "Say what needs fixing." };
   if (title.length > MAX_TITLE) return { error: "Keep it shorter." };
   if (!isPriority(priority)) return { error: "Pick how urgent it is." };
+  if (!TRADES.includes(trade)) return { error: "Pick what kind of job it is." };
   if (!requestedBy) {
     return { error: "Your first and last name, so Ruben knows who asked." };
   }
@@ -290,6 +295,8 @@ export async function addHandymanItem(
       requested_by: requestedBy,
       source: "app",
       first_flagged: todayPacific(),
+      trade,
+      location_detail: locationDetail,
     });
   if (error) return { error: "Could not add that. Try again." };
   await logEvent(id, "added", requestedBy, null, photoPath || null);
@@ -544,5 +551,83 @@ export async function completeRubenTask(
   if (error) return { error: "Could not save that. Try again." };
   refresh();
   revalidatePath("/tasks");
+  return { error: null, ok: true };
+}
+
+/**
+ * Anyone: fix a job's title, venue, urgency, trade, where exactly, or who is
+ * on it. Every change is written to the history with the before and after.
+ */
+export async function editHandymanItem(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const who = await handymanViewer();
+  if (!who) return { error: "Sign in first." };
+  const id = clean(formData.get("id"));
+  if (!UUID.test(id)) return { error: "Something went wrong. Try again." };
+  const { data: current } = await db()
+    .from("handyman_items")
+    .select("id, venue_id, title, priority, trade, location_detail, assignee, active")
+    .eq("id", id)
+    .maybeSingle();
+  const cur = current as {
+    venue_id: string;
+    title: string;
+    priority: string;
+    trade: string;
+    location_detail: string | null;
+    assignee: string | null;
+    active: boolean;
+  } | null;
+  if (!cur || !cur.active) return { error: "That job is gone." };
+
+  const title = cleanTitle(String(formData.get("title") ?? ""));
+  const venueId = clean(formData.get("venueId"));
+  const priority = clean(formData.get("priority"));
+  const trade = clean(formData.get("trade"));
+  const where = clean(formData.get("where")).slice(0, MAX_TITLE) || null;
+  const assignee = clean(formData.get("assignee")).slice(0, MAX_NAME) || null;
+  if (!title) return { error: "Say what needs fixing." };
+  if (title.length > MAX_TITLE) return { error: "Keep it shorter." };
+  if (!UUID.test(venueId)) return { error: "Pick a location." };
+  if (!isPriority(priority)) return { error: "Pick how urgent it is." };
+  if (!TRADES.includes(trade)) return { error: "Pick what kind of job it is." };
+
+  const changes: string[] = [];
+  const update: Record<string, unknown> = { updated_at: new Date().toISOString() };
+  if (title !== cur.title) {
+    changes.push(`title was "${cur.title}"`);
+    update.title = title;
+  }
+  if (venueId !== cur.venue_id) {
+    const { data: venue } = await db().from("venues").select("code").eq("id", venueId).maybeSingle();
+    if (!venue) return { error: "That venue is not available." };
+    changes.push(`moved to ${(venue as { code: string }).code}`);
+    update.venue_id = venueId;
+  }
+  if (priority !== cur.priority) {
+    changes.push(`urgency ${cur.priority} to ${priority}`);
+    update.priority = priority;
+    update.due = dueFor(priority, todayPacific());
+  }
+  if (trade !== cur.trade) {
+    changes.push(`${cur.trade} to ${trade}`);
+    update.trade = trade;
+  }
+  if (where !== cur.location_detail) {
+    changes.push(where ? `where: ${where}` : "where cleared");
+    update.location_detail = where;
+  }
+  if (assignee !== cur.assignee) {
+    changes.push(assignee ? `with ${assignee}` : "nobody on it");
+    update.assignee = assignee;
+  }
+  if (changes.length === 0) return { error: null, ok: true };
+
+  const { error } = await db().from("handyman_items").update(update).eq("id", id);
+  if (error) return { error: "Could not save that. Try again." };
+  await logEvent(id, "edited", actorOf(who, clean(formData.get("by"))), changes.join("; "));
+  refresh();
   return { error: null, ok: true };
 }

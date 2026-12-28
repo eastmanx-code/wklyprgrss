@@ -1,42 +1,30 @@
 import Link from "@/components/Link";
 
-import { BackLink } from "@/components/ui";
-
-import { HandymanAddPanel } from "./HandymanAddPanel";
 import { HandymanRow, TaskRow } from "./HandymanRow";
-import { LocationFilter } from "./LocationFilter";
+import { HandymanTop, type Filter, type Filters } from "./HandymanTop";
 import type { HandymanItem, TaskItem, VenueOption, Viewer } from "./types";
 
-export type Filters = { v?: string; u?: boolean };
-
-function hrefWith(base: Filters, change: Partial<Filters>): string {
-  const next = { ...base, ...change };
-  const q = new URLSearchParams();
-  if (next.v) q.set("v", next.v);
-  if (next.u) q.set("u", "1");
-  const s = q.toString();
-  return s ? `/handyman?${s}` : "/handyman";
-}
+export type { Filters };
 
 /**
- * HANDYMAN, phone first. The first job is on the first screen: one line of
- * header, one row of controls, then the list. Every job is one line,
- * VENUE > TASK, with its urgency and Done; a tap opens the rest.
- *
- * Top to bottom: BEAST PRIORITY and urgent pinned, CH Tasks for Ruben, then
- * every location A to Z. Below the list, for a CH leader, the jobs
- * that are not handyman work, and what got fixed lately.
+ * HANDYMAN, phone first. A compact top, then the list: BEAST PRIORITY and
+ * urgent pinned, what got done today, CH Tasks for Ruben, then each location
+ * A to Z under a sticky name. Below the list, for a CH leader, the jobs that
+ * are not handyman work, and what got fixed lately.
  */
 export function HandymanView({
   viewer,
   openCount,
   urgentCount,
   pinned,
+  doneToday,
   tasks,
   groups,
   notHandyman,
+  notHandymanUrgent,
   done,
   locationOptions,
+  filterCounts,
   venues,
   filters,
   signOut,
@@ -46,11 +34,14 @@ export function HandymanView({
   openCount: number;
   urgentCount: number;
   pinned: HandymanItem[];
+  doneToday: HandymanItem[];
   tasks: TaskItem[];
   groups: { code: string; name: string | null; items: HandymanItem[] }[];
   notHandyman: HandymanItem[];
+  notHandymanUrgent: number;
   done: HandymanItem[];
   locationOptions: { id: string; code: string; count: number }[];
+  filterCounts: Record<Filter, number>;
   venues: VenueOption[];
   filters: Filters;
   signOut?: React.ReactNode;
@@ -61,95 +52,61 @@ export function HandymanView({
     tasks.length +
     notHandyman.length +
     groups.reduce((n, g) => n + g.items.length, 0);
+  const row = (item: HandymanItem) => (
+    <HandymanRow
+      key={item.id}
+      item={item}
+      viewer={viewer}
+      venues={venues}
+      canBeast={canBeast}
+    />
+  );
+
   return (
     <main className="mx-auto max-w-2xl">
-      {/* Left-aligned: the menu disc sits at the top right on a phone. */}
-      <div className="flex min-h-11 flex-wrap items-center gap-x-4 pr-16 sm:pr-0">
-        {viewer === "handyman" ? (
-          <span className="label">Ruben&apos;s list</span>
-        ) : (
-          <BackLink href="/home">Home</BackLink>
-        )}
-        {signOut}
-      </div>
-
-      <header className="mt-2 mb-3 flex items-baseline justify-between gap-3">
-        <h1 className="text-title tracking-normal">
-          Handyman · {openCount} open
-          {urgentCount > 0 ? (
-            <span className="text-warn"> · {urgentCount} urgent</span>
-          ) : null}
-        </h1>
-      </header>
-
-      <div className="mb-3 flex gap-2">
-        <LocationFilter
-          options={locationOptions}
-          value={filters.v ?? ""}
-          urgentOnly={Boolean(filters.u)}
-          total={openCount}
-        />
-        <Link
-          href={hrefWith(filters, { u: !filters.u })}
-          aria-pressed={Boolean(filters.u)}
-          className={`inline-flex min-h-12 shrink-0 items-center rounded-[6px] px-4 text-body ring-1 ring-inset whitespace-nowrap ${
-            filters.u ? "bg-warn text-on-warn ring-warn" : "ring-card-border hover:ring-muted"
-          }`}
-        >
-          Urgent only
-        </Link>
-      </div>
-
-      <HandymanAddPanel
+      <HandymanTop
         viewer={viewer}
+        openCount={openCount}
+        urgentCount={urgentCount}
         venues={venues}
-        defaultVenueId=""
-        startOpen={false}
+        locationOptions={locationOptions}
+        filterCounts={filterCounts}
+        filters={filters}
+        signOut={signOut}
       />
 
+      {notHandymanUrgent > 0 ? (
+        <a href="#not-handyman" className="label text-warn mb-6 block hover:underline">
+          {notHandymanUrgent} urgent {notHandymanUrgent === 1 ? "job" : "jobs"} not
+          handyman work · needs someone else ↓
+        </a>
+      ) : null}
+
       {pinned.length > 0 ? (
-        <section className="panel ring-warn mb-4 px-4 py-1 ring-1">
+        <section className="panel ring-warn mb-8 px-4 py-1 ring-1">
           <h2 className="label text-warn pt-3">
             BEAST PRIORITY and urgent · {pinned.length}
           </h2>
-          <ul>
-            {pinned.map((item) => (
-              <HandymanRow
-                key={item.id}
-                item={item}
-                viewer={viewer}
-                canBeast={canBeast}
-              />
-            ))}
-          </ul>
+          <ul>{pinned.map(row)}</ul>
         </section>
       ) : null}
 
-      {notHandyman.length > 0 ? (
-        <details className="panel mb-4 px-4 py-1" open={Boolean(filters.u)}>
-          <summary className="label text-warn min-h-11 cursor-pointer py-3">
-            Not handyman work · {notHandyman.length} · needs someone else
-            {notHandyman.some((i) => i.priority === "urgent")
-              ? ` · ${notHandyman.filter((i) => i.priority === "urgent").length} urgent`
-              : ""}
+      {doneToday.length > 0 ? (
+        <details className="mb-8">
+          <summary className="label hover:text-ink min-h-11 cursor-pointer py-3">
+            Done today · {doneToday.length}
           </summary>
-          <ul>
-            {notHandyman.map((item) => (
-              <HandymanRow
-                key={item.id}
-                item={item}
-                viewer={viewer}
-                canBeast={canBeast}
-              />
-            ))}
-          </ul>
+          <ul>{doneToday.map((item) => <HandymanRow key={item.id} item={item} viewer={viewer} />)}</ul>
         </details>
       ) : null}
 
       {tasks.length > 0 ? (
-        <section className="panel mb-4 px-4 py-1">
-          <h2 className="label pt-3">CH Tasks for Ruben · {tasks.length}</h2>
-          <ul>
+        <section className="mb-8">
+          <h2 className="bg-paper sticky top-0 z-10 flex items-baseline justify-between gap-3 py-3 text-[22px] leading-tight font-bold text-ink">
+            <span>CH Tasks for Ruben</span>
+            <span className="label">{tasks.length}</span>
+          </h2>
+          <ul className="border-divider border-0 border-t">
             {tasks.map((t) => (
               <TaskRow key={t.id} task={t} viewer={viewer} />
             ))}
@@ -158,27 +115,22 @@ export function HandymanView({
       ) : null}
 
       {groups.map((g) => (
-        <section key={g.code} className="panel mb-4 px-4 py-1">
-          <h2 className="label pt-3">
-            <span className="text-ink">{g.code}</span>
-            {g.name && g.name !== g.code ? ` · ${g.name}` : ""} · {g.items.length}
+        <section key={g.code} className="mb-8">
+          {/* The venue's full name, big, sticking to the top while its jobs
+              scroll under it. */}
+          <h2 className="bg-paper sticky top-0 z-10 flex items-baseline justify-between gap-3 pt-2 pb-3 text-[22px] leading-tight font-bold text-ink">
+            <span className="min-w-0 truncate">
+              {g.name && g.name !== g.code ? g.name : g.code}
+            </span>
+            <span className="label shrink-0">{g.items.length}</span>
           </h2>
-          <ul>
-            {g.items.map((item) => (
-              <HandymanRow
-                key={item.id}
-                item={item}
-                viewer={viewer}
-                canBeast={canBeast}
-              />
-            ))}
-          </ul>
+          <ul className="border-divider border-0 border-t">{g.items.map(row)}</ul>
         </section>
       ))}
 
       {shown === 0 ? (
         <p className="note text-muted my-6">
-          {filters.v || filters.u ? (
+          {filters.v || filters.f ? (
             <>
               Nothing here.{" "}
               <Link href="/handyman" className="underline">
@@ -186,21 +138,26 @@ export function HandymanView({
               </Link>
             </>
           ) : (
-            "Nothing open. Add anything that needs fixing above."
+            "Nothing open. Tap + Add for anything that needs fixing."
           )}
         </p>
       ) : null}
 
+      {notHandyman.length > 0 ? (
+        <details id="not-handyman" className="panel mb-8 px-4 py-1" open={filters.f === "urgent"}>
+          <summary className="label text-warn min-h-11 cursor-pointer py-3">
+            Not handyman work · {notHandyman.length} · needs someone else
+          </summary>
+          <ul>{notHandyman.map(row)}</ul>
+        </details>
+      ) : null}
+
       {done.length > 0 ? (
-        <details className="panel mb-4 px-4 py-1">
-          <summary className="label min-h-11 cursor-pointer py-3">
+        <details className="mb-8">
+          <summary className="label hover:text-ink min-h-11 cursor-pointer py-3">
             Fixed in the last 30 days · {done.length}
           </summary>
-          <ul>
-            {done.map((item) => (
-              <HandymanRow key={item.id} item={item} viewer={viewer} />
-            ))}
-          </ul>
+          <ul>{done.map((item) => <HandymanRow key={item.id} item={item} viewer={viewer} />)}</ul>
         </details>
       ) : null}
     </main>

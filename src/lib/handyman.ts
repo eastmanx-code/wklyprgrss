@@ -15,7 +15,8 @@ export type HandymanEvent = {
     | "bumped"
     | "removed"
     | "answered"
-    | "retagged";
+    | "retagged"
+    | "edited";
   actor: string;
   at: string;
   note: string | null;
@@ -39,6 +40,8 @@ export type HandymanRow = {
   question: string | null;
   answer: string | null;
   answeredBy: string | null;
+  locationDetail: string | null;
+  assignee: string | null;
   escalatedAt: string | null;
   escalatedBy: string | null;
   escalationNote: string | null;
@@ -67,6 +70,8 @@ type DbRow = {
   question: string | null;
   answer: string | null;
   answered_by: string | null;
+  location_detail: string | null;
+  assignee: string | null;
   escalated_at: string | null;
   escalated_by: string | null;
   escalation_note: string | null;
@@ -78,7 +83,7 @@ type DbRow = {
 };
 
 const COLUMNS =
-  "id, venue_id, title, detail, priority, due, photo_paths, requested_by, created_at, source, source_ref, first_flagged, trade, question, answer, answered_by, escalated_at, escalated_by, escalation_note, bump_count, done_at, done_by, done_note, done_photo_path";
+  "id, venue_id, title, detail, priority, due, photo_paths, requested_by, created_at, source, source_ref, first_flagged, trade, question, answer, answered_by, location_detail, assignee, escalated_at, escalated_by, escalation_note, bump_count, done_at, done_by, done_note, done_photo_path";
 
 function toRow(r: DbRow): HandymanRow {
   return {
@@ -98,6 +103,8 @@ function toRow(r: DbRow): HandymanRow {
     question: r.question,
     answer: r.answer,
     answeredBy: r.answered_by,
+    locationDetail: r.location_detail,
+    assignee: r.assignee,
     escalatedAt: r.escalated_at,
     escalatedBy: r.escalated_by,
     escalationNote: r.escalation_note,

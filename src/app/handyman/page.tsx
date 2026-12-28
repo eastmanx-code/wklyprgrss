@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 
 import type { HandymanItem, TaskItem } from "@/components/handyman/types";
 import { HandymanView, type Filters } from "@/components/handyman/HandymanView";
+import type { Filter } from "@/components/handyman/HandymanTop";
 import { handymanSignOut } from "@/app/handyman/actions";
 import {
   handymanVenues,
@@ -32,6 +33,16 @@ function stamp(iso: string): string {
   }).format(new Date(iso));
 }
 
+/** The Pacific calendar day of a timestamp. */
+function todayOf(iso: string): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Los_Angeles",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date(iso));
+}
+
 /** "Oct 2", or "Apr 2, 2021" when it is not this year. */
 function shortDate(iso: string, thisYear: string): string {
   const at = new Date(iso.length === 10 ? `${iso}T12:00:00Z` : iso);
@@ -56,15 +67,16 @@ function shortDate(iso: string, thisYear: string): string {
 export default async function HandymanPage({
   searchParams,
 }: {
-  searchParams: Promise<{ v?: string; u?: string }>;
+  searchParams: Promise<{ v?: string; f?: string; u?: string }>;
 }) {
   const who = await handymanViewer();
   if (!who) redirect("/handyman/login");
 
   const raw = await searchParams;
+  const f = raw.f ?? (raw.u === "1" ? "urgent" : undefined);
   const filters: Filters = {
     v: raw.v && UUID.test(raw.v) ? raw.v : undefined,
-    u: raw.u === "1",
+    f: f === "urgent" || f === "beast" || f === "answer" ? (f as Filter) : undefined,
   };
 
   const today = todayPacific();
@@ -88,6 +100,11 @@ export default async function HandymanPage({
     due: r.due,
     dueLabel: dueLabel(r.due),
     daysLate: daysLate(r.due, today, Boolean(r.doneAt)),
+    dueSoon:
+      !r.doneAt &&
+      daysLate(r.due, today, false) === 0 &&
+      Date.parse(`${r.due}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`) <=
+        3 * 86_400_000,
     photoUrls: r.photoPaths
       .map((p) => photoUrl.get(p))
       .filter((u): u is string => Boolean(u)),
@@ -100,6 +117,8 @@ export default async function HandymanPage({
     question: r.question,
     answer: r.answer,
     answeredBy: r.answeredBy,
+    locationDetail: r.locationDetail,
+    assignee: r.assignee,
     escalated: Boolean(r.escalatedAt),
     escalationNote: r.escalationNote,
     escalatedBy: r.escalatedBy,
@@ -128,9 +147,15 @@ export default async function HandymanPage({
   const isPinned = (i: HandymanItem) => i.escalated || i.priority === "urgent";
 
   const inVenue = (i: { venueId: string }) => !filters.v || i.venueId === filters.v;
-  const scoped = handy.filter(inVenue);
+  const needsAnswer = (i: HandymanItem) => Boolean(i.question && !i.answer);
+  const matches = (i: HandymanItem) =>
+    !filters.f ||
+    (filters.f === "urgent" && isPinned(i)) ||
+    (filters.f === "beast" && i.escalated) ||
+    (filters.f === "answer" && needsAnswer(i));
+  const scoped = handy.filter(inVenue).filter(matches);
   const pinned = scoped.filter(isPinned);
-  const rest = filters.u ? [] : scoped.filter((i) => !isPinned(i));
+  const rest = scoped.filter((i) => !isPinned(i));
 
   const byCode = new Map<string, HandymanItem[]>();
   for (const i of rest) {
@@ -146,14 +171,20 @@ export default async function HandymanPage({
       items,
     }));
 
-  // The location filter counts handyman jobs, A to Z.
+  // The location select counts handyman jobs, A to Z.
   const counts = new Map<string, number>();
   for (const i of handy) counts.set(i.venueId, (counts.get(i.venueId) ?? 0) + 1);
   const locationOptions = [...counts.entries()]
     .map(([id, count]) => ({ id, code: codeOf(id), count }))
     .sort((a, b) => byVenueOrder(a.code, b.code));
+  const inScope = handy.filter(inVenue);
+  const filterCounts: Record<Filter, number> = {
+    urgent: inScope.filter(isPinned).length,
+    beast: inScope.filter((i) => i.escalated).length,
+    answer: inScope.filter(needsAnswer).length,
+  };
 
-  const taskItems: TaskItem[] = filters.u
+  const taskItems: TaskItem[] = filters.f
     ? []
     : tasks
         .filter(inVenue)
@@ -167,23 +198,27 @@ export default async function HandymanPage({
           needsPhoto: t.needsPhoto,
         }));
 
+  const doneItems = done.filter(inVenue).map(toItem);
+  const doneToday = doneItems.filter(
+    (i) => i.doneAt && todayOf(i.doneAt) === today,
+  );
+  const isAdmin = who.viewer === "admin";
+  const notHandyScoped = notHandy.filter(inVenue).filter(matches);
+
   return (
     <HandymanView
       viewer={who.viewer}
       openCount={handy.length}
       urgentCount={handy.filter(isPinned).length}
       pinned={pinned}
+      doneToday={doneToday}
       tasks={taskItems}
       groups={groups}
-      notHandyman={
-        who.viewer === "admin"
-          ? notHandy.filter(inVenue).filter((i) => !filters.u || isPinned(i))
-          : []
-      }
-      done={done
-        .filter(inVenue)
-        .map(toItem)}
+      notHandyman={isAdmin ? notHandyScoped : []}
+      notHandymanUrgent={isAdmin ? notHandy.filter(isPinned).length : 0}
+      done={doneItems.filter((i) => !doneToday.includes(i))}
       locationOptions={locationOptions}
+      filterCounts={filterCounts}
       venues={venues}
       filters={filters}
       canBeast={canBeast}

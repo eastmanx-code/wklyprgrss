@@ -4,6 +4,7 @@ import { useEffect, useId, useState } from "react";
 
 import {
   answerHandymanQuestion,
+  editHandymanItem,
   bumpHandymanItem,
   clearBeastPriority,
   completeRubenTask,
@@ -18,10 +19,22 @@ import {
   rememberName,
   SignedAs,
 } from "@/components/tasks/SignedAs";
-import { PRIORITY_LABEL, lateLabel } from "@/lib/handyman-math";
+import {
+  PRIORITIES,
+  PRIORITY_LABEL,
+  byVenueOrder,
+  lateLabel,
+} from "@/lib/handyman-math";
 
 import { PhotoField } from "./PhotoField";
-import type { HandymanItem, HistoryKind, TaskItem, Viewer } from "./types";
+import type {
+  HandymanItem,
+  HistoryKind,
+  TaskItem,
+  Trade,
+  VenueOption,
+  Viewer,
+} from "./types";
 
 const KIND: Record<HistoryKind, string> = {
   added: "Added",
@@ -32,6 +45,7 @@ const KIND: Record<HistoryKind, string> = {
   removed: "Removed",
   answered: "Answered",
   retagged: "Retagged",
+  edited: "Edited",
 };
 
 const TRADE: Record<HandymanItem["trade"], string> = {
@@ -227,6 +241,146 @@ function AnswerBox({
   );
 }
 
+const TRADES: Trade[] = ["handyman", "plumbing", "electrical", "refrigeration", "cleaning"];
+
+/** Fix what a job says: title, venue, urgency, trade, where, who is on it. */
+function EditPanel({
+  item,
+  venues,
+  busy,
+  onCancel,
+  onSubmit,
+}: {
+  item: HandymanItem;
+  venues: VenueOption[];
+  busy: boolean;
+  onCancel: () => void;
+  onSubmit: (data: FormData) => void;
+}) {
+  const [title, setTitle] = useState(item.title);
+  const [venueId, setVenueId] = useState(item.venueId);
+  const [priority, setPriority] = useState(item.priority);
+  const [trade, setTrade] = useState<Trade>(item.trade);
+  const [where, setWhere] = useState(item.locationDetail ?? "");
+  const [assignee, setAssignee] = useState(item.assignee ?? "");
+  const ids = useId();
+  return (
+    <div className="bg-inset space-y-3 rounded-[6px] p-3">
+      <label className="label block" htmlFor={`${ids}-t`}>
+        The job
+      </label>
+      <input
+        id={`${ids}-t`}
+        className="field min-h-12"
+        maxLength={120}
+        value={title}
+        onChange={(e) => setTitle(e.target.value.replace(/,/g, " "))}
+      />
+      <label className="label block" htmlFor={`${ids}-w`}>
+        Where exactly
+      </label>
+      <input
+        id={`${ids}-w`}
+        className="field min-h-12"
+        maxLength={120}
+        placeholder="Back hallway, left of the walk-in"
+        value={where}
+        onChange={(e) => setWhere(e.target.value)}
+      />
+      <div className="grid grid-cols-2 gap-2">
+        <div>
+          <label className="label block" htmlFor={`${ids}-v`}>
+            Location
+          </label>
+          <select
+            id={`${ids}-v`}
+            className="field min-h-12"
+            value={venueId}
+            onChange={(e) => setVenueId(e.target.value)}
+          >
+            {[...venues]
+              .sort((a, b) => byVenueOrder(a.code, b.code))
+              .map((v) => (
+                <option key={v.id} value={v.id}>
+                  {v.code}
+                </option>
+              ))}
+          </select>
+        </div>
+        <div>
+          <label className="label block" htmlFor={`${ids}-p`}>
+            Urgency
+          </label>
+          <select
+            id={`${ids}-p`}
+            className="field min-h-12"
+            value={priority}
+            onChange={(e) => setPriority(e.target.value as HandymanItem["priority"])}
+          >
+            {PRIORITIES.map((p) => (
+              <option key={p} value={p}>
+                {PRIORITY_LABEL[p].en}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+      <label className="label block" htmlFor={`${ids}-k`}>
+        Kind of job
+      </label>
+      <select
+        id={`${ids}-k`}
+        className="field min-h-12"
+        value={trade}
+        onChange={(e) => setTrade(e.target.value as Trade)}
+      >
+        {TRADES.map((t) => (
+          <option key={t} value={t}>
+            {TRADE[t]}
+          </option>
+        ))}
+      </select>
+      {trade !== "handyman" ? (
+        <>
+          <label className="label block" htmlFor={`${ids}-a`}>
+            Who is on it
+          </label>
+          <input
+            id={`${ids}-a`}
+            className="field min-h-12"
+            maxLength={80}
+            placeholder="Plumber or company"
+            value={assignee}
+            onChange={(e) => setAssignee(e.target.value)}
+          />
+        </>
+      ) : null}
+      <div className="flex gap-2">
+        <button
+          type="button"
+          className="btn min-h-12 flex-1"
+          disabled={busy || !title.trim()}
+          onClick={() => {
+            const data = new FormData();
+            data.set("title", title);
+            data.set("venueId", venueId);
+            data.set("priority", priority);
+            data.set("trade", trade);
+            data.set("where", where);
+            data.set("assignee", trade !== "handyman" ? assignee : "");
+            onSubmit(data);
+          }}
+        >
+          {busy ? "Saving…" : "Save"}
+        </button>
+        <button type="button" className="btn-ghost min-h-12" onClick={onCancel}>
+          Cancel
+        </button>
+      </div>
+    </div>
+  );
+}
+
 /**
  * One job, one line: VENUE > TASK, its urgency, and Done. B's PIN also gets a
  * one-tap BEAST button. Tapping the line opens everything else: the detail,
@@ -235,19 +389,23 @@ function AnswerBox({
 export function HandymanRow({
   item,
   viewer,
+  venues = [],
   canBeast = false,
   inBeastSection = false,
 }: {
   item: HandymanItem;
   viewer: Viewer;
+  venues?: VenueOption[];
   canBeast?: boolean;
   inBeastSection?: boolean;
 }) {
   const [expanded, setExpanded] = useState(false);
   const [doneOpen, setDoneOpen] = useState(false);
+  const [editing, setEditing] = useState(false);
   const [bumped, setBumped] = useState(false);
   const { run, error, setError, busy } = useRun(item.id, () => {
     setDoneOpen(false);
+    setEditing(false);
   });
   const open = !item.doneAt;
   const needsAnswer = Boolean(item.question && !item.answer);
@@ -255,25 +413,32 @@ export function HandymanRow({
 
   return (
     <li className="border-divider border-0 border-b last:border-b-0">
-      <div className="flex items-center gap-2 py-2">
+      <div className="flex items-center gap-2 py-4">
         <button
           type="button"
           aria-expanded={expanded}
           onClick={() => setExpanded(!expanded)}
-          className="min-h-12 min-w-0 flex-1 py-1 text-left"
+          className="min-h-12 min-w-0 flex-1 text-left"
         >
           <Line code={item.venueCode} title={item.title} done={!open} />
-          {/* Every job carries its date on the line: due, or how late, or
-              when it was done. */}
-          <span className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5">
+          {item.locationDetail ? (
+            <p className="note text-muted mt-1 break-words">{item.locationDetail}</p>
+          ) : null}
+          {/* Every job carries its date on the line: the day it was first
+              listed, or when it was done. The due date shows only once it is
+              close: three days out, or late. */}
+          <span className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5">
             {open ? (
-              item.daysLate > 0 ? (
-                <Flag warn>
-                  Due {item.dueLabel} · {lateLabel(item.daysLate)}
-                </Flag>
-              ) : (
-                <Flag>Due {item.dueLabel}</Flag>
-              )
+              <>
+                <Flag>Listed {item.firstFlaggedLabel ?? item.createdLabel}</Flag>
+                {item.daysLate > 0 ? (
+                  <Flag warn>
+                    Due {item.dueLabel} · {lateLabel(item.daysLate)}
+                  </Flag>
+                ) : item.dueSoon ? (
+                  <Flag warn>Due {item.dueLabel}</Flag>
+                ) : null}
+              </>
             ) : (
               <Flag>
                 Done {item.doneLabel}
@@ -287,6 +452,13 @@ export function HandymanRow({
             {needsAnswer ? <Flag warn>Needs answer</Flag> : null}
             {item.trade !== "handyman" ? (
               <Flag warn>{TRADE[item.trade]} · not handyman</Flag>
+            ) : null}
+            {item.trade !== "handyman" && open ? (
+              item.assignee ? (
+                <Flag>With {item.assignee}</Flag>
+              ) : (
+                <Flag warn>Nobody on it</Flag>
+              )
             ) : null}
           </span>
         </button>
@@ -490,11 +662,26 @@ export function HandymanRow({
             </details>
           ) : null}
 
-          {(open && viewer === "staff") ||
-          (open && canBeast && item.escalated) ||
-          !open ||
-          viewer === "admin" ? (
+          {editing ? (
+            <EditPanel
+              item={item}
+              venues={venues}
+              busy={busy}
+              onCancel={() => setEditing(false)}
+              onSubmit={(data) => void run(editHandymanItem, data)}
+            />
+          ) : null}
+
           <div className="flex flex-wrap gap-2">
+            {open && !editing ? (
+              <button
+                type="button"
+                className="btn-ghost min-h-11"
+                onClick={() => setEditing(true)}
+              >
+                Edit
+              </button>
+            ) : null}
             {open && viewer === "staff" ? (
               <button
                 type="button"
@@ -542,7 +729,6 @@ export function HandymanRow({
               </button>
             ) : null}
           </div>
-          ) : null}
         </div>
       ) : null}
 
