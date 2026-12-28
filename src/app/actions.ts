@@ -11,6 +11,7 @@ import {
   startLeaderSession,
   startManagerSession,
 } from "@/lib/session";
+import { endBeast, grantBeast, isBeastPin } from "@/lib/handyman-session";
 import { getVenue } from "@/lib/status";
 
 /**
@@ -38,7 +39,7 @@ export async function leaderLogin(
   if (!venueId) {
     const holder = await pinHolder(pin);
     if (holder) {
-      await openFor(holder);
+      await openFor(holder, pin);
       redirect(safeNext(String(formData.get("next") ?? "") || undefined));
     }
     return { error: "Choose a venue first.", code: "venue" };
@@ -67,7 +68,7 @@ export async function leaderLogin(
      */
     const holder = await pinHolder(pin);
     if (holder) {
-      await openFor(holder);
+      await openFor(holder, pin);
       redirect(safeNext(String(formData.get("next") ?? "") || undefined));
     }
     return { error: GENERIC_ERROR, code: "pin" };
@@ -87,7 +88,7 @@ export async function adminLogin(
   const holder = await pinHolder(pin);
   if (!holder) return { error: GENERIC_ERROR };
 
-  await openFor(holder);
+  await openFor(holder, pin);
   // Land where they were going. A screen that sends you to the door and then
   // drops you on the home page has made you navigate twice for no reason, and
   // on a page nobody links to, like the membership board, there is no second
@@ -118,12 +119,18 @@ export async function adminLogin(
  * and the screen that mints admin codes, and a second copy of this rule is a
  * second place for that to happen again.
  */
-async function openFor(holder: PinHolder): Promise<void> {
+async function openFor(holder: PinHolder, pin: string): Promise<void> {
+  await endBeast();
   if (holder.kind === "manager") await startManagerSession(holder.venueId);
-  else await startAdminSession(holder.house);
+  else {
+    await startAdminSession(holder.house);
+    // HANDYMAN's BEAST PRIORITY rides on B's PIN alone.
+    if (await isBeastPin(pin)) await grantBeast();
+  }
 }
 
 export async function logout() {
   await endSession();
+  await endBeast();
   redirect("/");
 }

@@ -109,6 +109,8 @@ export type Commitment = {
   daysOverdue: number;
   /** How many walkthroughs at this property have raised this same line. */
   repeatCount: number;
+  /** Also a HANDYMAN job: one sign-off closes both. */
+  handyman: boolean;
 };
 
 export type PropertySummary = {
@@ -606,6 +608,22 @@ export async function loadProperty(
     raisedOn.get(key)!.add(c.walkthrough_id);
   }
 
+  // Which of these are also HANDYMAN jobs, for the tag on the tile.
+  const { data: handyData } = allCommits.length
+    ? await db()
+        .from("handyman_items")
+        .select("source_ref")
+        .eq("source", "walk")
+        .eq("active", true)
+        .in(
+          "source_ref",
+          allCommits.map((c) => c.id),
+        )
+    : { data: [] };
+  const handymanIds = new Set(
+    ((handyData ?? []) as { source_ref: string }[]).map((r) => r.source_ref),
+  );
+
   const photosByItem = new Map<string, WalkPhoto[]>();
   for (const row of (photoData ?? []) as {
     id: string;
@@ -656,6 +674,7 @@ export async function loadProperty(
         status,
         daysOverdue,
         repeatCount: raisedOn.get(repeatKey(c.commitment))?.size ?? 1,
+        handyman: handymanIds.has(c.id),
       };
     });
 

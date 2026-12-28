@@ -14,6 +14,7 @@ import { boardNight } from "@/lib/active-night";
 import { closeStatus, previousNight } from "@/lib/close-status";
 import { OpenTasksPanel } from "@/components/tasks/OpenTasksPanel";
 import { openFollowupCounts, openFollowupsForVenue } from "@/lib/followups";
+import { handymanCounts } from "@/lib/handyman";
 import { getSession, mayManage, mayReachVenue } from "@/lib/session";
 import { WEEKLY_ITEM_TARGET, getLeaderBoard, getVenue } from "@/lib/status";
 import { db } from "@/lib/supabase";
@@ -117,6 +118,9 @@ export default async function Home() {
   const tasks = mayManage(session)
     ? await openFollowupsForVenue(session.venueId, todayPacific())
     : null;
+
+  // HANDYMAN: what this venue has waiting on Ruben. Every role can add to it.
+  const fix = await handymanCounts(venue.id, todayPacific());
 
   return (
     <main className="rise mx-auto flex min-h-[calc(100dvh-9rem)] max-w-md flex-col justify-center">
@@ -229,6 +233,27 @@ export default async function Home() {
             />
           )
         ) : null}
+
+        <Card
+          href="/handyman"
+          title={<T en="Handyman" es="Mantenimiento" />}
+          lit={fix.overdue > 0}
+          note={
+            fix.open === 0 ? (
+              <T
+                en="Nothing waiting · add something to fix"
+                es="Nada pendiente · agrega algo para arreglar"
+              />
+            ) : fix.overdue > 0 ? (
+              <T
+                en={`${fix.open} waiting · ${fix.overdue} overdue`}
+                es={`${fix.open} pendientes · ${fix.overdue} vencidas`}
+              />
+            ) : (
+              <T en={`${fix.open} waiting`} es={`${fix.open} pendientes`} />
+            )
+          }
+        />
       </ul>
 
       <p className="label mt-6 text-center">
@@ -276,6 +301,7 @@ async function AdminHome() {
   const { properties } = await loadPortfolio();
   const walk = portfolioTotals(properties);
   const tasks = await openFollowupCounts(null, todayPacific());
+  const fix = await handymanCounts(null, todayPacific());
 
   return (
     <main className="rise mx-auto flex min-h-[calc(100dvh-9rem)] max-w-md flex-col justify-center">
@@ -375,6 +401,25 @@ async function AdminHome() {
               />
             ) : (
               <T en={`${tasks.open} open`} es={`${tasks.open} abiertas`} />
+            )
+          }
+        />
+
+        {/* Ruben's list across every venue. Lit when anything is overdue. */}
+        <Card
+          href="/handyman"
+          title={<T en="Handyman" es="Mantenimiento" />}
+          lit={fix.overdue > 0}
+          note={
+            fix.open === 0 ? (
+              <T en="Nothing open" es="Nada pendiente" />
+            ) : fix.overdue > 0 ? (
+              <T
+                en={`${fix.open} open · ${fix.overdue} overdue`}
+                es={`${fix.open} abiertas · ${fix.overdue} vencidas`}
+              />
+            ) : (
+              <T en={`${fix.open} open`} es={`${fix.open} abiertas`} />
             )
           }
         />
