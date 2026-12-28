@@ -264,25 +264,33 @@ export function HandymanRow({
           className="min-h-12 min-w-0 flex-1 py-1 text-left"
         >
           <Line code={item.venueCode} title={item.title} done={!open} />
-          {urgent || high || needsAnswer || (item.escalated && !inBeastSection) || item.trade !== "handyman" || !open ? (
-            <span className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5">
-              {item.escalated && open && !inBeastSection ? (
-                <Flag warn>BEAST PRIORITY</Flag>
-              ) : null}
-              {urgent ? <Flag warn>Urgent</Flag> : null}
-              {high ? <Flag>High</Flag> : null}
-              {needsAnswer ? <Flag warn>Needs answer</Flag> : null}
-              {item.trade !== "handyman" ? (
-                <Flag warn>{TRADE[item.trade]} · not handyman</Flag>
-              ) : null}
-              {!open ? (
-                <Flag>
-                  Done {item.doneLabel}
-                  {item.doneBy ? ` · ${item.doneBy}` : ""}
+          {/* Every job carries its date on the line: due, or how late, or
+              when it was done. */}
+          <span className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5">
+            {open ? (
+              item.daysLate > 0 ? (
+                <Flag warn>
+                  Due {item.dueLabel} · {lateLabel(item.daysLate)}
                 </Flag>
-              ) : null}
-            </span>
-          ) : null}
+              ) : (
+                <Flag>Due {item.dueLabel}</Flag>
+              )
+            ) : (
+              <Flag>
+                Done {item.doneLabel}
+                {item.doneBy ? ` · ${item.doneBy}` : ""}
+              </Flag>
+            )}
+            {item.escalated && open && !inBeastSection ? (
+              <Flag warn>BEAST PRIORITY</Flag>
+            ) : null}
+            {urgent ? <Flag warn>Urgent</Flag> : null}
+            {high ? <Flag>High</Flag> : null}
+            {needsAnswer ? <Flag warn>Needs answer</Flag> : null}
+            {item.trade !== "handyman" ? (
+              <Flag warn>{TRADE[item.trade]} · not handyman</Flag>
+            ) : null}
+          </span>
         </button>
         {open && canBeast && !item.escalated ? (
           <button
@@ -556,8 +564,14 @@ export function TaskRow({ task, viewer }: { task: TaskItem; viewer: Viewer }) {
         >
           <Line code={task.venueCode} title={task.title} />
           <span className="mt-1 flex flex-wrap gap-x-3">
+            {task.daysLate > 0 ? (
+              <Flag warn>
+                Due {task.dueLabel} · {lateLabel(task.daysLate)}
+              </Flag>
+            ) : (
+              <Flag>Due {task.dueLabel}</Flag>
+            )}
             <Flag>CH Task</Flag>
-            {task.daysLate > 0 ? <Flag warn>{lateLabel(task.daysLate)}</Flag> : null}
           </span>
         </button>
         <button
