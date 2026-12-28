@@ -252,7 +252,6 @@ export function HandymanRow({
   const open = !item.doneAt;
   const needsAnswer = Boolean(item.question && !item.answer);
   const urgent = open && item.priority === "urgent";
-  const high = open && item.priority === "high";
 
   return (
     <li className="border-divider border-0 border-b last:border-b-0">
@@ -285,7 +284,6 @@ export function HandymanRow({
               <Flag warn>BEAST PRIORITY</Flag>
             ) : null}
             {urgent ? <Flag warn>Urgent</Flag> : null}
-            {high ? <Flag>High</Flag> : null}
             {needsAnswer ? <Flag warn>Needs answer</Flag> : null}
             {item.trade !== "handyman" ? (
               <Flag warn>{TRADE[item.trade]} · not handyman</Flag>
@@ -298,13 +296,22 @@ export function HandymanRow({
             className="btn-ghost text-warn min-h-12 shrink-0"
             // Narrow on purpose, so the job keeps the width. Inline because the
             // button class sets its own padding.
-            style={{ padding: "0 8px", minWidth: 56 }}
+            // Two short lines so the full words fit beside Done on a phone.
+            style={{
+              padding: "0 8px",
+              minWidth: 72,
+              whiteSpace: "normal",
+              lineHeight: 1.15,
+              textAlign: "center",
+            }}
             disabled={busy}
             aria-label="Make it BEAST PRIORITY"
             title="BEAST PRIORITY"
             onClick={() => void run(escalateHandymanItem)}
           >
             Beast
+            <br />
+            priority
           </button>
         ) : null}
         {open ? (
