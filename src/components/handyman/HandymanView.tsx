@@ -173,6 +173,8 @@ export function HandymanView({
         </section>
       ) : null}
 
+      {/* Filters only once there is something to filter. */}
+      {openCount === 0 ? null : (
       <nav aria-label="Filter" className="mb-4 flex flex-wrap gap-2">
         <Link
           href={hrefWith(filters, { late: !filters.late })}
@@ -201,6 +203,7 @@ export function HandymanView({
           </Link>
         ) : null}
       </nav>
+      )}
 
       <section>
         <h2 className="card-title mb-3">

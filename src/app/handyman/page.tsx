@@ -22,12 +22,19 @@ export const metadata = { title: "HANDYMAN" };
 const UUID =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-function shortDate(iso: string): string {
+/** "Oct 2", or "Apr 2, 2021" when it is not this year. */
+function shortDate(iso: string, thisYear: string): string {
+  const at = new Date(iso);
+  const year = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Los_Angeles",
+    year: "numeric",
+  }).format(at);
   return new Intl.DateTimeFormat("en-US", {
     timeZone: "America/Los_Angeles",
     month: "short",
     day: "numeric",
-  }).format(new Date(iso));
+    ...(year === thisYear ? {} : { year: "numeric" }),
+  }).format(at);
 }
 
 /**
@@ -56,6 +63,7 @@ export default async function HandymanPage({
     loadHandyman(who.venueId),
   ]);
   const codeOf = new Map(venues.map((v) => [v.id, v.code]));
+  const thisYear = today.slice(0, 4);
 
   const toItem = (r: HandymanRow): HandymanItem => ({
     id: r.id,
@@ -71,14 +79,14 @@ export default async function HandymanPage({
       .map((p) => photoUrl.get(p))
       .filter((u): u is string => Boolean(u)),
     requestedBy: r.requestedBy,
-    createdLabel: shortDate(r.createdAt),
+    createdLabel: shortDate(r.createdAt, thisYear),
     source: r.source,
     escalated: Boolean(r.escalatedAt),
     escalationNote: r.escalationNote,
     escalatedBy: r.escalatedBy,
     bumpCount: r.bumpCount,
     doneAt: r.doneAt,
-    doneLabel: r.doneAt ? shortDate(r.doneAt) : null,
+    doneLabel: r.doneAt ? shortDate(r.doneAt, thisYear) : null,
     doneBy: r.doneBy,
     doneNote: r.doneNote,
     donePhotoUrl: r.donePhotoPath ? (photoUrl.get(r.donePhotoPath) ?? null) : null,
