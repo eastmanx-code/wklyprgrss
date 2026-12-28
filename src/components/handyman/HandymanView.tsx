@@ -24,7 +24,7 @@ function hrefWith(base: Filters, change: Partial<Filters>): string {
  * VENUE > TASK, with its urgency and Done; a tap opens the rest.
  *
  * Top to bottom: BEAST PRIORITY and urgent pinned, CH Tasks for Ruben, then
- * every location in a fixed order. Below the list, for a CH leader, the jobs
+ * every location A to Z. Below the list, for a CH leader, the jobs
  * that are not handyman work, and what got fixed lately.
  */
 export function HandymanView({
@@ -56,7 +56,11 @@ export function HandymanView({
   signOut?: React.ReactNode;
   canBeast?: boolean;
 }) {
-  const shown = pinned.length + tasks.length + groups.reduce((n, g) => n + g.items.length, 0);
+  const shown =
+    pinned.length +
+    tasks.length +
+    notHandyman.length +
+    groups.reduce((n, g) => n + g.items.length, 0);
   return (
     <main className="mx-auto max-w-2xl">
       {/* Left-aligned: the menu disc sits at the top right on a phone. */}
@@ -122,7 +126,7 @@ export function HandymanView({
       ) : null}
 
       {notHandyman.length > 0 ? (
-        <details className="panel mb-4 px-4 py-1">
+        <details className="panel mb-4 px-4 py-1" open={Boolean(filters.u)}>
           <summary className="label text-warn min-h-11 cursor-pointer py-3">
             Not handyman work · {notHandyman.length} · needs someone else
             {notHandyman.some((i) => i.priority === "urgent")

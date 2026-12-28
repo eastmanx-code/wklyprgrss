@@ -315,6 +315,11 @@ export async function markHandymanDone(
   if (photoPath && !photoPath.startsWith(`handyman/done/${id}-`)) {
     return { error: "That photo did not upload. Try again." };
   }
+  // A walkthrough job closes the walkthrough item too, and a walkthrough
+  // sign-off always stands on a photo. So does this one.
+  if (row.source === "walk" && row.source_ref && !photoPath) {
+    return { error: "A walkthrough job needs a photo of it fixed." };
+  }
   const { error } = await db()
     .from("handyman_items")
     .update({

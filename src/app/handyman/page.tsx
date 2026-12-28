@@ -50,7 +50,7 @@ function shortDate(iso: string, thisYear: string): string {
 /**
  * HANDYMAN: Ruben's to-do list. Handyman work only, every venue, the same for
  * everyone signed in. BEAST PRIORITY and urgent pinned on top, then each
- * location in a fixed order. B's PIN alone sets BEAST PRIORITY, and a CH
+ * location A to Z. B's PIN alone sets BEAST PRIORITY, and a CH
  * leader also sees the jobs that are not handyman work.
  */
 export default async function HandymanPage({
@@ -146,7 +146,7 @@ export default async function HandymanPage({
       items,
     }));
 
-  // The location filter counts handyman jobs, in the fixed order.
+  // The location filter counts handyman jobs, A to Z.
   const counts = new Map<string, number>();
   for (const i of handy) counts.set(i.venueId, (counts.get(i.venueId) ?? 0) + 1);
   const locationOptions = [...counts.entries()]
@@ -175,7 +175,11 @@ export default async function HandymanPage({
       pinned={pinned}
       tasks={taskItems}
       groups={groups}
-      notHandyman={who.viewer === "admin" ? notHandy.filter(inVenue) : []}
+      notHandyman={
+        who.viewer === "admin"
+          ? notHandy.filter(inVenue).filter((i) => !filters.u || isPinned(i))
+          : []
+      }
       done={done
         .filter(inVenue)
         .map(toItem)}

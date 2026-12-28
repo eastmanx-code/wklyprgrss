@@ -317,6 +317,7 @@ export function HandymanRow({
         <DonePanel
           itemId={item.id}
           viewer={viewer}
+          needsPhoto={item.walkLinked}
           busy={busy}
           setError={setError}
           onSubmit={(data, name) =>

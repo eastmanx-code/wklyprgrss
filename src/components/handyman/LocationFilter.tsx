@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 
-/** One select, in the fixed location order, so the filter costs one row. */
+/** One select, locations A to Z, so the filter costs one row. */
 export function LocationFilter({
   options,
   value,
