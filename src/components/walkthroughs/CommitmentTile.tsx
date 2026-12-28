@@ -163,7 +163,9 @@ export function CommitmentTile(props: TileData) {
 
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-2">
-            <p className="line-clamp-3 text-[13px] text-ink leading-snug break-words">
+            {/* The whole line, not three lines of it: the task is the one thing
+                the tile is for, and a clipped one had to be tapped to read. */}
+            <p className="text-[13px] text-ink leading-snug break-words">
               {commitment}
             </p>
             <StatusPill status={status} />

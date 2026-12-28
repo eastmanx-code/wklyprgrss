@@ -374,3 +374,80 @@ export function CloseGuide() {
     </>
   );
 }
+
+/**
+ * Walkthroughs, for the managers who close them out. Short on purpose: the
+ * walk email already says what to do, this says where it goes.
+ */
+export function WalkthroughGuide() {
+  return (
+    <>
+      <section className="panel mb-3">
+        <h2 className="text-body font-medium">
+          <T en="What it is" es="Qué es" />
+        </h2>
+        <p className="note mt-4 leading-relaxed">
+          <T
+            en="After a CH leader walks your venue, every item from that walk is on the Walkthroughs screen with a due date: repairs, cleaning, and lines to add to your checklists. It is the same list as the walk email."
+            es="Después de que un líder de CH recorre tu lugar, cada punto de ese recorrido está en la pantalla de Recorridos con su fecha: arreglos, limpieza y líneas para agregar a tus listas. Es la misma lista que el correo del recorrido."
+          />
+        </p>
+      </section>
+      <section className="panel mb-3">
+        <h2 className="text-body font-medium">
+          <T en="Closing an item out" es="Cómo cerrar un punto" />
+        </h2>
+        <p className="note mt-4 leading-relaxed">
+          <T
+            en="Open the item, add a photo of it done, and sign it off with your name. Every item needs a photo before it can be signed, so anyone can see the proof. An item past its date shows in yellow until it is signed."
+            es="Abre el punto, sube una foto de cómo quedó y fírmalo con tu nombre. Cada punto necesita una foto antes de firmarse, así cualquiera puede ver la prueba. Un punto vencido se ve en amarillo hasta que se firma."
+          />
+        </p>
+      </section>
+    </>
+  );
+}
+
+/**
+ * CH Tasks, for venue managers and CH leaders. A task is one thing, one person,
+ * one date, added by a CH leader between walks.
+ */
+export function TasksGuide() {
+  return (
+    <>
+      <section className="panel mb-3">
+        <h2 className="text-body font-medium">
+          <T en="What it is" es="Qué es" />
+        </h2>
+        <p className="note mt-4 leading-relaxed">
+          <T
+            en="A CH Task is one job a CH leader gives your venue between walks: what needs doing, who owns it, and when it is due. Your open tasks show on your home screen and your checklists screen every time you open them."
+            es="Una Tarea CH es un trabajo que un líder de CH le da a tu lugar entre recorridos: qué hay que hacer, quién se encarga y para cuándo. Tus tareas abiertas aparecen en tu pantalla de inicio y en la de listas cada vez que las abres."
+          />
+        </p>
+      </section>
+      <section className="panel mb-3">
+        <h2 className="text-body font-medium">
+          <T en="Working a task" es="Cómo trabajar una tarea" />
+        </h2>
+        <p className="note mt-4 leading-relaxed">
+          <T
+            en="Tap Got it so the CH leader knows you saw it. Comment to ask a question or give an update. When it is done, tap Done, add a photo if it asks for one, and put your full name on it."
+            es="Toca Entendido para que el líder de CH sepa que la viste. Comenta para preguntar o dar una actualización. Cuando esté hecha, toca Hecho, sube una foto si la pide y pon tu nombre completo."
+          />
+        </p>
+      </section>
+      <section className="panel mb-3">
+        <h2 className="text-body font-medium">
+          <T en="For CH leaders" es="Para líderes de CH" />
+        </h2>
+        <p className="note mt-4 leading-relaxed">
+          <T
+            en="Add a task at the top of CH Tasks: pick the venue, say what needs doing, name one person by first and last name, pick a due date. The tracker underneath shows who is behind, by venue and by person."
+            es="Agrega una tarea arriba en Tareas CH: escoge el lugar, di qué hay que hacer, nombra a una persona con nombre y apellido y escoge una fecha. El marcador de abajo muestra quién va atrasado, por lugar y por persona."
+          />
+        </p>
+      </section>
+    </>
+  );
+}

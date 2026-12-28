@@ -104,7 +104,7 @@ export async function CornerMenu() {
             <>
               <span className="bg-card-border h-6 w-px" aria-hidden />
               <SignOut className="btn-ghost">
-                <T en="Out" es="Salir" />
+                <T en="Sign out" es="Cerrar sesión" />
               </SignOut>
             </>
           ) : null}

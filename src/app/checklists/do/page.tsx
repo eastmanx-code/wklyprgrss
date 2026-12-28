@@ -6,7 +6,6 @@ import { NewChecklistForm } from "@/components/checklists/NewChecklistForm";
 import {
   HOUSE_ES,
   houseName,
-  onlyListOf,
   roleSlug,
   slugFor,
   type House,
@@ -207,11 +206,16 @@ export default async function DoChecklistsPage() {
   // Where a position's chip leads. One list, straight to it: the screen in
   // between would be a single row saying "Open" or "Close", which reads as a
   // question to a station whose one list covers the whole shift.
-  const positionHref = (house: House, role: string) => {
-    const only = onlyListOf(lists, house, role);
+  // Scoped to the room block the chip sits in: two "Bartender" chips, one
+  // under Main bar and one under Mezzanine, each open their own room's lists.
+  const positionHref = (house: House, role: string, room: string | null) => {
+    const here = listsFor(house, role, room);
+    const only = here.length === 1 ? here[0] : null;
     return only
       ? `/checklists/${slugFor(only.house, only.role, only.phase, only.room)}`
-      : `/checklists/position/${house.toLowerCase()}/${roleSlug(role)}`;
+      : `/checklists/position/${house.toLowerCase()}/${roleSlug(role)}?in=${
+          room ? encodeURIComponent(room) : "_"
+        }`;
   };
 
   // The venues in a house, then the roles in each. A house with no rooms —
@@ -310,7 +314,7 @@ export default async function DoChecklistsPage() {
                         return (
                           <li key={`${group.room ?? ""}-${role}`}>
                             <Link
-                              href={positionHref(house, role)}
+                              href={positionHref(house, role, group.room)}
                               className={`flex min-h-14 items-center justify-between gap-3 rounded px-4 py-3 ${
                                 done
                                   ? "bg-inset text-muted ring-divider ring-1 ring-inset"
