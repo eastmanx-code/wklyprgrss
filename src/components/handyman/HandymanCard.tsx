@@ -1,0 +1,315 @@
+"use client";
+
+import { useState } from "react";
+
+import {
+  bumpHandymanItem,
+  escalateHandymanItem,
+  markHandymanDone,
+  removeHandymanItem,
+  reopenHandymanItem,
+  type ActionState,
+} from "@/app/handyman/actions";
+import { readRememberedName } from "@/components/tasks/SignedAs";
+import { PRIORITY_LABEL, lateLabel } from "@/lib/handyman-math";
+
+import { PhotoField } from "./PhotoField";
+import type { HandymanItem, Viewer } from "./types";
+
+/** Only the sources worth saying: added here or from the open list goes unsaid. */
+const SOURCE: Partial<Record<HandymanItem["source"], string>> = {
+  whatsapp: "from WhatsApp",
+  walk: "from a walkthrough",
+};
+
+type Panel = null | "done" | "escalate";
+
+/**
+ * One thing to fix. The photo is the first thing on the left and opens full
+ * size. Under the words, only the buttons this person can use: Ruben marks it
+ * done, a CH leader escalates or removes it, the venue says it is still
+ * waiting or puts a done one back.
+ */
+export function HandymanCard({
+  item,
+  viewer,
+  showVenue,
+}: {
+  item: HandymanItem;
+  viewer: Viewer;
+  showVenue: boolean;
+}) {
+  const [panel, setPanel] = useState<Panel>(null);
+  const [note, setNote] = useState("");
+  const [photoPath, setPhotoPath] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [bumped, setBumped] = useState(false);
+
+  async function run(
+    action: (prev: ActionState, data: FormData) => Promise<ActionState>,
+    data: FormData = new FormData(),
+  ): Promise<boolean> {
+    setBusy(true);
+    setError(null);
+    data.set("id", item.id);
+    const result = await action({ error: null }, data);
+    setBusy(false);
+    if (result.error) {
+      setError(result.error);
+      return false;
+    }
+    setPanel(null);
+    setNote("");
+    setPhotoPath(null);
+    return true;
+  }
+
+  const open = !item.doneAt;
+  const late = open && item.daysLate > 0;
+  const urgent = open && item.priority === "urgent";
+
+  const toggle = (p: Panel) =>
+    panel === p
+      ? "btn-ghost bg-ink text-paper hover:bg-ink min-h-11"
+      : "btn-ghost min-h-11";
+
+  return (
+    <li
+      className={`bg-inset rounded-[6px] p-4 ring-1 ring-inset ${
+        item.escalated && open
+          ? "ring-warn"
+          : late
+            ? "ring-warn/40"
+            : "ring-transparent"
+      }`}
+    >
+      <div className="flex items-start gap-3">
+        {item.photoUrls.length > 0 ? (
+          <div className="flex shrink-0 flex-col gap-2">
+            {item.photoUrls.map((url, i) => (
+              <a
+                key={url}
+                href={url}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Open photo ${i + 1}`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={url}
+                  alt=""
+                  className="h-20 w-20 rounded object-cover"
+                />
+              </a>
+            ))}
+          </div>
+        ) : null}
+        <div className="min-w-0 flex-1">
+          <p
+            className={`text-body break-words ${open ? "" : "text-muted line-through"}`}
+          >
+            {item.title}
+          </p>
+          <p className="label mt-1 flex flex-wrap gap-x-2 gap-y-1">
+            {showVenue ? (
+              <>
+                <span className="text-ink font-medium">{item.venueCode}</span>
+                <span>·</span>
+              </>
+            ) : null}
+            <span className={urgent ? "text-warn font-medium" : "text-ink"}>
+              {PRIORITY_LABEL[item.priority].en}
+            </span>
+            <span>·</span>
+            {open ? (
+              late ? (
+                <span
+                  className="text-warn font-medium"
+                  title={`due ${item.dueLabel}`}
+                >
+                  {lateLabel(item.daysLate)}
+                </span>
+              ) : (
+                <span>due {item.dueLabel}</span>
+              )
+            ) : (
+              <span>
+                done {item.doneLabel}
+                {item.doneBy ? ` by ${item.doneBy}` : ""}
+              </span>
+            )}
+          </p>
+          {item.detail ? (
+            <p className="note text-muted mt-2 whitespace-pre-line break-words">
+              {item.detail}
+            </p>
+          ) : null}
+          {item.escalated && open ? (
+            <p className="note text-warn mt-2 break-words">
+              Escalated{item.escalatedBy ? ` by ${item.escalatedBy}` : ""}
+              {item.escalationNote ? `: ${item.escalationNote}` : ""}
+            </p>
+          ) : null}
+          {!open && (item.doneNote || item.donePhotoUrl) ? (
+            <div className="mt-2 flex items-start gap-3">
+              {item.donePhotoUrl ? (
+                <a href={item.donePhotoUrl} target="_blank" rel="noreferrer">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.donePhotoUrl}
+                    alt="Fixed"
+                    className="h-16 w-16 shrink-0 rounded object-cover"
+                  />
+                </a>
+              ) : null}
+              {item.doneNote ? (
+                <p className="note break-words">{item.doneNote}</p>
+              ) : null}
+            </div>
+          ) : null}
+          <p className="label text-muted mt-2">
+            {item.requestedBy ? `${item.requestedBy} · ` : ""}
+            {item.createdLabel}
+            {SOURCE[item.source] ? ` · ${SOURCE[item.source]}` : ""}
+            {item.bumpCount > 0 ? (
+              <span className="text-warn">
+                {" "}
+                · asked again {item.bumpCount}×
+              </span>
+            ) : null}
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-3 flex flex-wrap gap-2">
+        {open && viewer !== "staff" ? (
+          <button
+            type="button"
+            className={toggle("done")}
+            onClick={() => setPanel(panel === "done" ? null : "done")}
+          >
+            Done
+          </button>
+        ) : null}
+        {open && viewer === "admin" && !item.escalated ? (
+          <button
+            type="button"
+            className={toggle("escalate")}
+            onClick={() => setPanel(panel === "escalate" ? null : "escalate")}
+          >
+            Escalate
+          </button>
+        ) : null}
+        {open && viewer === "staff" ? (
+          <button
+            type="button"
+            className="btn-ghost min-h-11"
+            disabled={busy || bumped}
+            onClick={() =>
+              void run(bumpHandymanItem).then((ok) => ok && setBumped(true))
+            }
+          >
+            {bumped ? "Sent" : "Still waiting"}
+          </button>
+        ) : null}
+        {!open && viewer !== "handyman" ? (
+          <button
+            type="button"
+            className="btn-ghost min-h-11"
+            disabled={busy}
+            onClick={() => void run(reopenHandymanItem)}
+          >
+            Not fixed, reopen
+          </button>
+        ) : null}
+        {viewer === "admin" ? (
+          <button
+            type="button"
+            className="btn-ghost text-muted min-h-11"
+            disabled={busy}
+            onClick={() => {
+              if (window.confirm("Take this off the list?")) {
+                void run(removeHandymanItem);
+              }
+            }}
+          >
+            Remove
+          </button>
+        ) : null}
+      </div>
+
+      {panel === "done" ? (
+        <div className="mt-3 space-y-3">
+          <PhotoField
+            itemId={item.id}
+            kind="done"
+            label="Photo of it fixed"
+            path={photoPath}
+            setPath={setPhotoPath}
+            setError={setError}
+          />
+          <textarea
+            className="field resize-y"
+            rows={2}
+            maxLength={500}
+            placeholder="Note (optional)"
+            aria-label="Note"
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
+          />
+          <button
+            type="button"
+            className="btn w-full sm:w-auto"
+            disabled={busy}
+            onClick={() => {
+              const data = new FormData();
+              data.set("note", note);
+              if (photoPath) data.set("photoPath", photoPath);
+              void run(markHandymanDone, data);
+            }}
+          >
+            {busy ? "Saving…" : "Mark done"}
+          </button>
+        </div>
+      ) : null}
+
+      {panel === "escalate" ? (
+        <div className="mt-3 space-y-3">
+          <p className="note text-muted">
+            Moves it to the top of Ruben&apos;s list as urgent, due tomorrow.
+          </p>
+          <textarea
+            className="field resize-y"
+            rows={2}
+            maxLength={500}
+            placeholder="Why (optional)"
+            aria-label="Why"
+            autoFocus
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
+          />
+          <button
+            type="button"
+            className="btn w-full sm:w-auto"
+            disabled={busy}
+            onClick={() => {
+              const data = new FormData();
+              data.set("note", note);
+              data.set("by", readRememberedName() ?? "");
+              void run(escalateHandymanItem, data);
+            }}
+          >
+            {busy ? "Saving…" : "Escalate"}
+          </button>
+        </div>
+      ) : null}
+
+      {error ? (
+        <p role="alert" className="text-body text-warn mt-2">
+          {error}
+        </p>
+      ) : null}
+    </li>
+  );
+}

@@ -1,0 +1,289 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+
+import { dueFor, isPriority } from "@/lib/handyman-math";
+import {
+  endHandymanSession,
+  handymanViewer,
+  startHandymanSession,
+  type HandymanViewer,
+} from "@/lib/handyman-session";
+import { fullNameProblem } from "@/lib/name";
+import { pinMatches } from "@/lib/session";
+import { PHOTO_BUCKET, db } from "@/lib/supabase";
+import { todayPacific } from "@/lib/walkthroughs";
+
+/**
+ * HANDYMAN: the things to fix at each venue, and Ruben's list to fix them
+ * from. Staff add for their own venue. Ruben and the CH leaders see every
+ * venue. Ruben marks done. A CH leader escalates.
+ */
+
+export type ActionState = { error: string | null; ok?: boolean };
+
+const UUID =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const MAX_TITLE = 300;
+const MAX_NOTE = 500;
+const MAX_NAME = 80;
+
+function clean(value: FormDataEntryValue | null): string {
+  return String(value ?? "")
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
+function refresh() {
+  revalidatePath("/handyman");
+}
+
+type Row = { id: string; venue_id: string; done_at: string | null; active: boolean };
+
+async function loadRow(id: string): Promise<Row | null> {
+  if (!UUID.test(id)) return null;
+  const { data } = await db()
+    .from("handyman_items")
+    .select("id, venue_id, done_at, active")
+    .eq("id", id)
+    .maybeSingle();
+  const row = data as Row | null;
+  return row && row.active ? row : null;
+}
+
+function reaches(who: HandymanViewer, venueId: string): boolean {
+  return who.viewer !== "staff" || who.venueId === venueId;
+}
+
+/** Ruben's PIN. It opens HANDYMAN and nothing else. */
+export async function handymanSignIn(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const pin = clean(formData.get("pin"));
+  if (!pin) return { error: "Enter your PIN." };
+  const { data } = await db()
+    .from("handyman_pins")
+    .select("pin, label")
+    .eq("active", true);
+  const hit = ((data ?? []) as { pin: string; label: string }[]).find((r) =>
+    pinMatches(pin, r.pin),
+  );
+  if (!hit) return { error: "That PIN didn't work." };
+  await startHandymanSession(hit.label);
+  redirect("/handyman");
+}
+
+export async function handymanSignOut() {
+  await endHandymanSession();
+  redirect("/handyman/login");
+}
+
+/** Where a photo goes, minted before it is taken. */
+export async function handymanUploadTarget(
+  id: string,
+  kind: "ask" | "done",
+): Promise<{ error: string | null; path?: string; signedUrl?: string }> {
+  if (!UUID.test(id)) return { error: "Something went wrong. Try again." };
+  const who = await handymanViewer();
+  if (!who) return { error: "Sign in first." };
+  if (kind === "done" && who.viewer === "staff") {
+    return { error: "Ruben closes items out." };
+  }
+  const path = `handyman/${kind}/${id}-${Date.now()}.jpg`;
+  const { data, error } = await db()
+    .storage.from(PHOTO_BUCKET)
+    .createSignedUploadUrl(path);
+  if (error || !data) return { error: "Could not start the upload." };
+  return { error: null, path, signedUrl: data.signedUrl };
+}
+
+/** Add one: where, what, how urgent, and a photo if there is one. */
+export async function addHandymanItem(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const who = await handymanViewer();
+  if (!who) return { error: "Sign in first." };
+
+  const id = clean(formData.get("id"));
+  const venueId =
+    who.viewer === "staff" ? who.venueId : clean(formData.get("venueId"));
+  const title = String(formData.get("title") ?? "").trim();
+  const priority = clean(formData.get("priority"));
+  const photoPath = clean(formData.get("photoPath"));
+  const requestedBy =
+    who.viewer === "handyman" ? who.name : clean(formData.get("requestedBy"));
+
+  if (!UUID.test(id)) return { error: "Something went wrong. Try again." };
+  if (!UUID.test(venueId)) return { error: "Pick a venue." };
+  if (!title) return { error: "Say what needs fixing." };
+  if (title.length > MAX_TITLE) return { error: "Keep it shorter." };
+  if (!isPriority(priority)) return { error: "Pick how urgent it is." };
+  if (who.viewer !== "handyman") {
+    if (!requestedBy || requestedBy.length > MAX_NAME || fullNameProblem(requestedBy)) {
+      return { error: "Your first and last name, so Ruben knows who asked." };
+    }
+  }
+  if (photoPath && !photoPath.startsWith(`handyman/ask/${id}-`)) {
+    return { error: "That photo did not upload. Try again." };
+  }
+
+  const { data: venue } = await db()
+    .from("venues")
+    .select("id")
+    .eq("id", venueId)
+    .maybeSingle();
+  if (!venue) return { error: "That venue is not available." };
+
+  const { error } = await db()
+    .from("handyman_items")
+    .insert({
+      id,
+      venue_id: venueId,
+      title,
+      priority,
+      due: dueFor(priority, todayPacific()),
+      photo_paths: photoPath ? [photoPath] : [],
+      requested_by: requestedBy,
+      source: "app",
+    });
+  if (error) return { error: "Could not add that. Try again." };
+  refresh();
+  return { error: null, ok: true };
+}
+
+/** Ruben, or a CH leader: it's fixed. A photo of it fixed when there is one. */
+export async function markHandymanDone(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const who = await handymanViewer();
+  if (!who || who.viewer === "staff") return { error: "Ruben closes items out." };
+  const id = clean(formData.get("id"));
+  const note = String(formData.get("note") ?? "").trim();
+  const photoPath = clean(formData.get("photoPath"));
+  const row = await loadRow(id);
+  if (!row || row.done_at) return { error: "That item is not open." };
+  if (note.length > MAX_NOTE) return { error: "Keep the note shorter." };
+  if (photoPath && !photoPath.startsWith(`handyman/done/${id}-`)) {
+    return { error: "That photo did not upload. Try again." };
+  }
+  const { error } = await db()
+    .from("handyman_items")
+    .update({
+      done_at: new Date().toISOString(),
+      done_by: who.viewer === "handyman" ? who.name : "CH leader",
+      done_note: note || null,
+      done_photo_path: photoPath || null,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", id)
+    .is("done_at", null);
+  if (error) return { error: "Could not save that. Try again." };
+  refresh();
+  return { error: null, ok: true };
+}
+
+/** Not fixed after all. The venue's staff or a CH leader puts it back on the list. */
+export async function reopenHandymanItem(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const who = await handymanViewer();
+  if (!who) return { error: "Sign in first." };
+  const row = await loadRow(clean(formData.get("id")));
+  if (!row || !row.done_at) return { error: "That item is not done." };
+  if (!reaches(who, row.venue_id)) return { error: "That item is not yours." };
+  const { error } = await db()
+    .from("handyman_items")
+    .update({
+      done_at: null,
+      done_by: null,
+      done_note: null,
+      done_photo_path: null,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", row.id);
+  if (error) return { error: "Could not reopen that. Try again." };
+  refresh();
+  return { error: null, ok: true };
+}
+
+/**
+ * A CH leader's: this one jumps the line. Urgent from now, due tomorrow, at
+ * the top of Ruben's list with the note saying why.
+ */
+export async function escalateHandymanItem(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const who = await handymanViewer();
+  if (who?.viewer !== "admin") return { error: "CH leaders escalate." };
+  const row = await loadRow(clean(formData.get("id")));
+  if (!row || row.done_at) return { error: "That item is not open." };
+  const note = String(formData.get("note") ?? "").trim();
+  if (note.length > MAX_NOTE) return { error: "Keep the note shorter." };
+  const { error } = await db()
+    .from("handyman_items")
+    .update({
+      escalated_at: new Date().toISOString(),
+      escalated_by: clean(formData.get("by")) || "CH leader",
+      escalation_note: note || null,
+      priority: "urgent",
+      due: dueFor("urgent", todayPacific()),
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", row.id);
+  if (error) return { error: "Could not escalate that. Try again." };
+  refresh();
+  return { error: null, ok: true };
+}
+
+/** Staff: still waiting. Counted, so a bumped item reads as bumped. */
+export async function bumpHandymanItem(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const who = await handymanViewer();
+  if (!who || who.viewer === "handyman") return { error: "Staff bump items." };
+  const row = await loadRow(clean(formData.get("id")));
+  if (!row || row.done_at) return { error: "That item is not open." };
+  if (!reaches(who, row.venue_id)) return { error: "That item is not yours." };
+  const { data } = await db()
+    .from("handyman_items")
+    .select("bump_count")
+    .eq("id", row.id)
+    .maybeSingle();
+  const count = ((data as { bump_count: number } | null)?.bump_count ?? 0) + 1;
+  const { error } = await db()
+    .from("handyman_items")
+    .update({
+      bump_count: count,
+      bumped_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", row.id);
+  if (error) return { error: "Could not bump that. Try again." };
+  refresh();
+  return { error: null, ok: true };
+}
+
+/** A CH leader's: take one off the list (a duplicate, or not a handyman job). */
+export async function removeHandymanItem(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const who = await handymanViewer();
+  if (who?.viewer !== "admin") return { error: "CH leaders remove items." };
+  const row = await loadRow(clean(formData.get("id")));
+  if (!row) return { error: "That item is gone already." };
+  const { error } = await db()
+    .from("handyman_items")
+    .update({ active: false, updated_at: new Date().toISOString() })
+    .eq("id", row.id);
+  if (error) return { error: "Could not remove that. Try again." };
+  refresh();
+  return { error: null, ok: true };
+}

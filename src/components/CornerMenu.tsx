@@ -77,6 +77,7 @@ export async function CornerMenu() {
               isAdmin={isAdmin}
               canWalkthroughs={canWalkthroughs}
               canTasks={canEdit}
+              canHandyman
               deadlineMs={deadlineMs}
             />
           ) : null}

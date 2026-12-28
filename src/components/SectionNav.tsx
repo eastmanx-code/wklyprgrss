@@ -24,6 +24,7 @@ export function SectionNav({
   isAdmin,
   canWalkthroughs = false,
   canTasks = false,
+  canHandyman = false,
   deadlineMs,
 }: {
   isAdmin: boolean;
@@ -31,12 +32,15 @@ export function SectionNav({
   canWalkthroughs?: boolean;
   /** Manager or admin: the two who reach CH Tasks. */
   canTasks?: boolean;
+  /** Anyone signed in: everyone can add something for Ruben to fix. */
+  canHandyman?: boolean;
   deadlineMs: number;
 }) {
   const pathname = usePathname();
   const inChecklists = pathname.startsWith("/checklists");
   const inWalkthroughs = pathname.startsWith("/walkthroughs");
   const inTasks = pathname === "/tasks" || pathname.startsWith("/tasks/");
+  const inHandyman = pathname.startsWith("/handyman");
   const inWeekly = ["/venue", "/board", "/admin"].some(
     (root) => pathname === root || pathname.startsWith(`${root}/`),
   );
@@ -72,6 +76,13 @@ export function SectionNav({
       {canTasks ? (
         <Link href="/tasks" className={tab(inTasks)}>
           <T en="CH Tasks" es="Tareas CH" />
+        </Link>
+      ) : null}
+      {/* What needs fixing, and Ruben's list to fix it from. Every role can
+          add for their own venue. */}
+      {canHandyman ? (
+        <Link href="/handyman" className={tab(inHandyman)}>
+          <T en="Handyman" es="Mantenimiento" />
         </Link>
       ) : null}
 
