@@ -3,8 +3,9 @@ import "server-only";
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
 
-import { SUPABASE_SERVICE_ROLE_KEY } from "./env";
-import { getSession, venueOfSession } from "./session";
+import { ADMIN_PINS, SUPABASE_SERVICE_ROLE_KEY } from "./env";
+import { getSession, pinMatches, venueOfSession } from "./session";
+import { db } from "./supabase";
 
 /**
  * Ruben's door, kept apart from the main session on purpose.
@@ -106,4 +107,66 @@ export async function handymanViewer(): Promise<HandymanViewer | null> {
   const venueId = venueOfSession(session);
   if (venueId) return { viewer: "staff", venueId, name: null };
   return null;
+}
+
+/*
+ * BEAST PRIORITY: B's alone.
+ *
+ * A CH leader's session does not say which leader it is, and teaching it to
+ * would touch every screen that reads it. So the right rides on a cookie of
+ * its own, set only when B's PIN is the one typed at a door, and it counts
+ * only alongside a CH leader session.
+ */
+const BEAST_COOKIE = "ww_beast";
+const BEAST_TTL_MS = 12 * 60 * 60 * 1000;
+
+function beastMac(expires: number): string {
+  return crypto
+    .createHmac("sha256", signingKey())
+    .update(`beast:${expires}`)
+    .digest("base64url");
+}
+
+/** Is this B's PIN: the env master key, or the code marked can_escalate. */
+export async function isBeastPin(pin: string): Promise<boolean> {
+  if (!pin.trim()) return false;
+  const { data } = await db()
+    .from("admin_pins")
+    .select("pin")
+    .is("venue_id", null)
+    .eq("can_escalate", true);
+  const pins = [
+    ...ADMIN_PINS(),
+    ...((data ?? []) as { pin: string }[]).map((r) => r.pin),
+  ];
+  return pins.reduce((hit, p) => pinMatches(pin, p) || hit, false);
+}
+
+/** Called by a door after B's PIN opened a CH leader session. */
+export async function grantBeast() {
+  const expires = Date.now() + BEAST_TTL_MS;
+  (await cookies()).set(BEAST_COOKIE, `${expires}.${beastMac(expires)}`, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: Math.floor(BEAST_TTL_MS / 1000),
+  });
+}
+
+export async function endBeast() {
+  (await cookies()).delete(BEAST_COOKIE);
+}
+
+/** May this person set BEAST PRIORITY: B's cookie, on a CH leader session. */
+export async function mayBeast(): Promise<boolean> {
+  const session = await getSession();
+  if (session?.role !== "admin") return false;
+  const token = (await cookies()).get(BEAST_COOKIE)?.value ?? "";
+  const [raw, mac] = token.split(".");
+  const expires = Number(raw);
+  if (!mac || !Number.isFinite(expires) || Date.now() > expires) return false;
+  const want = Buffer.from(beastMac(expires));
+  const got = Buffer.from(mac);
+  return want.length === got.length && crypto.timingSafeEqual(want, got);
 }

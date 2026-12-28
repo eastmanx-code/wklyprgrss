@@ -12,7 +12,7 @@ import {
   workOrder,
   type Priority,
 } from "@/lib/handyman-math";
-import { handymanViewer } from "@/lib/handyman-session";
+import { handymanViewer, mayBeast } from "@/lib/handyman-session";
 import { dueLabel, todayPacific } from "@/lib/walkthroughs";
 
 export const dynamic = "force-dynamic";
@@ -70,6 +70,7 @@ export default async function HandymanPage({
   };
 
   const today = todayPacific();
+  const canBeast = who.viewer === "admin" && (await mayBeast());
   const [venues, { open, done, photoUrl }] = await Promise.all([
     handymanVenues(),
     loadHandyman(null),
@@ -160,6 +161,7 @@ export default async function HandymanPage({
       venues={venues}
       defaultVenueId={filters.v ?? who.venueId ?? venues[0]?.id ?? ""}
       filters={filters}
+      canBeast={canBeast}
       signOut={
         who.viewer === "handyman" ? (
           <form action={handymanSignOut}>

@@ -30,7 +30,7 @@ const KIND: Record<HandymanItem["history"][number]["kind"], string> = {
   added: "Added",
   done: "Marked done",
   reopened: "Reopened",
-  escalated: "Escalated",
+  escalated: "BEAST PRIORITY",
   bumped: "Still waiting",
   removed: "Removed",
 };
@@ -46,10 +46,13 @@ export function HandymanCard({
   item,
   viewer,
   showVenue,
+  canBeast = false,
 }: {
   item: HandymanItem;
   viewer: Viewer;
   showVenue: boolean;
+  /** B's PIN only: may set BEAST PRIORITY. */
+  canBeast?: boolean;
 }) {
   const [panel, setPanel] = useState<Panel>(null);
   const [note, setNote] = useState("");
@@ -173,7 +176,7 @@ export function HandymanCard({
           ) : null}
           {item.escalated && open ? (
             <p className="note text-warn mt-2 break-words">
-              Escalated{item.escalatedBy ? ` by ${item.escalatedBy}` : ""}
+              <span className="font-medium">BEAST PRIORITY</span>
               {item.escalationNote ? `: ${item.escalationNote}` : ""}
             </p>
           ) : null}
@@ -249,13 +252,13 @@ export function HandymanCard({
             Done
           </button>
         ) : null}
-        {open && viewer === "admin" && !item.escalated ? (
+        {open && canBeast && !item.escalated ? (
           <button
             type="button"
             className={toggle("escalate")}
             onClick={() => setPanel(panel === "escalate" ? null : "escalate")}
           >
-            Escalate
+            BEAST PRIORITY
           </button>
         ) : null}
         {open && viewer === "staff" ? (
@@ -348,7 +351,7 @@ export function HandymanCard({
       {panel === "escalate" ? (
         <div className="mt-3 space-y-3">
           <p className="note text-muted">
-            Moves it to the top of Ruben&apos;s list as urgent, due tomorrow.
+            Puts it in BEAST PRIORITY at the top of Ruben&apos;s list, urgent, due tomorrow.
           </p>
           <textarea
             className="field resize-y"
@@ -371,7 +374,7 @@ export function HandymanCard({
               void run(escalateHandymanItem, data);
             }}
           >
-            {busy ? "Saving…" : "Escalate"}
+            {busy ? "Saving…" : "Make it BEAST PRIORITY"}
           </button>
         </div>
       ) : null}

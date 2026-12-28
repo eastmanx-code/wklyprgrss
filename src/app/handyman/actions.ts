@@ -5,8 +5,12 @@ import { redirect } from "next/navigation";
 
 import { dueFor, isPriority } from "@/lib/handyman-math";
 import {
+  endBeast,
   endHandymanSession,
+  grantBeast,
   handymanViewer,
+  isBeastPin,
+  mayBeast,
   startHandymanSession,
   type HandymanViewer,
 } from "@/lib/handyman-session";
@@ -117,8 +121,12 @@ export async function handymanSignIn(
   }
   const holder = await pinHolder(pin);
   if (!holder) return { error: "That PIN didn't work." };
+  await endBeast();
   if (holder.kind === "manager") await startManagerSession(holder.venueId);
-  else await startAdminSession(holder.house);
+  else {
+    await startAdminSession(holder.house);
+    if (await isBeastPin(pin)) await grantBeast();
+  }
   redirect("/handyman");
 }
 
@@ -261,15 +269,17 @@ export async function reopenHandymanItem(
 }
 
 /**
- * A CH leader's: this one jumps the line. Urgent from now, due tomorrow, at
- * the top of Ruben's list with the note saying why.
+ * BEAST PRIORITY, B's alone: this one jumps the line. Urgent from now, due
+ * tomorrow, at the top of Ruben's list with the note saying why.
  */
 export async function escalateHandymanItem(
   _prev: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
   const who = await handymanViewer();
-  if (who?.viewer !== "admin") return { error: "CH leaders escalate." };
+  if (who?.viewer !== "admin" || !(await mayBeast())) {
+    return { error: "Only B sets BEAST PRIORITY." };
+  }
   const row = await loadRow(clean(formData.get("id")));
   if (!row || row.done_at) return { error: "That item is not open." };
   const note = String(formData.get("note") ?? "").trim();
@@ -285,7 +295,7 @@ export async function escalateHandymanItem(
       updated_at: new Date().toISOString(),
     })
     .eq("id", row.id);
-  if (error) return { error: "Could not escalate that. Try again." };
+  if (error) return { error: "Could not save that. Try again." };
   await logEvent(row.id, "escalated", actorOf(who, clean(formData.get("by"))), note || null);
   refresh();
   return { error: null, ok: true };

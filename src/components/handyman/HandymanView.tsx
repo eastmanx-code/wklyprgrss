@@ -1,10 +1,9 @@
 import Link from "@/components/Link";
 
-import { Card } from "@/components/Card";
 import { BackLink } from "@/components/ui";
 import { PRIORITIES, PRIORITY_LABEL, type Priority, type VenueTally } from "@/lib/handyman-math";
 
-import { HandymanAdd } from "./HandymanAdd";
+import { HandymanAddPanel } from "./HandymanAddPanel";
 import { HandymanCard } from "./HandymanCard";
 import type { HandymanItem, VenueOption, Viewer } from "./types";
 
@@ -44,6 +43,7 @@ export function HandymanView({
   defaultVenueId,
   filters,
   signOut,
+  canBeast = false,
 }: {
   viewer: Viewer;
   scopeLabel: string;
@@ -59,6 +59,8 @@ export function HandymanView({
   defaultVenueId: string;
   filters: Filters;
   signOut?: React.ReactNode;
+  /** B's PIN only. */
+  canBeast?: boolean;
 }) {
   const everyVenue = true;
   const filtered = Boolean(filters.v || filters.p || filters.late);
@@ -88,19 +90,22 @@ export function HandymanView({
             <span className="text-warn"> · {overdueCount} overdue</span>
           ) : null}
         </h1>
+
         <p className="note text-muted mt-3 leading-relaxed">
           {viewer === "handyman"
             ? "Work from the top. Tap a photo to see it big. Mark each one done, with a photo of it fixed when you can."
             : viewer === "staff"
               ? "Anything that needs fixing goes on this list. Ruben works it from the top. Mark one done when it's fixed."
-              : "Every location. Escalate to put one at the top of Ruben's list."}
+              : canBeast
+                ? "Every location. BEAST PRIORITY puts one at the top of Ruben's list."
+                : "Every location. Ruben works it from the top. Mark one done when it's fixed."}
         </p>
       </header>
 
       {escalated.length > 0 ? (
-        <section className="mb-8">
+        <section id="beast" className="mb-8">
           <h2 className="card-title text-warn mb-3">
-            Escalated · {escalated.length}
+            BEAST PRIORITY · {escalated.length}
           </h2>
           <ul className="space-y-3">
             {escalated.map((item) => (
@@ -109,33 +114,19 @@ export function HandymanView({
                 item={item}
                 viewer={viewer}
                 showVenue={everyVenue}
+                canBeast={canBeast}
               />
             ))}
           </ul>
         </section>
       ) : null}
 
-      {viewer === "staff" ? (
-        <Card className="mb-8" title="Add something to fix" compact>
-          <HandymanAdd
-            viewer={viewer}
-            venues={venues}
-            defaultVenueId={defaultVenueId}
-          />
-        </Card>
-      ) : (
-        <details className="panel mb-8">
-          <summary className="card-title cursor-pointer">
-            + Add something to fix
-          </summary>
-          <hr className="border-divider my-4 border-0 border-t" />
-          <HandymanAdd
-            viewer={viewer}
-            venues={venues}
-            defaultVenueId={defaultVenueId}
-          />
-        </details>
-      )}
+      <HandymanAddPanel
+        viewer={viewer}
+        venues={venues}
+        defaultVenueId={defaultVenueId}
+        startOpen={viewer === "staff"}
+      />
 
       {tallies.length > 0 ? (
         <section className="mb-6">
@@ -221,6 +212,7 @@ export function HandymanView({
                 item={item}
                 viewer={viewer}
                 showVenue={everyVenue}
+                canBeast={canBeast}
               />
             ))}
           </ul>
@@ -239,6 +231,7 @@ export function HandymanView({
                 item={item}
                 viewer={viewer}
                 showVenue={everyVenue}
+                canBeast={canBeast}
               />
             ))}
           </ul>

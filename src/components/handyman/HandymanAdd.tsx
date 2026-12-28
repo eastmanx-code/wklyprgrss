@@ -14,7 +14,7 @@ import { PhotoField } from "./PhotoField";
 import type { VenueOption, Viewer } from "./types";
 
 const WHEN: Record<Priority, string> = {
-  urgent: "fix by tomorrow",
+  urgent: "by tomorrow",
   high: "within 3 days",
   normal: "within a week",
   low: "within 2 weeks",
