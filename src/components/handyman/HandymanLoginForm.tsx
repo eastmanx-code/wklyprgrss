@@ -2,6 +2,8 @@
 
 import { useActionState } from "react";
 
+import Link from "@/components/Link";
+
 import { handymanSignIn, type ActionState } from "@/app/handyman/actions";
 
 const initial: ActionState = { error: null };
@@ -33,6 +35,15 @@ export function HandymanLoginForm() {
       <button type="submit" className="btn mt-2 w-full" disabled={pending}>
         {pending ? "Checking…" : "Sign in"}
       </button>
+      <p className="label text-center leading-relaxed">
+        Ruben&apos;s PIN, or any manager or CH PIN.
+        <br />
+        Crew:{" "}
+        <Link href="/" className="underline hover:text-ink">
+          sign in with your venue PIN
+        </Link>
+        , then open Handyman.
+      </p>
     </form>
   );
 }

@@ -10,15 +10,20 @@ import {
   startHandymanSession,
   type HandymanViewer,
 } from "@/lib/handyman-session";
+import { pinHolder } from "@/lib/admin-pin";
 import { fullNameProblem } from "@/lib/name";
-import { pinMatches } from "@/lib/session";
+import {
+  pinMatches,
+  startAdminSession,
+  startManagerSession,
+} from "@/lib/session";
 import { PHOTO_BUCKET, db } from "@/lib/supabase";
 import { todayPacific } from "@/lib/walkthroughs";
 
 /**
  * HANDYMAN: the things to fix at each venue, and Ruben's list to fix them
- * from. Staff add for their own venue. Ruben and the CH leaders see every
- * venue. Ruben marks done. A CH leader escalates.
+ * from. Everyone signed in sees every venue, adds, and marks done, the same as
+ * Ruben. A CH leader also escalates and removes.
  */
 
 export type ActionState = { error: string | null; ok?: boolean };
@@ -52,11 +57,18 @@ async function loadRow(id: string): Promise<Row | null> {
   return row && row.active ? row : null;
 }
 
-function reaches(who: HandymanViewer, venueId: string): boolean {
-  return who.viewer !== "staff" || who.venueId === venueId;
+/** Who did it: Ruben by his PIN, anyone else by the full name they give. */
+function doerName(who: HandymanViewer, given: string): string | null {
+  if (who.viewer === "handyman") return who.name;
+  if (!given || given.length > MAX_NAME || fullNameProblem(given)) return null;
+  return given;
 }
 
-/** Ruben's PIN. It opens HANDYMAN and nothing else. */
+/**
+ * The HANDYMAN door. Ruben's PIN opens HANDYMAN and nothing else. A CH
+ * leader's or a venue manager's PIN works here too, opens their usual
+ * session, and lands back on HANDYMAN.
+ */
 export async function handymanSignIn(
   _prev: ActionState,
   formData: FormData,
@@ -70,8 +82,14 @@ export async function handymanSignIn(
   const hit = ((data ?? []) as { pin: string; label: string }[]).find((r) =>
     pinMatches(pin, r.pin),
   );
-  if (!hit) return { error: "That PIN didn't work." };
-  await startHandymanSession(hit.label);
+  if (hit) {
+    await startHandymanSession(hit.label);
+    redirect("/handyman");
+  }
+  const holder = await pinHolder(pin);
+  if (!holder) return { error: "That PIN didn't work." };
+  if (holder.kind === "manager") await startManagerSession(holder.venueId);
+  else await startAdminSession(holder.house);
   redirect("/handyman");
 }
 
@@ -88,9 +106,6 @@ export async function handymanUploadTarget(
   if (!UUID.test(id)) return { error: "Something went wrong. Try again." };
   const who = await handymanViewer();
   if (!who) return { error: "Sign in first." };
-  if (kind === "done" && who.viewer === "staff") {
-    return { error: "Ruben closes items out." };
-  }
   const path = `handyman/${kind}/${id}-${Date.now()}.jpg`;
   const { data, error } = await db()
     .storage.from(PHOTO_BUCKET)
@@ -108,23 +123,19 @@ export async function addHandymanItem(
   if (!who) return { error: "Sign in first." };
 
   const id = clean(formData.get("id"));
-  const venueId =
-    who.viewer === "staff" ? who.venueId : clean(formData.get("venueId"));
+  const venueId = clean(formData.get("venueId"));
   const title = String(formData.get("title") ?? "").trim();
   const priority = clean(formData.get("priority"));
   const photoPath = clean(formData.get("photoPath"));
-  const requestedBy =
-    who.viewer === "handyman" ? who.name : clean(formData.get("requestedBy"));
+  const requestedBy = doerName(who, clean(formData.get("requestedBy")));
 
   if (!UUID.test(id)) return { error: "Something went wrong. Try again." };
   if (!UUID.test(venueId)) return { error: "Pick a venue." };
   if (!title) return { error: "Say what needs fixing." };
   if (title.length > MAX_TITLE) return { error: "Keep it shorter." };
   if (!isPriority(priority)) return { error: "Pick how urgent it is." };
-  if (who.viewer !== "handyman") {
-    if (!requestedBy || requestedBy.length > MAX_NAME || fullNameProblem(requestedBy)) {
-      return { error: "Your first and last name, so Ruben knows who asked." };
-    }
+  if (!requestedBy) {
+    return { error: "Your first and last name, so Ruben knows who asked." };
   }
   if (photoPath && !photoPath.startsWith(`handyman/ask/${id}-`)) {
     return { error: "That photo did not upload. Try again." };
@@ -154,13 +165,15 @@ export async function addHandymanItem(
   return { error: null, ok: true };
 }
 
-/** Ruben, or a CH leader: it's fixed. A photo of it fixed when there is one. */
+/** Anyone: it's fixed. A photo of it fixed when there is one. */
 export async function markHandymanDone(
   _prev: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
   const who = await handymanViewer();
-  if (!who || who.viewer === "staff") return { error: "Ruben closes items out." };
+  if (!who) return { error: "Sign in first." };
+  const doneBy = doerName(who, clean(formData.get("doneBy")));
+  if (!doneBy) return { error: "Your first and last name, so we know who fixed it." };
   const id = clean(formData.get("id"));
   const note = String(formData.get("note") ?? "").trim();
   const photoPath = clean(formData.get("photoPath"));
@@ -174,7 +187,7 @@ export async function markHandymanDone(
     .from("handyman_items")
     .update({
       done_at: new Date().toISOString(),
-      done_by: who.viewer === "handyman" ? who.name : "CH leader",
+      done_by: doneBy,
       done_note: note || null,
       done_photo_path: photoPath || null,
       updated_at: new Date().toISOString(),
@@ -186,7 +199,7 @@ export async function markHandymanDone(
   return { error: null, ok: true };
 }
 
-/** Not fixed after all. The venue's staff or a CH leader puts it back on the list. */
+/** Not fixed after all. Anyone puts it back on the list. */
 export async function reopenHandymanItem(
   _prev: ActionState,
   formData: FormData,
@@ -195,7 +208,6 @@ export async function reopenHandymanItem(
   if (!who) return { error: "Sign in first." };
   const row = await loadRow(clean(formData.get("id")));
   if (!row || !row.done_at) return { error: "That item is not done." };
-  if (!reaches(who, row.venue_id)) return { error: "That item is not yours." };
   const { error } = await db()
     .from("handyman_items")
     .update({
@@ -250,7 +262,6 @@ export async function bumpHandymanItem(
   if (!who || who.viewer === "handyman") return { error: "Staff bump items." };
   const row = await loadRow(clean(formData.get("id")));
   if (!row || row.done_at) return { error: "That item is not open." };
-  if (!reaches(who, row.venue_id)) return { error: "That item is not yours." };
   const { data } = await db()
     .from("handyman_items")
     .select("bump_count")

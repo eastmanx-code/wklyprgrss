@@ -39,8 +39,8 @@ function shortDate(iso: string, thisYear: string): string {
 
 /**
  * HANDYMAN: what needs fixing at each venue, and Ruben's list to fix it from.
- * Ruben signs in with his own PIN and sees every venue. A CH leader sees every
- * venue and escalates. A venue's crew and managers see and add for their own.
+ * Everyone signed in sees every venue and can add and mark done, the same as
+ * Ruben on his own PIN. A CH leader also escalates and removes.
  */
 export default async function HandymanPage({
   searchParams,
@@ -52,7 +52,7 @@ export default async function HandymanPage({
 
   const raw = await searchParams;
   const filters: Filters = {
-    v: who.viewer !== "staff" && raw.v && UUID.test(raw.v) ? raw.v : undefined,
+    v: raw.v && UUID.test(raw.v) ? raw.v : undefined,
     p: isPriority(raw.p) ? raw.p : undefined,
     late: raw.late === "1",
   };
@@ -60,7 +60,7 @@ export default async function HandymanPage({
   const today = todayPacific();
   const [venues, { open, done, photoUrl }] = await Promise.all([
     handymanVenues(),
-    loadHandyman(who.venueId),
+    loadHandyman(null),
   ]);
   const codeOf = new Map(venues.map((v) => [v.id, v.code]));
   const thisYear = today.slice(0, 4);
@@ -120,12 +120,9 @@ export default async function HandymanPage({
       (!filters.late || i.daysLate > 0),
   );
 
-  const scopeLabel =
-    who.viewer === "staff"
-      ? (codeOf.get(who.venueId) ?? "")
-      : filters.v
-        ? (codeOf.get(filters.v) ?? "every location")
-        : "every location";
+  const scopeLabel = filters.v
+    ? (codeOf.get(filters.v) ?? "every location")
+    : "every location";
 
   return (
     <HandymanView
@@ -142,7 +139,7 @@ export default async function HandymanPage({
       priorityCounts={priorityCounts}
       overdueInScope={overdueInScope}
       venues={venues}
-      defaultVenueId={who.venueId ?? filters.v ?? venues[0]?.id ?? ""}
+      defaultVenueId={filters.v ?? who.venueId ?? venues[0]?.id ?? ""}
       filters={filters}
       signOut={
         who.viewer === "handyman" ? (

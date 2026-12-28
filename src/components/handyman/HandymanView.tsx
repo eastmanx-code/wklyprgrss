@@ -60,7 +60,7 @@ export function HandymanView({
   filters: Filters;
   signOut?: React.ReactNode;
 }) {
-  const everyVenue = viewer !== "staff";
+  const everyVenue = true;
   const filtered = Boolean(filters.v || filters.p || filters.late);
   const chip = (on: boolean) =>
     `inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-body ring-1 ring-inset whitespace-nowrap ${
@@ -92,7 +92,7 @@ export function HandymanView({
           {viewer === "handyman"
             ? "Work from the top. Tap a photo to see it big. Mark each one done, with a photo of it fixed when you can."
             : viewer === "staff"
-              ? "Anything that needs fixing here goes on this list. Ruben works it from the top."
+              ? "Anything that needs fixing goes on this list. Ruben works it from the top. Mark one done when it's fixed."
               : "Every location. Escalate to put one at the top of Ruben's list."}
         </p>
       </header>
@@ -137,7 +137,7 @@ export function HandymanView({
         </details>
       )}
 
-      {everyVenue && tallies.length > 0 ? (
+      {tallies.length > 0 ? (
         <section className="mb-6">
           <p className="label mb-2">By location · most overdue first</p>
           <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useId, useState } from "react";
 
 import {
   bumpHandymanItem,
@@ -10,7 +10,11 @@ import {
   reopenHandymanItem,
   type ActionState,
 } from "@/app/handyman/actions";
-import { readRememberedName } from "@/components/tasks/SignedAs";
+import {
+  readRememberedName,
+  rememberName,
+  SignedAs,
+} from "@/components/tasks/SignedAs";
 import { PRIORITY_LABEL, lateLabel } from "@/lib/handyman-math";
 
 import { PhotoField } from "./PhotoField";
@@ -26,9 +30,8 @@ type Panel = null | "done" | "escalate";
 
 /**
  * One thing to fix. The photo is the first thing on the left and opens full
- * size. Under the words, only the buttons this person can use: Ruben marks it
- * done, a CH leader escalates or removes it, the venue says it is still
- * waiting or puts a done one back.
+ * size. Anyone marks it done or puts a done one back; staff can say it is
+ * still waiting; a CH leader escalates or removes it.
  */
 export function HandymanCard({
   item,
@@ -45,6 +48,19 @@ export function HandymanCard({
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [bumped, setBumped] = useState(false);
+  const [name, setName] = useState("");
+  const [remembered, setRemembered] = useState<string | null>(null);
+  const nameId = useId();
+
+  useEffect(() => {
+    if (panel !== "done") return;
+    const n = readRememberedName();
+    if (n) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setName(n);
+      setRemembered(n);
+    }
+  }, [panel]);
 
   async function run(
     action: (prev: ActionState, data: FormData) => Promise<ActionState>,
@@ -183,7 +199,7 @@ export function HandymanCard({
       </div>
 
       <div className="mt-3 flex flex-wrap gap-2">
-        {open && viewer !== "staff" ? (
+        {open ? (
           <button
             type="button"
             className={toggle("done")}
@@ -213,7 +229,7 @@ export function HandymanCard({
             {bumped ? "Sent" : "Still waiting"}
           </button>
         ) : null}
-        {!open && viewer !== "handyman" ? (
+        {!open ? (
           <button
             type="button"
             className="btn-ghost min-h-11"
@@ -258,6 +274,17 @@ export function HandymanCard({
             value={note}
             onChange={(e) => setNote(e.target.value)}
           />
+          {viewer !== "handyman" ? (
+            <SignedAs
+              key={remembered ?? ""}
+              id={nameId}
+              verb="Marking done"
+              label="Your name"
+              name={name}
+              setName={setName}
+              remembered={remembered}
+            />
+          ) : null}
           <button
             type="button"
             className="btn w-full sm:w-auto"
@@ -265,8 +292,11 @@ export function HandymanCard({
             onClick={() => {
               const data = new FormData();
               data.set("note", note);
+              data.set("doneBy", name);
               if (photoPath) data.set("photoPath", photoPath);
-              void run(markHandymanDone, data);
+              void run(markHandymanDone, data).then((ok) => {
+                if (ok && viewer !== "handyman") rememberName(name);
+              });
             }}
           >
             {busy ? "Saving…" : "Mark done"}

@@ -25,8 +25,8 @@ function newId(): string {
 }
 
 /**
- * Add one thing to fix. What it is, how urgent, a photo if there is one.
- * Staff add for their own venue; Ruben and a CH leader pick the venue.
+ * Add one thing to fix: where, what, how urgent, a photo if there is one.
+ * Staff start on their own venue and can pick another.
  */
 export function HandymanAdd({
   viewer,
@@ -92,7 +92,7 @@ export function HandymanAdd({
 
   return (
     <div className="space-y-4">
-      {viewer !== "staff" ? (
+      {venues.length > 1 ? (
         <div className="space-y-2">
           <label className="label" htmlFor={venueFieldId}>
             Where
