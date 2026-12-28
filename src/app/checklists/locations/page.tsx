@@ -106,7 +106,9 @@ export default async function LocationsPage() {
   // shape read without opening the store.
   const rows = enrolled
     .map((v) => {
-      const pct = pctByCode.has(v.code) ? (pctByCode.get(v.code) ?? null) : null;
+      const pct = pctByCode.has(v.code)
+        ? (pctByCode.get(v.code) ?? null)
+        : null;
       const last = scoreOf.get(v.code);
       return {
         code: v.code,
@@ -190,100 +192,110 @@ export default async function LocationsPage() {
           </p>
         ) : null}
 
-      {rows.length > 0 ? (
-        <ul className="divide-divider divide-y">
-          {rows.map((s) => {
-            const state = standingOf(s.pct);
-            const dot =
-              state === "behind"
-                ? "bg-warn"
-                : state === "watch"
-                  ? "bg-warn/50"
-                  : state === "ontrack"
-                    ? "bg-ink/50"
-                    : "ring-muted/40 ring-1 ring-inset";
-            const barFill =
-              state === "behind"
-                ? "bg-warn"
-                : state === "watch"
-                  ? "bg-warn/50"
-                  : "bg-ink/50";
-            const word = {
-              ontrack: <T en="on track" es="al día" />,
-              watch: <T en="watch" es="ojo" />,
-              behind: <T en="behind" es="atrasada" />,
-              none: reportFailed ? (
-                <T en="catching up" es="actualizando" />
-              ) : (
-                <T en="not started" es="sin empezar" />
-              ),
-            }[state];
-            return (
-              <li key={s.code} className="first:pt-0 last:pb-0">
-                <Link
-                  href={`/checklists/enter/${s.id}`}
-                  className="hover:bg-hover -mx-2 block rounded-[4px] px-2 py-3"
-                >
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5">
-                    {/* Who. */}
-                    <span className="flex w-20 shrink-0 items-center gap-2.5">
-                      <span
-                        className={`size-2 shrink-0 rounded-full ${dot}`}
-                        aria-hidden
-                      />
-                      <span className="text-title tracking-[0.08em]">
-                        {s.code}
-                      </span>
-                    </span>
+        {rows.length > 0 ? (
+          <>
+            {/* What the two numbers on each row are. They sat side by side with
+            no names, a percent and a fraction, and read as one thing. */}
+            <p className="label text-muted mb-1 text-right">
+              <T
+                en="% = lists done, last 30 nights · last night = lists signed of lists owed"
+                es="% = listas hechas, últimas 30 noches · anoche = listas firmadas de las que tocaban"
+              />
+            </p>
+            <ul className="divide-divider divide-y">
+              {rows.map((s) => {
+                const state = standingOf(s.pct);
+                const dot =
+                  state === "behind"
+                    ? "bg-warn"
+                    : state === "watch"
+                      ? "bg-warn/50"
+                      : state === "ontrack"
+                        ? "bg-ink/50"
+                        : "ring-muted/40 ring-1 ring-inset";
+                const barFill =
+                  state === "behind"
+                    ? "bg-warn"
+                    : state === "watch"
+                      ? "bg-warn/50"
+                      : "bg-ink/50";
+                const word = {
+                  ontrack: <T en="on track" es="al día" />,
+                  watch: <T en="watch" es="ojo" />,
+                  behind: <T en="behind" es="atrasada" />,
+                  none: reportFailed ? (
+                    <T en="catching up" es="actualizando" />
+                  ) : (
+                    <T en="not started" es="sin empezar" />
+                  ),
+                }[state];
+                return (
+                  <li key={s.code} className="first:pt-0 last:pb-0">
+                    <Link
+                      href={`/checklists/enter/${s.id}`}
+                      className="hover:bg-hover -mx-2 block rounded-[4px] px-2 py-3"
+                    >
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5">
+                        {/* Who. */}
+                        <span className="flex w-20 shrink-0 items-center gap-2.5">
+                          <span
+                            className={`size-2 shrink-0 rounded-full ${dot}`}
+                            aria-hidden
+                          />
+                          <span className="text-title tracking-[0.08em]">
+                            {s.code}
+                          </span>
+                        </span>
 
-                    {/* The bar: how much got done, coloured by how worried to
+                        {/* The bar: how much got done, coloured by how worried to
                         be. Aligned across rows so the column reads as a ranking
                         on its own. */}
-                    <span
-                      className="bg-inset h-2 w-28 shrink-0 overflow-hidden rounded-[2px]"
-                      aria-hidden
-                    >
-                      <span
-                        className={`block h-full rounded-[2px] ${barFill}`}
-                        style={{ width: `${s.pct ?? 0}%` }}
-                      />
-                    </span>
+                        <span
+                          className="bg-inset h-2 w-28 shrink-0 overflow-hidden rounded-[2px]"
+                          aria-hidden
+                        >
+                          <span
+                            className={`block h-full rounded-[2px] ${barFill}`}
+                            style={{ width: `${s.pct ?? 0}%` }}
+                          />
+                        </span>
 
-                    {/* The same thing said in a word and a number. */}
-                    <span className="ml-auto flex shrink-0 items-center gap-x-5 tabular-nums">
-                      <span
-                        className={`label ${state === "behind" ? "text-warn" : state === "none" ? "text-muted" : "text-ink"}`}
-                      >
-                        {word}
-                      </span>
-                      <span
-                        className={`text-title w-12 text-right ${state === "behind" ? "text-warn" : state === "none" ? "text-muted" : "text-ink"}`}
-                      >
-                        {s.pct === null ? "—" : `${s.pct}%`}
-                      </span>
-                      <span className="label w-20 text-right">
-                        <span className="text-muted">
-                          <T en="last " es="anoche " />
+                        {/* The same thing said in a word and a number. */}
+                        <span className="ml-auto flex shrink-0 items-center gap-x-5 tabular-nums">
+                          <span
+                            className={`label ${state === "behind" ? "text-warn" : state === "none" ? "text-muted" : "text-ink"}`}
+                          >
+                            {word}
+                          </span>
+                          <span
+                            className={`text-title w-12 text-right ${state === "behind" ? "text-warn" : state === "none" ? "text-muted" : "text-ink"}`}
+                          >
+                            {s.pct === null ? "—" : `${s.pct}%`}
+                          </span>
+                          <span className="label w-28 text-right">
+                            <span className="text-muted">
+                              <T en="last night " es="anoche " />
+                            </span>
+                            <span className="text-ink">
+                              {s.last ? `${s.last.done}/${s.last.total}` : "—"}
+                            </span>
+                          </span>
                         </span>
-                        <span className="text-ink">
-                          {s.last ? `${s.last.done}/${s.last.total}` : "—"}
-                        </span>
-                      </span>
-                    </span>
-                  </div>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      ) : (
-        <p className="note text-muted mt-3 leading-relaxed">
-          <T
-            en="No stores on the checklists yet. Add one below to start its report."
-            es="Todavía no hay tiendas en las listas. Agrega una abajo para empezar su informe."
-          />
-        </p>
-      )}
+                      </div>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </>
+        ) : (
+          <p className="note text-muted mt-3 leading-relaxed">
+            <T
+              en="No stores on the checklists yet. Add one below to start its report."
+              es="Todavía no hay tiendas en las listas. Agrega una abajo para empezar su informe."
+            />
+          </p>
+        )}
       </section>
 
       {/* Closed, one small button. Open, the line becomes the heading with its

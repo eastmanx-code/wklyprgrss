@@ -162,12 +162,15 @@ export function CommitmentTile(props: TileData) {
         {heroBlock}
 
         <div className="min-w-0 flex-1">
-          <div className="flex items-start justify-between gap-2">
-            <p className="line-clamp-3 text-[13px] text-ink leading-snug break-words">
-              {commitment}
-            </p>
-            <StatusPill status={status} />
-          </div>
+          {/* The pill on its own line above, so the task gets the full width
+              of the tile. Beside it, in a two-column grid on a phone, the line
+              was squeezed to a few words a row. */}
+          <StatusPill status={status} />
+          {/* The whole line, not three lines of it: the task is the one thing
+              the tile is for, and a clipped one had to be tapped to read. */}
+          <p className="mt-1.5 text-[13px] text-ink leading-snug break-words">
+            {commitment}
+          </p>
           <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
             <span className="label text-[11px]">seen {fmtDate(observed)}</span>
             {status !== "goal" && status !== "covered" ? (

@@ -1,5 +1,10 @@
 import { T } from "@/components/Lang";
-import { CloseGuide, LeaderGuide } from "@/components/HowToUse";
+import {
+  CloseGuide,
+  LeaderGuide,
+  TasksGuide,
+  WalkthroughGuide,
+} from "@/components/HowToUse";
 import { BackLink } from "@/components/ui";
 import { APP_NAME } from "@/lib/app";
 import { getSession } from "@/lib/session";
@@ -58,6 +63,24 @@ export default async function HelpPage({
     </section>
   );
 
+  const walkthroughs = (
+    <section id="walkthroughs">
+      <h2 className="label mb-3">
+        <T en="Walkthroughs" es="Recorridos" />
+      </h2>
+      <WalkthroughGuide />
+    </section>
+  );
+
+  const tasks = (
+    <section id="tasks">
+      <h2 className="label mb-3">
+        <T en="CH Tasks" es="Tareas CH" />
+      </h2>
+      <TasksGuide />
+    </section>
+  );
+
   return (
     <main className="rise mx-auto max-w-2xl">
       {/* Named for where it goes. Both roles land on the same door now, so
@@ -85,6 +108,8 @@ export default async function HelpPage({
             {close}
           </>
         )}
+        {walkthroughs}
+        {tasks}
       </div>
     </main>
   );

@@ -32,6 +32,7 @@ type Row = {
   phase_label: string | null;
   /** Set where this position runs one list per room rather than per phase. */
   room: string | null;
+  menu_group: string | null;
 };
 
 /**
@@ -44,13 +45,17 @@ type Row = {
  */
 export default async function PositionPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ house: string; role: string }>;
+  /** `in`: the menu group the chip was tapped in, "_" for the ungrouped one. */
+  searchParams: Promise<{ in?: string }>;
 }) {
   const session = await getSession();
   if (!session) redirect("/");
 
   const { house: houseParam, role: roleParam } = await params;
+  const { in: groupParam } = await searchParams;
   const house = houseParam.toUpperCase() === "HOH" ? "HOH" : "FOH";
 
   const venue = await closeVenueId(session);
@@ -58,15 +63,25 @@ export default async function PositionPage({
 
   const { data } = await db()
     .from("close_checklists")
-    .select("id, house, role, role_es, phase, phase_label, room")
+    .select("id, house, role, role_es, phase, phase_label, room, menu_group")
     .eq("venue_id", venue)
     .eq("house", house)
     .eq("active", true);
 
   // Matched on the slug rather than the raw text, so a role written two ways
   // reaches one page instead of splitting into two half-empty ones.
+  // And, when the chip came from one room's block on the screen before, only
+  // that room's lists. A position that runs in two rooms (a bartender at the
+  // main bar and the mezzanine) is two chips there, and both used to open
+  // this page with every room on it, so the two buttons looked like one.
+  const groupOf = (row: Row) =>
+    row.menu_group?.trim() || row.room?.trim() || null;
+  const wantGroup =
+    groupParam === undefined ? undefined : groupParam === "_" ? null : groupParam;
   const lists = ((data ?? []) as Row[]).filter(
-    (row) => roleSlug(row.role) === roleParam.toLowerCase(),
+    (row) =>
+      roleSlug(row.role) === roleParam.toLowerCase() &&
+      (wantGroup === undefined || groupOf(row) === wantGroup),
   );
   if (lists.length === 0) notFound();
 
@@ -196,6 +211,7 @@ export default async function PositionPage({
         <h1 className="mt-2 text-metric font-medium">
           <T en={role} es={roleEs ?? role} />
         </h1>
+        {wantGroup ? <p className="label mt-2">{wantGroup}</p> : null}
       </header>
 
       <ul className="mb-5 space-y-2">

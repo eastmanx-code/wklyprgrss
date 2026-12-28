@@ -11,7 +11,7 @@ import { useT } from "@/components/Lang";
  * keeps the deadline in front of people wherever they are in the app.
  */
 function format(ms: number): string {
-  if (ms <= 0) return "Past due";
+  if (ms <= 0) return "passed";
   const minutes = Math.floor(ms / 60_000);
   const days = Math.floor(minutes / 1440);
   const hours = Math.floor((minutes % 1440) / 60);

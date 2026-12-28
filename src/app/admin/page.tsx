@@ -95,13 +95,13 @@ export default async function AdminDashboardPage() {
             perfectly happy on their own row. */}
         <div className="flex flex-wrap gap-2">
           <Link href="/admin/report" className="btn-ghost">
-            Report
+            Walkthrough report
           </Link>
           <Link href="/tasks" className="btn-ghost">
             CH Tasks
           </Link>
           <Link href="/admin/codes" className="btn-ghost">
-            Codes
+            PINs
           </Link>
         </div>
       </header>

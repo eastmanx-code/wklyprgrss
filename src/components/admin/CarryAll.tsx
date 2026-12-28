@@ -49,7 +49,7 @@ export function CarryAll({
     <details className="group col-span-12 mb-2">
       <summary className="label text-muted hover:text-ink inline-flex cursor-pointer list-none items-center gap-2">
         <span className="group-open:hidden">+ </span>
-        Grader out this week? Carry a house
+        Grader away this week? Hold their boards instead of failing them
       </summary>
       <section className="panel border-warn/30 mt-3">
         <p className="card-title">Carry the week · {weekLabel}</p>
