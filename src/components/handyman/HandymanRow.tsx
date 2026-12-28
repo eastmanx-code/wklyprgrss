@@ -263,17 +263,11 @@ export function HandymanRow({
           className="min-h-12 min-w-0 flex-1 py-1 text-left"
         >
           <Line code={item.venueCode} title={item.title} done={!open} />
-          {/* Every job carries its date on the line: due, or how late, or
-              when it was done. */}
+          {/* Every job carries its date on the line: the day it was first
+              listed, or when it was done. The due date is behind the tap. */}
           <span className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5">
             {open ? (
-              item.daysLate > 0 ? (
-                <Flag warn>
-                  Due {item.dueLabel} · {lateLabel(item.daysLate)}
-                </Flag>
-              ) : (
-                <Flag>Due {item.dueLabel}</Flag>
-              )
+              <Flag>Listed {item.firstFlaggedLabel ?? item.createdLabel}</Flag>
             ) : (
               <Flag>
                 Done {item.doneLabel}
