@@ -322,11 +322,8 @@ export async function markHandymanDone(
   if (photoPath && !photoPath.startsWith(`handyman/done/${id}-`)) {
     return { error: "That photo did not upload. Try again." };
   }
-  // A walkthrough job closes the walkthrough item too, and a walkthrough
-  // sign-off always stands on a photo. So does this one.
-  if (row.source === "walk" && row.source_ref && !photoPath) {
-    return { error: "A walkthrough job needs a photo of it fixed." };
-  }
+  // Every Done stands on a photo of the job fixed (B, Dec 28).
+  if (!photoPath) return { error: "Add a photo of it fixed first." };
   const { error } = await db()
     .from("handyman_items")
     .update({
@@ -536,7 +533,7 @@ export async function completeRubenTask(
     .maybeSingle();
   const t = task as { needs_photo: boolean; done_at: string | null; active: boolean } | null;
   if (!t || !t.active || t.done_at) return { error: "That task is not open." };
-  if (t.needs_photo && !photoPath) return { error: "This one needs a photo." };
+  if (!photoPath) return { error: "Add a photo of it done first." };
   const { error } = await db()
     .from("followups")
     .update({

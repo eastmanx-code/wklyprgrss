@@ -125,14 +125,12 @@ function Flag({ children, warn }: { children: React.ReactNode; warn?: boolean })
 function DonePanel({
   itemId,
   viewer,
-  needsPhoto,
   busy,
   setError,
   onSubmit,
 }: {
   itemId: string;
   viewer: Viewer;
-  needsPhoto?: boolean;
   busy: boolean;
   setError: (e: string | null) => void;
   onSubmit: (data: FormData, name: string) => void;
@@ -146,7 +144,7 @@ function DonePanel({
       <PhotoField
         itemId={itemId}
         kind="done"
-        label={needsPhoto ? "Photo of it fixed (needed)" : "Photo of it fixed"}
+        label="Photo of it fixed (needed)"
         path={photoPath}
         setPath={setPhotoPath}
         setError={setError}
@@ -171,10 +169,11 @@ function DonePanel({
           remembered={remembered}
         />
       ) : null}
+      {/* Every Done needs a photo, so the button waits for one. */}
       <button
         type="button"
         className="btn min-h-12 w-full"
-        disabled={busy}
+        disabled={busy || !photoPath}
         onClick={() => {
           const data = new FormData();
           data.set("note", note);
@@ -504,7 +503,6 @@ export function HandymanRow({
         <DonePanel
           itemId={item.id}
           viewer={viewer}
-          needsPhoto={item.walkLinked}
           busy={busy}
           setError={setError}
           onSubmit={(data, name) =>
@@ -781,7 +779,6 @@ export function TaskRow({ task, viewer }: { task: TaskItem; viewer: Viewer }) {
         <DonePanel
           itemId={task.id}
           viewer={viewer}
-          needsPhoto={task.needsPhoto}
           busy={busy}
           setError={setError}
           onSubmit={(data, name) =>
