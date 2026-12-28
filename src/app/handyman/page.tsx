@@ -22,6 +22,18 @@ export const metadata = { title: "HANDYMAN" };
 const UUID =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+/** "Dec 28, 3:12 PM", for the history. */
+function stamp(iso: string): string {
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Los_Angeles",
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  }).format(new Date(iso));
+}
+
 /** "Oct 2", or "Apr 2, 2021" when it is not this year. */
 function shortDate(iso: string, thisYear: string): string {
   const at = new Date(iso);
@@ -90,6 +102,13 @@ export default async function HandymanPage({
     doneBy: r.doneBy,
     doneNote: r.doneNote,
     donePhotoUrl: r.donePhotoPath ? (photoUrl.get(r.donePhotoPath) ?? null) : null,
+    history: r.events.map((e) => ({
+      kind: e.kind,
+      actor: e.actor,
+      when: stamp(e.at),
+      note: e.note,
+      photoUrl: e.photoPath ? (photoUrl.get(e.photoPath) ?? null) : null,
+    })),
   });
 
   const items = workOrder(

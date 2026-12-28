@@ -57,6 +57,35 @@ async function loadRow(id: string): Promise<Row | null> {
   return row && row.active ? row : null;
 }
 
+type EventKind = "added" | "done" | "reopened" | "escalated" | "bumped" | "removed";
+
+/**
+ * The history row. Written after every change and never edited, so a reopen
+ * or a remove never loses who did what before it.
+ */
+async function logEvent(
+  itemId: string,
+  kind: EventKind,
+  actor: string,
+  note: string | null = null,
+  photoPath: string | null = null,
+) {
+  await db().from("handyman_events").insert({
+    item_id: itemId,
+    kind,
+    actor,
+    note: note || null,
+    photo_path: photoPath || null,
+  });
+}
+
+/** A name for the history when none was typed: the role, never blank. */
+function actorOf(who: HandymanViewer, given: string): string {
+  if (who.viewer === "handyman") return who.name;
+  if (given && given.length <= MAX_NAME && !fullNameProblem(given)) return given;
+  return who.viewer === "admin" ? "CH leader" : "Venue staff";
+}
+
 /** Who did it: Ruben by his PIN, anyone else by the full name they give. */
 function doerName(who: HandymanViewer, given: string): string | null {
   if (who.viewer === "handyman") return who.name;
@@ -161,6 +190,7 @@ export async function addHandymanItem(
       source: "app",
     });
   if (error) return { error: "Could not add that. Try again." };
+  await logEvent(id, "added", requestedBy, null, photoPath || null);
   refresh();
   return { error: null, ok: true };
 }
@@ -195,6 +225,7 @@ export async function markHandymanDone(
     .eq("id", id)
     .is("done_at", null);
   if (error) return { error: "Could not save that. Try again." };
+  await logEvent(id, "done", doneBy, note || null, photoPath || null);
   refresh();
   return { error: null, ok: true };
 }
@@ -219,6 +250,12 @@ export async function reopenHandymanItem(
     })
     .eq("id", row.id);
   if (error) return { error: "Could not reopen that. Try again." };
+  await logEvent(
+    row.id,
+    "reopened",
+    actorOf(who, clean(formData.get("by"))),
+    String(formData.get("note") ?? "").trim().slice(0, MAX_NOTE) || null,
+  );
   refresh();
   return { error: null, ok: true };
 }
@@ -241,7 +278,7 @@ export async function escalateHandymanItem(
     .from("handyman_items")
     .update({
       escalated_at: new Date().toISOString(),
-      escalated_by: clean(formData.get("by")) || "CH leader",
+      escalated_by: actorOf(who, clean(formData.get("by"))),
       escalation_note: note || null,
       priority: "urgent",
       due: dueFor("urgent", todayPacific()),
@@ -249,6 +286,7 @@ export async function escalateHandymanItem(
     })
     .eq("id", row.id);
   if (error) return { error: "Could not escalate that. Try again." };
+  await logEvent(row.id, "escalated", actorOf(who, clean(formData.get("by"))), note || null);
   refresh();
   return { error: null, ok: true };
 }
@@ -277,6 +315,7 @@ export async function bumpHandymanItem(
     })
     .eq("id", row.id);
   if (error) return { error: "Could not bump that. Try again." };
+  await logEvent(row.id, "bumped", actorOf(who, clean(formData.get("by"))));
   refresh();
   return { error: null, ok: true };
 }
@@ -295,6 +334,7 @@ export async function removeHandymanItem(
     .update({ active: false, updated_at: new Date().toISOString() })
     .eq("id", row.id);
   if (error) return { error: "Could not remove that. Try again." };
+  await logEvent(row.id, "removed", actorOf(who, clean(formData.get("by"))));
   refresh();
   return { error: null, ok: true };
 }

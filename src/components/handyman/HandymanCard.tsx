@@ -26,6 +26,15 @@ const SOURCE: Partial<Record<HandymanItem["source"], string>> = {
   walk: "from a walkthrough",
 };
 
+const KIND: Record<HandymanItem["history"][number]["kind"], string> = {
+  added: "Added",
+  done: "Marked done",
+  reopened: "Reopened",
+  escalated: "Escalated",
+  bumped: "Still waiting",
+  removed: "Removed",
+};
+
 type Panel = null | "done" | "escalate";
 
 /**
@@ -69,6 +78,7 @@ export function HandymanCard({
     setBusy(true);
     setError(null);
     data.set("id", item.id);
+    if (!data.has("by")) data.set("by", readRememberedName() ?? "");
     const result = await action({ error: null }, data);
     setBusy(false);
     if (result.error) {
@@ -197,6 +207,37 @@ export function HandymanCard({
           </p>
         </div>
       </div>
+
+      {item.history.length > 0 ? (
+        <details className="mt-3">
+          <summary className="label hover:text-ink cursor-pointer">
+            History · {item.history.length}
+          </summary>
+          <ol className="border-divider mt-2 space-y-2 border-0 border-l pl-3">
+            {item.history.map((h, i) => (
+              <li key={i} className="flex items-start gap-3">
+                {h.photoUrl ? (
+                  <a href={h.photoUrl} target="_blank" rel="noreferrer">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={h.photoUrl}
+                      alt=""
+                      className="h-10 w-10 shrink-0 rounded object-cover"
+                    />
+                  </a>
+                ) : null}
+                <div className="min-w-0">
+                  <p className="note break-words">
+                    {KIND[h.kind]} by {h.actor}
+                    {h.note ? `: ${h.note}` : ""}
+                  </p>
+                  <p className="label text-muted">{h.when}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </details>
+      ) : null}
 
       <div className="mt-3 flex flex-wrap gap-2">
         {open ? (

@@ -4,6 +4,14 @@ import { daysLate, isPriority, type Priority } from "./handyman-math";
 import { signedUrls } from "./photos";
 import { db } from "./supabase";
 
+export type HandymanEvent = {
+  kind: "added" | "done" | "reopened" | "escalated" | "bumped" | "removed";
+  actor: string;
+  at: string;
+  note: string | null;
+  photoPath: string | null;
+};
+
 export type HandymanRow = {
   id: string;
   venueId: string;
@@ -23,6 +31,7 @@ export type HandymanRow = {
   doneBy: string | null;
   doneNote: string | null;
   donePhotoPath: string | null;
+  events: HandymanEvent[];
 };
 
 type DbRow = {
@@ -69,6 +78,7 @@ function toRow(r: DbRow): HandymanRow {
     doneBy: r.done_by,
     doneNote: r.done_note,
     donePhotoPath: r.done_photo_path,
+    events: [],
   };
 }
 
@@ -102,9 +112,38 @@ export async function loadHandyman(venueId: string | null): Promise<{
   const [{ data: openData }, { data: doneData }] = await Promise.all([openQ, doneQ]);
   const open = ((openData ?? []) as DbRow[]).map(toRow);
   const done = ((doneData ?? []) as DbRow[]).map(toRow);
+
+  // The history of everything shown, oldest first, attached to its item.
+  const byId = new Map([...open, ...done].map((r) => [r.id, r]));
+  const ids = [...byId.keys()];
+  for (let i = 0; i < ids.length; i += 200) {
+    const { data } = await db()
+      .from("handyman_events")
+      .select("item_id, kind, actor, at, note, photo_path")
+      .in("item_id", ids.slice(i, i + 200))
+      .order("at", { ascending: true });
+    for (const e of (data ?? []) as {
+      item_id: string;
+      kind: HandymanEvent["kind"];
+      actor: string;
+      at: string;
+      note: string | null;
+      photo_path: string | null;
+    }[]) {
+      byId.get(e.item_id)?.events.push({
+        kind: e.kind,
+        actor: e.actor,
+        at: e.at,
+        note: e.note,
+        photoPath: e.photo_path,
+      });
+    }
+  }
+
   const paths = [...open, ...done].flatMap((r) => [
     ...r.photoPaths,
     ...(r.donePhotoPath ? [r.donePhotoPath] : []),
+    ...r.events.flatMap((e) => (e.photoPath ? [e.photoPath] : [])),
   ]);
   return { open, done, photoUrl: await signedUrls(paths) };
 }

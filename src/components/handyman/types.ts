@@ -27,6 +27,14 @@ export type HandymanItem = {
   doneBy: string | null;
   doneNote: string | null;
   donePhotoUrl: string | null;
+  /** Everything anyone did to it, oldest first. */
+  history: {
+    kind: "added" | "done" | "reopened" | "escalated" | "bumped" | "removed";
+    actor: string;
+    when: string;
+    note: string | null;
+    photoUrl: string | null;
+  }[];
 };
 
 export type VenueOption = { id: string; code: string; name: string | null };
