@@ -98,6 +98,67 @@ async function logWalkEvent(
     });
 }
 
+
+/*
+ * A walkthrough item that is also a HANDYMAN job is one job on two pages.
+ * Signing it off here closes the HANDYMAN job; reopening it here reopens it.
+ * HANDYMAN does the same back (app/handyman/actions.ts).
+ */
+async function syncHandymanDone(
+  commitmentId: string,
+  by: string,
+  note: string | null,
+): Promise<void> {
+  const { data } = await db()
+    .from("handyman_items")
+    .update({
+      done_at: new Date().toISOString(),
+      done_by: by.trim().slice(0, 80) || "Walkthrough",
+      done_note: note ? note.slice(0, 500) : "Signed off on the walkthrough.",
+      updated_at: new Date().toISOString(),
+    })
+    .eq("source", "walk")
+    .eq("source_ref", commitmentId)
+    .eq("active", true)
+    .is("done_at", null)
+    .select("id");
+  for (const row of (data ?? []) as { id: string }[]) {
+    await db().from("handyman_events").insert({
+      item_id: row.id,
+      kind: "done",
+      actor: by.trim().slice(0, 80) || "Walkthrough",
+      note: "Signed off on the walkthrough",
+    });
+  }
+  if (data && data.length > 0) revalidatePath("/handyman");
+}
+
+async function syncHandymanReopen(commitmentId: string, by: string): Promise<void> {
+  const { data } = await db()
+    .from("handyman_items")
+    .update({
+      done_at: null,
+      done_by: null,
+      done_note: null,
+      done_photo_path: null,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("source", "walk")
+    .eq("source_ref", commitmentId)
+    .eq("active", true)
+    .not("done_at", "is", null)
+    .select("id");
+  for (const row of (data ?? []) as { id: string }[]) {
+    await db().from("handyman_events").insert({
+      item_id: row.id,
+      kind: "reopened",
+      actor: by,
+      note: "Reopened on the walkthrough",
+    });
+  }
+  if (data && data.length > 0) revalidatePath("/handyman");
+}
+
 /**
  * A signed URL to put one photo behind. The bytes are re-encoded to JPEG in the
  * browser first, the same as every other photo in the app.
@@ -204,6 +265,7 @@ export async function signWalkCommitment(
   if (error) return { error: "Could not save that. Try again." };
 
   await logWalkEvent(ok.propertyId, id, "signed", signedBy);
+  await syncHandymanDone(id, signedBy, note || null);
   revalidatePath(`/walkthroughs/${ok.propertyId}`);
   revalidatePath("/walkthroughs");
   return { error: null, ok: true };
@@ -380,6 +442,7 @@ export async function reopenWalkCommitment(
   if (error) return { error: "Could not reopen that." };
 
   await logWalkEvent(ok.propertyId, id, "reopened", "admin");
+  await syncHandymanReopen(id, "CH leader");
   revalidatePath(`/walkthroughs/${ok.propertyId}`);
   revalidatePath("/walkthroughs");
   return { error: null, ok: true };

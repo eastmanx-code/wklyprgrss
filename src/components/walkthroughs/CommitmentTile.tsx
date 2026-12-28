@@ -66,6 +66,8 @@ export type TileData = {
   photos: GridPhoto[];
   observed: string | null;
   isAdmin: boolean;
+  /** Also on HANDYMAN: signing it off here closes it there too. */
+  handyman?: boolean;
 };
 
 /**
@@ -165,7 +167,12 @@ export function CommitmentTile(props: TileData) {
           {/* The pill on its own line above, so the task gets the full width
               of the tile. Beside it, in a two-column grid on a phone, the line
               was squeezed to a few words a row. */}
-          <StatusPill status={status} />
+          <span className="flex flex-wrap items-center gap-2">
+            <StatusPill status={status} />
+            {props.handyman ? (
+              <span className="label text-[11px]">Handyman</span>
+            ) : null}
+          </span>
           {/* The whole line, not three lines of it: the task is the one thing
               the tile is for, and a clipped one had to be tapped to read. */}
           <p className="mt-1.5 text-[13px] text-ink leading-snug break-words">
@@ -218,6 +225,9 @@ export function CommitmentTile(props: TileData) {
                       </span>
                     ) : null}
                     <StatusPill status={status} />
+                    {props.handyman ? (
+                      <span className="pill bg-panel text-muted">Handyman</span>
+                    ) : null}
                   </div>
                   <button
                     type="button"

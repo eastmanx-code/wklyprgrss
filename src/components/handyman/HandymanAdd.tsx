@@ -8,7 +8,7 @@ import {
   rememberName,
   SignedAs,
 } from "@/components/tasks/SignedAs";
-import { PRIORITIES, PRIORITY_LABEL, type Priority } from "@/lib/handyman-math";
+import { PRIORITIES, PRIORITY_LABEL, byVenueOrder, type Priority } from "@/lib/handyman-math";
 
 import { PhotoField } from "./PhotoField";
 import type { VenueOption, Viewer } from "./types";
@@ -92,7 +92,7 @@ export function HandymanAdd({
 
   return (
     <div className="space-y-4">
-      {venues.length > 1 ? (
+      {venues.length > 0 ? (
         <div className="space-y-2">
           <label className="label" htmlFor={venueFieldId}>
             Where
@@ -103,7 +103,10 @@ export function HandymanAdd({
             value={venueId}
             onChange={(e) => setVenueId(e.target.value)}
           >
-            {venues.map((v) => (
+            <option value="" disabled>
+              Pick a location
+            </option>
+            {[...venues].sort((a, b) => byVenueOrder(a.code, b.code)).map((v) => (
               <option key={v.id} value={v.id}>
                 {v.code}
                 {v.name && v.name !== v.code ? ` · ${v.name}` : ""}
@@ -115,16 +118,17 @@ export function HandymanAdd({
 
       <div className="space-y-2">
         <label className="label" htmlFor={titleId}>
-          What needs fixing
+          The job, short
         </label>
-        <textarea
+        {/* Short and plain, the way it reads on the list: VENUE > TASK.
+            A comma becomes a space as it is typed; titles never carry one. */}
+        <input
           id={titleId}
-          className="field resize-y"
-          rows={2}
-          maxLength={300}
-          placeholder="Back door sticks and won't lock"
+          className="field min-h-12"
+          maxLength={120}
+          placeholder="Repair back door"
           value={title}
-          onChange={(e) => setTitle(e.target.value)}
+          onChange={(e) => setTitle(e.target.value.replace(/,/g, " "))}
         />
       </div>
 
@@ -193,7 +197,7 @@ export function HandymanAdd({
       <button
         type="button"
         className="btn w-full sm:w-auto"
-        disabled={busy || !title.trim()}
+        disabled={busy || !title.trim() || !venueId}
         onClick={() => void submit()}
       >
         {busy ? "Adding…" : "Add to the list"}

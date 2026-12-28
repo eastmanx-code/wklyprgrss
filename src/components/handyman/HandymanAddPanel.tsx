@@ -26,22 +26,22 @@ export function HandymanAddPanel({
 
   if (!open) {
     return (
-      <div className="mb-8">
+      <div className="mb-4">
         <button
           type="button"
-          className="btn w-full sm:w-auto"
+          className="btn-ghost ring-card-border min-h-12 w-full ring-1 ring-inset"
           onClick={() => setOpen(true)}
         >
-          + Add something to fix
+          + Add a job
         </button>
       </div>
     );
   }
 
   return (
-    <section className="panel mb-8 max-w-2xl">
+    <section className="panel mb-4">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="card-title">Add something to fix</h2>
+        <h2 className="card-title">Add a job</h2>
         <button
           type="button"
           className="btn-ghost min-h-11"

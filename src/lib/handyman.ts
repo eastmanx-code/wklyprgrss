@@ -4,8 +4,18 @@ import { daysLate, isPriority, type Priority } from "./handyman-math";
 import { signedUrls } from "./photos";
 import { db } from "./supabase";
 
+export type Trade = "handyman" | "plumbing" | "electrical" | "refrigeration" | "cleaning";
+
 export type HandymanEvent = {
-  kind: "added" | "done" | "reopened" | "escalated" | "bumped" | "removed";
+  kind:
+    | "added"
+    | "done"
+    | "reopened"
+    | "escalated"
+    | "bumped"
+    | "removed"
+    | "answered"
+    | "retagged";
   actor: string;
   at: string;
   note: string | null;
@@ -23,6 +33,12 @@ export type HandymanRow = {
   requestedBy: string | null;
   createdAt: string;
   source: "app" | "whatsapp" | "email" | "walk";
+  sourceRef: string | null;
+  firstFlagged: string | null;
+  trade: Trade;
+  question: string | null;
+  answer: string | null;
+  answeredBy: string | null;
   escalatedAt: string | null;
   escalatedBy: string | null;
   escalationNote: string | null;
@@ -45,6 +61,12 @@ type DbRow = {
   requested_by: string | null;
   created_at: string;
   source: HandymanRow["source"];
+  source_ref: string | null;
+  first_flagged: string | null;
+  trade: Trade;
+  question: string | null;
+  answer: string | null;
+  answered_by: string | null;
   escalated_at: string | null;
   escalated_by: string | null;
   escalation_note: string | null;
@@ -56,7 +78,7 @@ type DbRow = {
 };
 
 const COLUMNS =
-  "id, venue_id, title, detail, priority, due, photo_paths, requested_by, created_at, source, escalated_at, escalated_by, escalation_note, bump_count, done_at, done_by, done_note, done_photo_path";
+  "id, venue_id, title, detail, priority, due, photo_paths, requested_by, created_at, source, source_ref, first_flagged, trade, question, answer, answered_by, escalated_at, escalated_by, escalation_note, bump_count, done_at, done_by, done_note, done_photo_path";
 
 function toRow(r: DbRow): HandymanRow {
   return {
@@ -70,6 +92,12 @@ function toRow(r: DbRow): HandymanRow {
     requestedBy: r.requested_by,
     createdAt: r.created_at,
     source: r.source,
+    sourceRef: r.source_ref,
+    firstFlagged: r.first_flagged,
+    trade: r.trade ?? "handyman",
+    question: r.question,
+    answer: r.answer,
+    answeredBy: r.answered_by,
     escalatedAt: r.escalated_at,
     escalatedBy: r.escalated_by,
     escalationNote: r.escalation_note,
@@ -148,7 +176,7 @@ export async function loadHandyman(venueId: string | null): Promise<{
   return { open, done, photoUrl: await signedUrls(paths) };
 }
 
-/** Open and overdue counts, for a home screen card. */
+/** Open and overdue handyman jobs, for a home screen card. */
 export async function handymanCounts(
   venueId: string | null,
   today: string,
@@ -157,6 +185,7 @@ export async function handymanCounts(
     .from("handyman_items")
     .select("due")
     .eq("active", true)
+    .eq("trade", "handyman")
     .is("done_at", null);
   if (venueId) q = q.eq("venue_id", venueId);
   const { data } = await q;
@@ -177,4 +206,55 @@ export async function handymanVenues(): Promise<
     .or("active.eq.true,close_active.eq.true")
     .order("code");
   return (data ?? []) as { id: string; code: string; name: string | null }[];
+}
+
+export type RubenTask = {
+  id: string;
+  venueId: string;
+  title: string;
+  detail: string | null;
+  due: string;
+  needsPhoto: boolean;
+  assignee: string;
+};
+
+/**
+ * CH Tasks assigned to the handyman, by the full name on his PIN, so the
+ * chef at J & T who shares his first name never lands here.
+ */
+export async function rubenTasks(): Promise<RubenTask[]> {
+  const { data: pins } = await db()
+    .from("handyman_pins")
+    .select("label")
+    .eq("active", true);
+  const names = ((pins ?? []) as { label: string }[])
+    .map((p) => p.label.trim())
+    .filter((n) => n.includes(" "));
+  if (names.length === 0) return [];
+  const { data } = await db()
+    .from("followups")
+    .select("id, venue_id, title, detail, due, needs_photo, assignee")
+    .eq("active", true)
+    .is("done_at", null)
+    .in("assignee", names)
+    .order("due");
+  return (
+    (data ?? []) as {
+      id: string;
+      venue_id: string;
+      title: string;
+      detail: string | null;
+      due: string;
+      needs_photo: boolean;
+      assignee: string;
+    }[]
+  ).map((t) => ({
+    id: t.id,
+    venueId: t.venue_id,
+    title: t.title,
+    detail: t.detail,
+    due: t.due,
+    needsPhoto: t.needs_photo,
+    assignee: t.assignee,
+  }));
 }

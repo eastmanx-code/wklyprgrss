@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
-import { dueFor, isPriority } from "@/lib/handyman-math";
+import { cleanTitle, dueFor, isPriority } from "@/lib/handyman-math";
 import {
   endBeast,
   endHandymanSession,
@@ -48,20 +48,34 @@ function refresh() {
   revalidatePath("/handyman");
 }
 
-type Row = { id: string; venue_id: string; done_at: string | null; active: boolean };
+type Row = {
+  id: string;
+  venue_id: string;
+  done_at: string | null;
+  active: boolean;
+  source: string;
+  source_ref: string | null;
+};
 
 async function loadRow(id: string): Promise<Row | null> {
   if (!UUID.test(id)) return null;
   const { data } = await db()
     .from("handyman_items")
-    .select("id, venue_id, done_at, active")
+    .select("id, venue_id, done_at, active, source, source_ref")
     .eq("id", id)
     .maybeSingle();
   const row = data as Row | null;
   return row && row.active ? row : null;
 }
 
-type EventKind = "added" | "done" | "reopened" | "escalated" | "bumped" | "removed";
+type EventKind =
+  | "added"
+  | "done"
+  | "reopened"
+  | "escalated"
+  | "bumped"
+  | "removed"
+  | "answered";
 
 /**
  * The history row. Written after every change and never edited, so a reopen
@@ -95,6 +109,85 @@ function doerName(who: HandymanViewer, given: string): string | null {
   if (who.viewer === "handyman") return who.name;
   if (!given || given.length > MAX_NAME || fullNameProblem(given)) return null;
   return given;
+}
+
+/*
+ * A job that came from a walkthrough is one job on two pages. Done here signs
+ * the walkthrough item off; reopened here reopens it. The walkthrough page does
+ * the same back (app/walkthroughs/actions.ts).
+ */
+async function walkPropertyOf(commitmentId: string): Promise<string | null> {
+  const { data } = await db()
+    .from("walk_commitments")
+    .select("walkthroughs(property_id)")
+    .eq("id", commitmentId)
+    .maybeSingle();
+  const w = (data as { walkthroughs: { property_id: string } | { property_id: string }[] | null } | null)
+    ?.walkthroughs;
+  const one = Array.isArray(w) ? w[0] : w;
+  return one?.property_id ?? null;
+}
+
+async function signWalkFromHandyman(
+  row: Row,
+  by: string,
+  note: string | null,
+  photoPath: string | null,
+) {
+  if (row.source !== "walk" || !row.source_ref || !UUID.test(row.source_ref)) return;
+  const { data } = await db()
+    .from("walk_commitments")
+    .update({
+      signed_at: new Date().toISOString(),
+      signed_by: by.slice(0, 80),
+      note: note ? note.slice(0, 1000) : "Done on HANDYMAN.",
+    })
+    .eq("id", row.source_ref)
+    .is("signed_at", null)
+    .select("id");
+  if (!data || data.length === 0) return;
+  if (photoPath) {
+    await db().from("walk_photos").insert({
+      commitment_id: row.source_ref,
+      path: photoPath,
+      uploaded_by: by.slice(0, 80),
+    });
+  }
+  const propertyId = await walkPropertyOf(row.source_ref);
+  if (propertyId) {
+    await db().from("walk_events").insert({
+      property_id: propertyId,
+      commitment_id: row.source_ref,
+      kind: "signed",
+      actor: by.slice(0, 80),
+      detail: "from HANDYMAN",
+    });
+    revalidatePath("/walkthroughs");
+  }
+}
+
+async function reopenWalkFromHandyman(row: Row, by: string) {
+  if (row.source !== "walk" || !row.source_ref || !UUID.test(row.source_ref)) return;
+  await db()
+    .from("walk_commitments")
+    .update({
+      signed_at: null,
+      signed_by: null,
+      reopened_at: new Date().toISOString(),
+      reopened_by: by.slice(0, 80),
+    })
+    .eq("id", row.source_ref);
+  const propertyId = await walkPropertyOf(row.source_ref);
+  if (propertyId) {
+    await db().from("walk_events").insert({
+      property_id: propertyId,
+      commitment_id: row.source_ref,
+      kind: "reopened",
+      actor: by.slice(0, 80),
+      detail: "from HANDYMAN",
+    });
+    revalidatePath("/walkthroughs");
+  }
 }
 
 /**
@@ -161,13 +254,13 @@ export async function addHandymanItem(
 
   const id = clean(formData.get("id"));
   const venueId = clean(formData.get("venueId"));
-  const title = String(formData.get("title") ?? "").trim();
+  const title = cleanTitle(String(formData.get("title") ?? ""));
   const priority = clean(formData.get("priority"));
   const photoPath = clean(formData.get("photoPath"));
   const requestedBy = doerName(who, clean(formData.get("requestedBy")));
 
   if (!UUID.test(id)) return { error: "Something went wrong. Try again." };
-  if (!UUID.test(venueId)) return { error: "Pick a venue." };
+  if (!UUID.test(venueId)) return { error: "Pick a location." };
   if (!title) return { error: "Say what needs fixing." };
   if (title.length > MAX_TITLE) return { error: "Keep it shorter." };
   if (!isPriority(priority)) return { error: "Pick how urgent it is." };
@@ -196,6 +289,7 @@ export async function addHandymanItem(
       photo_paths: photoPath ? [photoPath] : [],
       requested_by: requestedBy,
       source: "app",
+      first_flagged: todayPacific(),
     });
   if (error) return { error: "Could not add that. Try again." };
   await logEvent(id, "added", requestedBy, null, photoPath || null);
@@ -234,6 +328,7 @@ export async function markHandymanDone(
     .is("done_at", null);
   if (error) return { error: "Could not save that. Try again." };
   await logEvent(id, "done", doneBy, note || null, photoPath || null);
+  await signWalkFromHandyman(row, doneBy, note || null, photoPath || null);
   refresh();
   return { error: null, ok: true };
 }
@@ -258,12 +353,14 @@ export async function reopenHandymanItem(
     })
     .eq("id", row.id);
   if (error) return { error: "Could not reopen that. Try again." };
+  const reopenedBy = actorOf(who, clean(formData.get("by")));
   await logEvent(
     row.id,
     "reopened",
-    actorOf(who, clean(formData.get("by"))),
+    reopenedBy,
     String(formData.get("note") ?? "").trim().slice(0, MAX_NOTE) || null,
   );
+  await reopenWalkFromHandyman(row, reopenedBy);
   refresh();
   return { error: null, ok: true };
 }
@@ -346,5 +443,101 @@ export async function removeHandymanItem(
   if (error) return { error: "Could not remove that. Try again." };
   await logEvent(row.id, "removed", actorOf(who, clean(formData.get("by"))));
   refresh();
+  return { error: null, ok: true };
+}
+
+/** B's: take BEAST PRIORITY back off. The priority and due date stay. */
+export async function clearBeastPriority(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const who = await handymanViewer();
+  if (who?.viewer !== "admin" || !(await mayBeast())) {
+    return { error: "Only B sets BEAST PRIORITY." };
+  }
+  const row = await loadRow(clean(formData.get("id")));
+  if (!row) return { error: "That item is gone." };
+  const { error } = await db()
+    .from("handyman_items")
+    .update({
+      escalated_at: null,
+      escalated_by: null,
+      escalation_note: null,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", row.id);
+  if (error) return { error: "Could not save that. Try again." };
+  await logEvent(row.id, "escalated", actorOf(who, clean(formData.get("by"))), "Taken off BEAST PRIORITY");
+  refresh();
+  return { error: null, ok: true };
+}
+
+/** Anyone: the answer to a question B asked on an item. */
+export async function answerHandymanQuestion(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const who = await handymanViewer();
+  if (!who) return { error: "Sign in first." };
+  const row = await loadRow(clean(formData.get("id")));
+  if (!row) return { error: "That item is gone." };
+  const answer = String(formData.get("answer") ?? "").trim();
+  if (answer.length < 2) return { error: "Write an answer first." };
+  if (answer.length > MAX_NOTE) return { error: "Keep it shorter." };
+  const by = doerName(who, clean(formData.get("by")));
+  if (!by) return { error: "Your first and last name, so B knows who answered." };
+  const { error } = await db()
+    .from("handyman_items")
+    .update({
+      answer,
+      answered_by: by,
+      answered_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", row.id);
+  if (error) return { error: "Could not save that. Try again." };
+  await logEvent(row.id, "answered", by, answer);
+  refresh();
+  return { error: null, ok: true };
+}
+
+/** A CH Task assigned to Ruben, marked done from HANDYMAN. */
+export async function completeRubenTask(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const who = await handymanViewer();
+  if (!who) return { error: "Sign in first." };
+  const id = clean(formData.get("id"));
+  if (!UUID.test(id)) return { error: "Something went wrong. Try again." };
+  const doneBy = doerName(who, clean(formData.get("doneBy")));
+  if (!doneBy) return { error: "Your first and last name, so we know who did it." };
+  const note = String(formData.get("note") ?? "").trim().slice(0, MAX_NOTE);
+  const photoPath = clean(formData.get("photoPath"));
+  if (photoPath && !photoPath.startsWith(`handyman/done/${id}-`)) {
+    return { error: "That photo did not upload. Try again." };
+  }
+  const { data: task } = await db()
+    .from("followups")
+    .select("id, needs_photo, done_at, active")
+    .eq("id", id)
+    .maybeSingle();
+  const t = task as { needs_photo: boolean; done_at: string | null; active: boolean } | null;
+  if (!t || !t.active || t.done_at) return { error: "That task is not open." };
+  if (t.needs_photo && !photoPath) return { error: "This one needs a photo." };
+  const { error } = await db()
+    .from("followups")
+    .update({
+      done_at: new Date().toISOString(),
+      done_by: doneBy,
+      done_note: note || null,
+      done_photo_path: photoPath || null,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", id)
+    .is("done_at", null);
+  if (error) return { error: "Could not save that. Try again." };
+  refresh();
+  revalidatePath("/tasks");
   return { error: null, ok: true };
 }

@@ -1,17 +1,15 @@
 import { redirect } from "next/navigation";
 
-import type { HandymanItem } from "@/components/handyman/types";
+import type { HandymanItem, TaskItem } from "@/components/handyman/types";
 import { HandymanView, type Filters } from "@/components/handyman/HandymanView";
 import { handymanSignOut } from "@/app/handyman/actions";
-import { loadHandyman, handymanVenues, type HandymanRow } from "@/lib/handyman";
 import {
-  PRIORITIES,
-  daysLate,
-  isPriority,
-  tallyByVenue,
-  workOrder,
-  type Priority,
-} from "@/lib/handyman-math";
+  handymanVenues,
+  loadHandyman,
+  rubenTasks,
+  type HandymanRow,
+} from "@/lib/handyman";
+import { byVenueOrder, daysLate, workOrder } from "@/lib/handyman-math";
 import { handymanViewer, mayBeast } from "@/lib/handyman-session";
 import { dueLabel, todayPacific } from "@/lib/walkthroughs";
 
@@ -36,7 +34,7 @@ function stamp(iso: string): string {
 
 /** "Oct 2", or "Apr 2, 2021" when it is not this year. */
 function shortDate(iso: string, thisYear: string): string {
-  const at = new Date(iso);
+  const at = new Date(iso.length === 10 ? `${iso}T12:00:00Z` : iso);
   const year = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/Los_Angeles",
     year: "numeric",
@@ -50,14 +48,15 @@ function shortDate(iso: string, thisYear: string): string {
 }
 
 /**
- * HANDYMAN: what needs fixing at each venue, and Ruben's list to fix it from.
- * Everyone signed in sees every venue and can add and mark done, the same as
- * Ruben on his own PIN. A CH leader also escalates and removes.
+ * HANDYMAN: Ruben's to-do list. Handyman work only, every venue, the same for
+ * everyone signed in. BEAST PRIORITY and urgent pinned on top, then each
+ * location in a fixed order. B's PIN alone sets BEAST PRIORITY, and a CH
+ * leader also sees the jobs that are not handyman work.
  */
 export default async function HandymanPage({
   searchParams,
 }: {
-  searchParams: Promise<{ v?: string; p?: string; late?: string }>;
+  searchParams: Promise<{ v?: string; u?: string }>;
 }) {
   const who = await handymanViewer();
   if (!who) redirect("/handyman/login");
@@ -65,23 +64,24 @@ export default async function HandymanPage({
   const raw = await searchParams;
   const filters: Filters = {
     v: raw.v && UUID.test(raw.v) ? raw.v : undefined,
-    p: isPriority(raw.p) ? raw.p : undefined,
-    late: raw.late === "1",
+    u: raw.u === "1",
   };
 
   const today = todayPacific();
+  const thisYear = today.slice(0, 4);
   const canBeast = who.viewer === "admin" && (await mayBeast());
-  const [venues, { open, done, photoUrl }] = await Promise.all([
+  const [venues, { open, done, photoUrl }, tasks] = await Promise.all([
     handymanVenues(),
     loadHandyman(null),
+    rubenTasks(),
   ]);
-  const codeOf = new Map(venues.map((v) => [v.id, v.code]));
-  const thisYear = today.slice(0, 4);
+  const venueById = new Map(venues.map((v) => [v.id, v]));
+  const codeOf = (id: string) => venueById.get(id)?.code ?? "?";
 
   const toItem = (r: HandymanRow): HandymanItem => ({
     id: r.id,
     venueId: r.venueId,
-    venueCode: codeOf.get(r.venueId) ?? "?",
+    venueCode: codeOf(r.venueId),
     title: r.title,
     detail: r.detail,
     priority: r.priority,
@@ -93,7 +93,13 @@ export default async function HandymanPage({
       .filter((u): u is string => Boolean(u)),
     requestedBy: r.requestedBy,
     createdLabel: shortDate(r.createdAt, thisYear),
+    firstFlaggedLabel: r.firstFlagged ? shortDate(r.firstFlagged, thisYear) : null,
     source: r.source,
+    walkLinked: r.source === "walk" && Boolean(r.sourceRef),
+    trade: r.trade,
+    question: r.question,
+    answer: r.answer,
+    answeredBy: r.answeredBy,
     escalated: Boolean(r.escalatedAt),
     escalationNote: r.escalationNote,
     escalatedBy: r.escalatedBy,
@@ -112,54 +118,69 @@ export default async function HandymanPage({
     })),
   });
 
-  const items = workOrder(
+  const all = workOrder(
     open.map((r) => ({ ...toItem(r), createdAt: r.createdAt })),
     today,
   );
+  // Handyman work is Ruben's list. The rest stays on record, for B.
+  const handy = all.filter((i) => i.trade === "handyman");
+  const notHandy = all.filter((i) => i.trade !== "handyman");
+  const isPinned = (i: HandymanItem) => i.escalated || i.priority === "urgent";
 
-  // The location tiles count everything open. The chips count what is left
-  // after the location filter, so a chip's number is what tapping it shows.
-  const tallies = tallyByVenue(
-    items.map((i) => ({ ...i, code: i.venueCode })),
-    today,
-  );
-  const inVenue = items.filter((i) => !filters.v || i.venueId === filters.v);
-  const priorityCounts = Object.fromEntries(
-    PRIORITIES.map((p) => [
-      p,
-      inVenue.filter((i) => i.priority === p && (!filters.late || i.daysLate > 0)).length,
-    ]),
-  ) as Record<Priority, number>;
-  const overdueInScope = inVenue.filter(
-    (i) => i.daysLate > 0 && (!filters.p || i.priority === filters.p),
-  ).length;
+  const inVenue = (i: { venueId: string }) => !filters.v || i.venueId === filters.v;
+  const scoped = handy.filter(inVenue);
+  const pinned = scoped.filter(isPinned);
+  const rest = filters.u ? [] : scoped.filter((i) => !isPinned(i));
 
-  const shown = inVenue.filter(
-    (i) =>
-      (!filters.p || i.priority === filters.p) &&
-      (!filters.late || i.daysLate > 0),
-  );
+  const byCode = new Map<string, HandymanItem[]>();
+  for (const i of rest) {
+    const list = byCode.get(i.venueCode) ?? [];
+    list.push(i);
+    byCode.set(i.venueCode, list);
+  }
+  const groups = [...byCode.entries()]
+    .sort(([a], [b]) => byVenueOrder(a, b))
+    .map(([code, items]) => ({
+      code,
+      name: venues.find((v) => v.code === code)?.name ?? null,
+      items,
+    }));
 
-  const scopeLabel = filters.v
-    ? (codeOf.get(filters.v) ?? "every location")
-    : "every location";
+  // The location filter counts handyman jobs, in the fixed order.
+  const counts = new Map<string, number>();
+  for (const i of handy) counts.set(i.venueId, (counts.get(i.venueId) ?? 0) + 1);
+  const locationOptions = [...counts.entries()]
+    .map(([id, count]) => ({ id, code: codeOf(id), count }))
+    .sort((a, b) => byVenueOrder(a.code, b.code));
+
+  const taskItems: TaskItem[] = filters.u
+    ? []
+    : tasks
+        .filter(inVenue)
+        .map((t) => ({
+          id: t.id,
+          venueCode: codeOf(t.venueId),
+          title: t.title,
+          detail: t.detail,
+          dueLabel: dueLabel(t.due),
+          daysLate: daysLate(t.due, today, false),
+          needsPhoto: t.needsPhoto,
+        }));
 
   return (
     <HandymanView
       viewer={who.viewer}
-      scopeLabel={scopeLabel}
-      openCount={items.length}
-      overdueCount={items.filter((i) => i.daysLate > 0).length}
-      escalated={shown.filter((i) => i.escalated)}
-      list={shown.filter((i) => !i.escalated)}
+      openCount={handy.length}
+      urgentCount={handy.filter(isPinned).length}
+      pinned={pinned}
+      tasks={taskItems}
+      groups={groups}
+      notHandyman={who.viewer === "admin" ? notHandy.filter(inVenue) : []}
       done={done
-        .filter((r) => !filters.v || r.venueId === filters.v)
+        .filter(inVenue)
         .map(toItem)}
-      tallies={tallies}
-      priorityCounts={priorityCounts}
-      overdueInScope={overdueInScope}
+      locationOptions={locationOptions}
       venues={venues}
-      defaultVenueId={filters.v ?? who.venueId ?? venues[0]?.id ?? ""}
       filters={filters}
       canBeast={canBeast}
       signOut={

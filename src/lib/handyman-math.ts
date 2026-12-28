@@ -61,6 +61,30 @@ export function lateLabel(days: number): string {
   return unit(Math.round(days / 365), "year");
 }
 
+/**
+ * The fixed location order, the same order as the weekly walkthrough report,
+ * then anything else alphabetically. Fixed so Ruben learns where to look.
+ */
+export const VENUE_ORDER = [
+  "QUIX", "UBLI", "BDPB", "POLT", "GUTT", "LOUS", "BORN", "CRFT", "FLSE",
+  "MORN", "HOOD", "LAFA", "STOC", "UBNP", "STAR", "LEIL", "WLVS", "PTLV",
+  "FSON", "ISFO", "BABY",
+];
+
+export function venueRank(code: string): number {
+  const i = VENUE_ORDER.indexOf(code);
+  return i === -1 ? VENUE_ORDER.length : i;
+}
+
+export function byVenueOrder(a: string, b: string): number {
+  return venueRank(a) - venueRank(b) || a.localeCompare(b);
+}
+
+/** No commas in a title, ever. A comma becomes a space. */
+export function cleanTitle(raw: string): string {
+  return raw.replace(/\s*,\s*/g, " ").replace(/\s+/g, " ").trim();
+}
+
 export type WorkRow = {
   id: string;
   priority: Priority;

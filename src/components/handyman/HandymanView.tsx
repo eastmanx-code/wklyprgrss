@@ -1,79 +1,66 @@
 import Link from "@/components/Link";
 
 import { BackLink } from "@/components/ui";
-import { PRIORITIES, PRIORITY_LABEL, type Priority, type VenueTally } from "@/lib/handyman-math";
 
 import { HandymanAddPanel } from "./HandymanAddPanel";
-import { HandymanCard } from "./HandymanCard";
-import type { HandymanItem, VenueOption, Viewer } from "./types";
+import { HandymanRow, TaskRow } from "./HandymanRow";
+import { LocationFilter } from "./LocationFilter";
+import type { HandymanItem, TaskItem, VenueOption, Viewer } from "./types";
 
-export type Filters = { v?: string; p?: Priority; late?: boolean };
+export type Filters = { v?: string; u?: boolean };
 
-/** The page's own address with one filter changed. */
 function hrefWith(base: Filters, change: Partial<Filters>): string {
   const next = { ...base, ...change };
   const q = new URLSearchParams();
   if (next.v) q.set("v", next.v);
-  if (next.p) q.set("p", next.p);
-  if (next.late) q.set("late", "1");
+  if (next.u) q.set("u", "1");
   const s = q.toString();
   return s ? `/handyman?${s}` : "/handyman";
 }
 
 /**
- * HANDYMAN, drawn from plain props so it renders the same from the database
- * (app/handyman/page.tsx) or from sample data when checking the layout.
+ * HANDYMAN, phone first. The first job is on the first screen: one line of
+ * header, one row of controls, then the list. Every job is one line,
+ * VENUE > TASK, with its urgency and Done; a tap opens the rest.
  *
- * Top to bottom: the count, anything escalated, the add form, where things
- * stand by location (Ruben and CH leaders), the filters, the list worked from
- * the top, and what got fixed lately.
+ * Top to bottom: BEAST PRIORITY and urgent pinned, CH Tasks for Ruben, then
+ * every location in a fixed order. Below the list, for a CH leader, the jobs
+ * that are not handyman work, and what got fixed lately.
  */
 export function HandymanView({
   viewer,
-  scopeLabel,
   openCount,
-  overdueCount,
-  escalated,
-  list,
+  urgentCount,
+  pinned,
+  tasks,
+  groups,
+  notHandyman,
   done,
-  tallies,
-  priorityCounts,
-  overdueInScope,
+  locationOptions,
   venues,
-  defaultVenueId,
   filters,
   signOut,
   canBeast = false,
 }: {
   viewer: Viewer;
-  scopeLabel: string;
   openCount: number;
-  overdueCount: number;
-  escalated: HandymanItem[];
-  list: HandymanItem[];
+  urgentCount: number;
+  pinned: HandymanItem[];
+  tasks: TaskItem[];
+  groups: { code: string; name: string | null; items: HandymanItem[] }[];
+  notHandyman: HandymanItem[];
   done: HandymanItem[];
-  tallies: VenueTally[];
-  priorityCounts: Record<Priority, number>;
-  overdueInScope: number;
+  locationOptions: { id: string; code: string; count: number }[];
   venues: VenueOption[];
-  defaultVenueId: string;
   filters: Filters;
   signOut?: React.ReactNode;
-  /** B's PIN only. */
   canBeast?: boolean;
 }) {
-  const everyVenue = true;
-  const filtered = Boolean(filters.v || filters.p || filters.late);
-  const chip = (on: boolean) =>
-    `inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-body ring-1 ring-inset whitespace-nowrap ${
-      on ? "bg-ink text-paper ring-ink" : "ring-card-border hover:ring-muted"
-    }`;
-
+  const shown = pinned.length + tasks.length + groups.reduce((n, g) => n + g.items.length, 0);
   return (
-    <main className="tasks-page mx-auto max-w-5xl">
-      {/* Left-aligned, both of them: the menu disc sits at the top right on
-          a phone and would cover anything put there. */}
-      <div className="flex min-h-11 flex-wrap items-center gap-x-4">
+    <main className="mx-auto max-w-2xl">
+      {/* Left-aligned: the menu disc sits at the top right on a phone. */}
+      <div className="flex min-h-11 flex-wrap items-center gap-x-4 pr-16 sm:pr-0">
         {viewer === "handyman" ? (
           <span className="label">Ruben&apos;s list</span>
         ) : (
@@ -82,157 +69,129 @@ export function HandymanView({
         {signOut}
       </div>
 
-      <header className="mt-4 mb-6">
-        <p className="label">Handyman · {scopeLabel}</p>
-        <h1 className="text-metric mt-2 tracking-normal">
-          {openCount} open
-          {overdueCount > 0 ? (
-            <span className="text-warn"> · {overdueCount} overdue</span>
+      <header className="mt-2 mb-3 flex items-baseline justify-between gap-3">
+        <h1 className="text-title tracking-normal">
+          Handyman · {openCount} open
+          {urgentCount > 0 ? (
+            <span className="text-warn"> · {urgentCount} urgent</span>
           ) : null}
         </h1>
-
-        <p className="note text-muted mt-3 leading-relaxed">
-          {viewer === "handyman"
-            ? "Work from the top. Tap a photo to see it big. Mark each one done, with a photo of it fixed when you can."
-            : viewer === "staff"
-              ? "Anything that needs fixing goes on this list. Ruben works it from the top. Mark one done when it's fixed."
-              : canBeast
-                ? "Every location. BEAST PRIORITY puts one at the top of Ruben's list."
-                : "Every location. Ruben works it from the top. Mark one done when it's fixed."}
-        </p>
       </header>
 
-      {escalated.length > 0 ? (
-        <section id="beast" className="mb-8">
-          <h2 className="card-title text-warn mb-3">
-            BEAST PRIORITY · {escalated.length}
-          </h2>
-          <ul className="space-y-3">
-            {escalated.map((item) => (
-              <HandymanCard
-                key={item.id}
-                item={item}
-                viewer={viewer}
-                showVenue={everyVenue}
-                canBeast={canBeast}
-              />
-            ))}
-          </ul>
-        </section>
-      ) : null}
+      <div className="mb-3 flex gap-2">
+        <LocationFilter
+          options={locationOptions}
+          value={filters.v ?? ""}
+          urgentOnly={Boolean(filters.u)}
+          total={openCount}
+        />
+        <Link
+          href={hrefWith(filters, { u: !filters.u })}
+          aria-pressed={Boolean(filters.u)}
+          className={`inline-flex min-h-12 shrink-0 items-center rounded-[6px] px-4 text-body ring-1 ring-inset whitespace-nowrap ${
+            filters.u ? "bg-warn text-on-warn ring-warn" : "ring-card-border hover:ring-muted"
+          }`}
+        >
+          Urgent only
+        </Link>
+      </div>
 
       <HandymanAddPanel
         viewer={viewer}
         venues={venues}
-        defaultVenueId={defaultVenueId}
-        startOpen={viewer === "staff"}
+        defaultVenueId=""
+        startOpen={false}
       />
 
-      {tallies.length > 0 ? (
-        <section className="mb-6">
-          <p className="label mb-2">By location · most overdue first</p>
-          <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
-            {tallies.map((t) => {
-              const on = filters.v === t.venueId;
-              return (
-                <li key={t.venueId}>
-                  <Link
-                    href={hrefWith(filters, { v: on ? undefined : t.venueId })}
-                    title={`${t.code} · ${t.open} open · ${t.overdue} late`}
-                    className={`block min-h-11 rounded-[6px] px-3 py-2.5 ring-1 ring-inset ${
-                      on ? "bg-ink text-paper ring-ink" : "bg-inset ring-transparent hover:ring-muted/40"
-                    }`}
-                  >
-                    <span className="flex items-baseline justify-between gap-2">
-                      <span className="text-title tracking-normal">{t.code}</span>
-                      <span className="text-title tabular-nums tracking-normal">
-                        {t.open}
-                      </span>
-                    </span>
-                    <span
-                      className={`label block ${
-                        t.overdue > 0 && !on ? "text-warn" : "text-current"
-                      }`}
-                    >
-                      {t.overdue > 0 ? `${t.overdue} late` : "on time"}
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      ) : null}
-
-      {/* Filters only once there is something to filter. */}
-      {openCount === 0 ? null : (
-      <nav aria-label="Filter" className="mb-4 flex flex-wrap gap-2">
-        <Link
-          href={hrefWith(filters, { late: !filters.late })}
-          className={chip(Boolean(filters.late))}
-        >
-          Overdue
-          <span className="tabular-nums opacity-70">{overdueInScope}</span>
-        </Link>
-        {PRIORITIES.map((p) =>
-          priorityCounts[p] > 0 || filters.p === p ? (
-            <Link
-              key={p}
-              href={hrefWith(filters, { p: filters.p === p ? undefined : p })}
-              className={chip(filters.p === p)}
-            >
-              {PRIORITY_LABEL[p].en}
-              <span className="tabular-nums opacity-70">
-                {priorityCounts[p]}
-              </span>
-            </Link>
-          ) : null,
-        )}
-        {filtered ? (
-          <Link href="/handyman" className="label hover:text-ink self-center px-2">
-            Show all ×
-          </Link>
-        ) : null}
-      </nav>
-      )}
-
-      <section>
-        <h2 className="card-title mb-3">
-          {filtered ? "Showing" : "Open"} · {list.length}
-        </h2>
-        {list.length === 0 ? (
-          <p className="note text-muted">
-            {filtered ? "Nothing matches." : "Nothing open. Add anything that needs fixing above."}
-          </p>
-        ) : (
-          <ul className="space-y-3">
-            {list.map((item) => (
-              <HandymanCard
+      {pinned.length > 0 ? (
+        <section className="panel ring-warn mb-4 px-4 py-1 ring-1">
+          <h2 className="label text-warn pt-3">
+            BEAST PRIORITY and urgent · {pinned.length}
+          </h2>
+          <ul>
+            {pinned.map((item) => (
+              <HandymanRow
                 key={item.id}
                 item={item}
                 viewer={viewer}
-                showVenue={everyVenue}
                 canBeast={canBeast}
               />
             ))}
           </ul>
-        )}
-      </section>
+        </section>
+      ) : null}
 
-      {done.length > 0 ? (
-        <details className="mt-8">
-          <summary className="card-title cursor-pointer">
-            Fixed in the last 30 days · {done.length}
-          </summary>
-          <ul className="mt-3 space-y-3">
-            {done.map((item) => (
-              <HandymanCard
+      {tasks.length > 0 ? (
+        <section className="panel mb-4 px-4 py-1">
+          <h2 className="label pt-3">CH Tasks for Ruben · {tasks.length}</h2>
+          <ul>
+            {tasks.map((t) => (
+              <TaskRow key={t.id} task={t} viewer={viewer} />
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {groups.map((g) => (
+        <section key={g.code} className="panel mb-4 px-4 py-1">
+          <h2 className="label pt-3">
+            <span className="text-ink">{g.code}</span>
+            {g.name && g.name !== g.code ? ` · ${g.name}` : ""} · {g.items.length}
+          </h2>
+          <ul>
+            {g.items.map((item) => (
+              <HandymanRow
                 key={item.id}
                 item={item}
                 viewer={viewer}
-                showVenue={everyVenue}
                 canBeast={canBeast}
               />
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      {shown === 0 ? (
+        <p className="note text-muted my-6">
+          {filters.v || filters.u ? (
+            <>
+              Nothing here.{" "}
+              <Link href="/handyman" className="underline">
+                Show everything
+              </Link>
+            </>
+          ) : (
+            "Nothing open. Add anything that needs fixing above."
+          )}
+        </p>
+      ) : null}
+
+      {notHandyman.length > 0 ? (
+        <details className="panel mb-4 px-4 py-1">
+          <summary className="label text-warn min-h-11 cursor-pointer py-3">
+            Not handyman work · {notHandyman.length} · needs someone else
+          </summary>
+          <ul>
+            {notHandyman.map((item) => (
+              <HandymanRow
+                key={item.id}
+                item={item}
+                viewer={viewer}
+                canBeast={canBeast}
+              />
+            ))}
+          </ul>
+        </details>
+      ) : null}
+
+      {done.length > 0 ? (
+        <details className="panel mb-4 px-4 py-1">
+          <summary className="label min-h-11 cursor-pointer py-3">
+            Fixed in the last 30 days · {done.length}
+          </summary>
+          <ul>
+            {done.map((item) => (
+              <HandymanRow key={item.id} item={item} viewer={viewer} />
             ))}
           </ul>
         </details>

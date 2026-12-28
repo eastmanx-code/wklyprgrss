@@ -342,6 +342,7 @@ function CommitmentRow({
       photos={photos}
       observed={observed}
       isAdmin={isAdmin}
+      handyman={item.handyman}
     />
   );
 }
