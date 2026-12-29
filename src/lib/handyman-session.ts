@@ -118,7 +118,9 @@ export async function handymanViewer(): Promise<HandymanViewer | null> {
  * only alongside a CH leader session.
  */
 const BEAST_COOKIE = "ww_beast";
-const BEAST_TTL_MS = 12 * 60 * 60 * 1000;
+// As long as the longest CH leader session (24h, lib/session.ts), so B's
+// rights never lapse while he is still signed in.
+const BEAST_TTL_MS = 24 * 60 * 60 * 1000;
 
 function beastMac(expires: number): string {
   return crypto
