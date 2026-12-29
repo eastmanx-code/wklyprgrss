@@ -831,20 +831,34 @@ p {
 
 /* HANDYMAN form system. Every field, label and button on the page is sized
    here once, so heights, insets and gaps cannot drift screen to screen:
-   fields and buttons are 48px, text inside a field sits 16px from both
-   edges, a label is 8px above its field. Unlayered on purpose so a stray
+   fields and buttons are 44px, text inside a field sits 16px from both
+   edges, a label is 8px above its field, fields are 20px apart and sections
+   24px. Caps only on venue names and job titles (.hm-caps); everything else
+   on the page reads in sentence case. Unlayered on purpose so a stray
    utility class cannot override it. */
+.hm,
+.hm * {
+  text-transform: none;
+}
+.hm .hm-caps,
+.hm .hm-caps * {
+  text-transform: uppercase;
+}
+.hm .label {
+  letter-spacing: 0.01em;
+}
 .hm .field {
+  display: block;
   font-size: 16px;
   padding: 0 16px;
 }
 .hm input.field,
 .hm select.field {
-  height: 48px;
-  min-height: 48px;
+  height: 44px;
+  min-height: 44px;
 }
 .hm textarea.field {
-  min-height: 96px;
+  min-height: 88px;
   padding: 12px 16px;
 }
 .hm select.field {
@@ -863,12 +877,23 @@ p {
 }
 .hm .btn,
 .hm .btn-ghost {
-  min-height: 48px;
+  min-height: 44px;
 }
 .hm .btn-ghost {
   padding: 0 16px;
-}
-.hm .btn-ghost {
   font-size: var(--t-body);
   letter-spacing: 0;
+}
+/* Remove: small red text, not a button that competes with Save. */
+.hm .hm-danger {
+  color: #e5484d;
+  font-size: var(--t-label);
+  min-height: 44px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+.hm .field::placeholder {
+  text-transform: none;
 }

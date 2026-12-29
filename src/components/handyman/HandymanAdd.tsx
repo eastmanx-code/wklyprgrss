@@ -97,7 +97,7 @@ export function HandymanAdd({
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {venues.length > 0 ? (
         <div className="space-y-2">
           <label className="label" htmlFor={venueFieldId}>
@@ -181,7 +181,7 @@ export function HandymanAdd({
               type="button"
               aria-pressed={priority === p}
               onClick={() => setPriority(p)}
-              className={`min-h-12 rounded-[4px] px-4 text-center ring-1 ring-inset ${
+              className={`min-h-11 rounded-[4px] px-4 text-center ring-1 ring-inset ${
                 priority === p
                   ? p === "urgent"
                     ? "bg-warn text-on-warn ring-warn"

@@ -78,7 +78,7 @@ export function HandymanView({
       {notHandymanUrgent > 0 ? (
         <a
           href="#not-handyman"
-          className="label text-warn mb-4 block hover:underline"
+          className="label text-warn mb-6 block hover:underline"
         >
           {notHandymanUrgent} urgent {notHandymanUrgent === 1 ? "job" : "jobs"}{" "}
           not handyman work · needs someone else ↓
@@ -86,7 +86,7 @@ export function HandymanView({
       ) : null}
 
       {pinned.length > 0 ? (
-        <section className="panel ring-warn mb-4 px-4 py-1 ring-1">
+        <section className="panel ring-warn mb-6 px-4 py-1 ring-1">
           <h2 className="label text-warn pt-3">
             BEAST PRIORITY and urgent · {pinned.length}
           </h2>
@@ -95,7 +95,7 @@ export function HandymanView({
       ) : null}
 
       {doneToday.length > 0 ? (
-        <details className="panel mb-4 px-4 py-1">
+        <details className="panel mb-6 px-4 py-1">
           <summary className="label hover:text-ink cursor-pointer py-3.5">
             Done today · {doneToday.length}
           </summary>
@@ -108,7 +108,7 @@ export function HandymanView({
       ) : null}
 
       {tasks.length > 0 ? (
-        <section className="panel mb-4 px-4 pt-0 pb-1">
+        <section className="panel mb-6 px-4 pt-0 pb-1">
           <h2 className="bg-surface sticky top-0 z-10 flex items-baseline justify-between gap-3 pt-4 pb-3 text-[22px] leading-tight font-bold text-ink">
             <span>CH Tasks for Ruben</span>
             <span className="label">{tasks.length}</span>
@@ -122,11 +122,11 @@ export function HandymanView({
       ) : null}
 
       {groups.map((g) => (
-        <section key={g.code} className="panel mb-4 px-4 pt-0 pb-1">
+        <section key={g.code} className="panel mb-6 px-4 pt-0 pb-1">
           {/* Each venue in its own card. Its full name, big, sticks to the
               top while its jobs scroll under it. */}
           <h2 className="bg-surface sticky top-0 z-10 flex items-baseline justify-between gap-3 pt-4 pb-3 text-[22px] leading-tight font-bold text-ink">
-            <span className="min-w-0 truncate">
+            <span className="hm-caps min-w-0 truncate">
               {g.code}
               {g.name && g.name !== g.code ? (
                 <span className="text-muted font-semibold"> · {g.name}</span>
@@ -158,7 +158,7 @@ export function HandymanView({
       {notHandyman.length > 0 ? (
         <details
           id="not-handyman"
-          className="panel mb-4 px-4 py-1"
+          className="panel mb-6 px-4 py-1"
           open={filters.f === "urgent"}
         >
           <summary className="label text-warn cursor-pointer py-3.5">
@@ -169,7 +169,7 @@ export function HandymanView({
       ) : null}
 
       {done.length > 0 ? (
-        <details className="panel mb-4 px-4 py-1">
+        <details className="panel mb-6 px-4 py-1">
           <summary className="label hover:text-ink cursor-pointer py-3.5">
             Fixed in the last 30 days · {done.length}
           </summary>

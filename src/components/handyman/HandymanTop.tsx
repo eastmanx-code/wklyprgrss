@@ -8,7 +8,7 @@ import Link from "@/components/Link";
 import { HandymanAdd } from "./HandymanAdd";
 import type { VenueOption, Viewer } from "./types";
 
-export type Filter = "urgent" | "beast" | "answer";
+export type Filter = "urgent" | "beast";
 
 export type Filters = { v?: string; f?: Filter };
 
@@ -88,14 +88,14 @@ export function HandymanTop({
       </div>
 
       {adding ? (
-        <section className="panel mt-4">
+        <section className="panel mt-6">
           <h2 className="card-title">Add a job</h2>
           <hr className="border-divider my-4 border-0 border-t" />
           <HandymanAdd viewer={viewer} venues={venues} defaultVenueId="" />
         </section>
       ) : null}
 
-      <div className="mt-4 grid grid-cols-2 gap-3">
+      <div className="mt-6 grid grid-cols-2 gap-3">
         <select
           aria-label="Location"
           className="field min-w-0"
@@ -120,7 +120,6 @@ export function HandymanTop({
           <option value="">All jobs</option>
           <option value="urgent">Urgent · {filterCounts.urgent}</option>
           <option value="beast">BEAST PRIORITY · {filterCounts.beast}</option>
-          <option value="answer">Needs answer · {filterCounts.answer}</option>
         </select>
       </div>
     </div>

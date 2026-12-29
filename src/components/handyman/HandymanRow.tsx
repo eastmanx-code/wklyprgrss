@@ -4,7 +4,6 @@ import { useEffect, useId, useState } from "react";
 
 import {
   addHandymanComment,
-  answerHandymanQuestion,
   editHandymanItem,
   bumpHandymanItem,
   clearBeastPriority,
@@ -110,8 +109,10 @@ function Line({
         done ? "text-muted line-through" : "text-ink"
       }`}
     >
-      <span className="text-muted">{code} &gt; </span>
-      {title}
+      <span className="hm-caps">
+        <span className="text-muted">{code} &gt; </span>
+        {title}
+      </span>
     </p>
   );
 }
@@ -164,7 +165,7 @@ function DonePanel({
   const { name, setName, remembered } = useName(viewer !== "handyman");
   const nameId = useId();
   return (
-    <div className="space-y-4 pb-4">
+    <div className="space-y-5 pb-6">
       <PhotoField
         itemId={itemId}
         kind="done"
@@ -212,58 +213,6 @@ function DonePanel({
   );
 }
 
-/** The reply to a question B asked on an item. */
-function AnswerBox({
-  viewer,
-  busy,
-  onSubmit,
-}: {
-  viewer: Viewer;
-  busy: boolean;
-  onSubmit: (data: FormData, name: string) => void;
-}) {
-  const [answer, setAnswer] = useState("");
-  const { name, setName, remembered } = useName(viewer !== "handyman");
-  const nameId = useId();
-  return (
-    <div className="mt-4 space-y-4">
-      <textarea
-        className="field resize-y"
-        rows={2}
-        maxLength={500}
-        placeholder="Your answer"
-        aria-label="Your answer"
-        value={answer}
-        onChange={(e) => setAnswer(e.target.value)}
-      />
-      {viewer !== "handyman" ? (
-        <SignedAs
-          key={remembered ?? ""}
-          id={nameId}
-          verb="Answering"
-          label="Your name"
-          name={name}
-          setName={setName}
-          remembered={remembered}
-        />
-      ) : null}
-      <button
-        type="button"
-        className="btn w-full sm:w-auto"
-        disabled={busy || answer.trim().length < 2}
-        onClick={() => {
-          const data = new FormData();
-          data.set("answer", answer);
-          data.set("by", name);
-          onSubmit(data, name);
-        }}
-      >
-        {busy ? "Saving…" : "Send answer"}
-      </button>
-    </div>
-  );
-}
-
 /** A note anyone leaves on a job. It lands in History with their name. */
 function CommentBox({
   viewer,
@@ -278,7 +227,7 @@ function CommentBox({
   const { name, setName, remembered } = useName(viewer !== "handyman");
   const ids = useId();
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <div>
         <label className="label" htmlFor={`${ids}-c`}>
           Comment
@@ -338,12 +287,15 @@ function EditPanel({
   busy,
   onCancel,
   onSubmit,
+  onRemove,
 }: {
   item: HandymanItem;
   venues: VenueOption[];
   busy: boolean;
   onCancel: () => void;
   onSubmit: (data: FormData) => void;
+  /** Admins only: take the job off the list. */
+  onRemove?: () => void;
 }) {
   const [title, setTitle] = useState(item.title);
   const [venueId, setVenueId] = useState(item.venueId);
@@ -353,7 +305,7 @@ function EditPanel({
   const [assignee, setAssignee] = useState(item.assignee ?? "");
   const ids = useId();
   return (
-    <div className="bg-inset space-y-4 rounded-[6px] p-4">
+    <div className="space-y-5">
       <div>
         <label className="label" htmlFor={`${ids}-t`}>
           The job
@@ -469,10 +421,20 @@ function EditPanel({
         >
           {busy ? "Saving…" : "Save"}
         </button>
-        <button type="button" className="btn-ghost" onClick={onCancel}>
+        <button type="button" className="btn-ghost flex-1" onClick={onCancel}>
           Cancel
         </button>
       </div>
+      {onRemove ? (
+        <button
+          type="button"
+          className="hm-danger"
+          disabled={busy}
+          onClick={onRemove}
+        >
+          Remove from the list
+        </button>
+      ) : null}
     </div>
   );
 }
@@ -504,7 +466,6 @@ export function HandymanRow({
     setEditing(false);
   });
   const open = !item.doneAt;
-  const needsAnswer = Boolean(item.question && !item.answer);
   const urgent = open && item.priority === "urgent";
 
   return (
@@ -543,7 +504,6 @@ export function HandymanRow({
               <Flag warn>BEAST PRIORITY</Flag>
             ) : null}
             {urgent ? <Flag warn>Urgent</Flag> : null}
-            {needsAnswer ? <Flag warn>Needs answer</Flag> : null}
             {item.trade !== "handyman" ? (
               <Flag warn>{TRADE[item.trade]} · not handyman</Flag>
             ) : null}
@@ -557,39 +517,33 @@ export function HandymanRow({
           </span>
         </button>
         {open && canBeast && !item.escalated ? (
+          // A small flag, not a second button: Done is the only solid
+          // button on a job. 44px tap area around an 18px mark.
           <button
             type="button"
-            className="btn-ghost text-warn min-h-12 shrink-0"
-            // A yellow outline so it reads as a live button, not a greyed one,
-            // and the same size as Done so the pair lines up down the list.
-            // Two short lines so the full words fit beside Done on a phone.
-            // Inline because the button class sets its own padding and fill.
-            style={{
-              padding: "0 6px",
-              width: 80,
-              whiteSpace: "normal",
-              lineHeight: 1.2,
-              textAlign: "center",
-              fontWeight: 600,
-              fontSize: "var(--t-label)",
-              letterSpacing: "var(--track-label)",
-              background: "transparent",
-              boxShadow: "inset 0 0 0 1.5px var(--color-warn)",
-            }}
+            className="text-warn hover:text-ink flex h-11 w-11 shrink-0 items-center justify-center"
             disabled={busy}
             aria-label="Make it BEAST PRIORITY"
-            title="BEAST PRIORITY"
+            title="Make it BEAST PRIORITY"
             onClick={() => void run(escalateHandymanItem)}
           >
-            Beast
-            <br />
-            priority
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 18 18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              aria-hidden="true"
+            >
+              <path d="M4 16V2.5M4 3h9.5l-2 3.5 2 3.5H4" strokeLinejoin="round" />
+            </svg>
           </button>
         ) : null}
         {open ? (
           <button
             type="button"
-            className={`min-h-12 shrink-0 ${
+            className={`shrink-0 ${
               doneOpen ? "btn-ghost bg-ink text-paper hover:bg-ink" : "btn"
             }`}
             style={{ padding: 0, width: 80 }}
@@ -615,8 +569,29 @@ export function HandymanRow({
         />
       ) : null}
 
-      {expanded ? (
-        <div className="space-y-4 pb-4">
+      {expanded && editing ? (
+        <div className="pt-2 pb-6">
+          <EditPanel
+            item={item}
+            venues={venues}
+            busy={busy}
+            onCancel={() => setEditing(false)}
+            onSubmit={(data) => void run(editHandymanItem, data)}
+            onRemove={
+              viewer === "admin"
+                ? () => {
+                    if (window.confirm("Take this off the list?")) {
+                      void run(removeHandymanItem);
+                    }
+                  }
+                : undefined
+            }
+          />
+        </div>
+      ) : null}
+
+      {expanded && !editing ? (
+        <div className="space-y-6 pt-2 pb-6">
           {item.photoUrls.length > 0 ? (
             <div className="flex flex-wrap gap-2">
               {item.photoUrls.map((url, i) => (
@@ -644,9 +619,9 @@ export function HandymanRow({
           ) : null}
 
           {item.question ? (
-            <div className="bg-inset rounded-[6px] p-4">
+            <div>
               <p className="note break-words">
-                <span className="text-warn font-medium">B asked: </span>
+                <span className="text-muted font-medium">B asked: </span>
                 {item.question}
               </p>
               {item.answer ? (
@@ -656,18 +631,7 @@ export function HandymanRow({
                   </span>
                   {item.answer}
                 </p>
-              ) : (
-                <AnswerBox
-                  viewer={viewer}
-                  busy={busy}
-                  onSubmit={(data, name) =>
-                    void run(answerHandymanQuestion, data).then((ok) => {
-                      if (ok && viewer !== "handyman" && name.trim())
-                        rememberName(name);
-                    })
-                  }
-                />
-              )}
+              ) : null}
             </div>
           ) : null}
 
@@ -776,18 +740,8 @@ export function HandymanRow({
             />
           ) : null}
 
-          {editing ? (
-            <EditPanel
-              item={item}
-              venues={venues}
-              busy={busy}
-              onCancel={() => setEditing(false)}
-              onSubmit={(data) => void run(editHandymanItem, data)}
-            />
-          ) : null}
-
           <div className="flex flex-wrap gap-3">
-            {open && !editing ? (
+            {open ? (
               <button
                 type="button"
                 className="btn-ghost"
@@ -828,10 +782,10 @@ export function HandymanRow({
                 Not fixed, reopen
               </button>
             ) : null}
-            {viewer === "admin" ? (
+            {viewer === "admin" && !open ? (
               <button
                 type="button"
-                className="btn-ghost text-muted"
+                className="hm-danger"
                 disabled={busy}
                 onClick={() => {
                   if (window.confirm("Take this off the list?")) {
@@ -839,7 +793,7 @@ export function HandymanRow({
                   }
                 }}
               >
-                Remove
+                Remove from the list
               </button>
             ) : null}
           </div>
