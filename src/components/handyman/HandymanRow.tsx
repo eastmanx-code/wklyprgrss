@@ -132,8 +132,8 @@ function Flag({
   );
 }
 
-/** Days since first listed. A yellow box once a job has waited a month. */
-export const AGING_DAYS = 30;
+/** Days since first listed. A yellow box once a job has waited 4 days. */
+export const AGING_DAYS = 4;
 function Age({ days }: { days: number }) {
   const text = days === 1 ? "1 day" : `${days} days`;
   return days >= AGING_DAYS ? (
