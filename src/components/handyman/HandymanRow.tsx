@@ -635,34 +635,19 @@ export function HandymanRow({
             </div>
           ) : null}
 
-          {item.trade !== "handyman" ? (
+          {item.escalated && open && item.escalationNote ? (
             <p className="note text-warn break-words">
-              Not handyman work: {TRADE[item.trade].toLowerCase()}. This one
-              needs someone else. Kept here so it is not lost.
-            </p>
-          ) : null}
-
-          {item.escalated && open ? (
-            <p className="note text-warn break-words">
-              <span className="font-medium">BEAST PRIORITY</span>
-              {item.escalationNote ? `: ${item.escalationNote}` : ""}
+              <span className="font-medium">BEAST PRIORITY: </span>
+              {item.escalationNote}
             </p>
           ) : null}
 
           <dl className="label grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[11px]">
-            <dt>Urgency</dt>
-            <dd className="text-ink">{PRIORITY_LABEL[item.priority].en}</dd>
             <dt>Added</dt>
             <dd className="text-ink">
               {item.createdLabel}
               {item.requestedBy ? ` · ${item.requestedBy}` : ""}
             </dd>
-            {item.firstFlaggedLabel ? (
-              <>
-                <dt>First flagged</dt>
-                <dd className="text-ink">{item.firstFlaggedLabel}</dd>
-              </>
-            ) : null}
             {item.walkLinked ? (
               <>
                 <dt>Walkthrough</dt>
