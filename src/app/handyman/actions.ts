@@ -308,6 +308,15 @@ export async function addHandymanItem(
   if (title.length > MAX_TITLE) return { error: "Keep it shorter." };
   if (!isPriority(priority)) return { error: "Pick how urgent it is." };
   if (!TRADES.includes(trade)) return { error: "Pick what kind of job it is." };
+  // Ruben never does plumbing, electrical, HVAC or refrigeration (B, Dec 28).
+  // Edit can still tag an existing job that way, so it shows as not
+  // handyman work.
+  if (["plumbing", "electrical", "refrigeration"].includes(trade)) {
+    return {
+      error:
+        "Ruben does not do plumbing, electrical, HVAC or refrigeration. Call the vendor in your venue's mainframe.",
+    };
+  }
   if (!requestedBy) {
     return { error: "Your first and last name, so Ruben knows who asked." };
   }

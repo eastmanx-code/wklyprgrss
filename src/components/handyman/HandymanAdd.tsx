@@ -163,11 +163,13 @@ export function HandymanAdd({
           onChange={(e) => setTrade(e.target.value)}
         >
           <option value="handyman">Handyman</option>
-          <option value="plumbing">Plumbing</option>
-          <option value="electrical">Electrical</option>
-          <option value="refrigeration">Refrigeration</option>
           <option value="cleaning">Cleaning</option>
         </select>
+        {/* Ruben never does these (B, Dec 28). They go to the venue's vendor. */}
+        <p className="label text-muted">
+          Ruben does not do plumbing, electrical, HVAC or refrigeration. Call
+          the vendor listed in your venue&apos;s mainframe.
+        </p>
       </div>
 
       <fieldset>
