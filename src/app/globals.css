@@ -833,20 +833,8 @@ p {
    here once, so heights, insets and gaps cannot drift screen to screen:
    fields and buttons are 44px, text inside a field sits 16px from both
    edges, a label is 8px above its field, fields are 20px apart and sections
-   24px. Caps only on venue names and job titles (.hm-caps); everything else
-   on the page reads in sentence case. Unlayered on purpose so a stray
-   utility class cannot override it. */
-.hm,
-.hm * {
-  text-transform: none;
-}
-.hm .hm-caps,
-.hm .hm-caps * {
-  text-transform: uppercase;
-}
-.hm .label {
-  letter-spacing: 0.01em;
-}
+   24px. Caps everywhere, like the rest of the app. Unlayered on purpose so
+   a stray utility class cannot override it. */
 .hm .field {
   display: block;
   font-size: 16px;
@@ -893,7 +881,4 @@ p {
   border: none;
   padding: 0;
   cursor: pointer;
-}
-.hm .field::placeholder {
-  text-transform: none;
 }
