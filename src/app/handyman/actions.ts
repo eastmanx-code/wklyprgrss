@@ -115,6 +115,11 @@ function actorOf(who: HandymanViewer, given: string): string {
   return who.viewer === "admin" ? "CH leader" : "Venue staff";
 }
 
+/** B's own PIN may mark a job done without a photo. Everyone else needs one. */
+async function photoOptional(who: HandymanViewer): Promise<boolean> {
+  return who.viewer === "admin" && (await mayBeast());
+}
+
 /** Who did it: Ruben by his PIN, anyone else by the full name they give. */
 function doerName(who: HandymanViewer, given: string): string | null {
   if (who.viewer === "handyman") return who.name;
@@ -344,8 +349,11 @@ export async function markHandymanDone(
   if (photoPath && !photoPath.startsWith(`handyman/done/${id}-`)) {
     return { error: "That photo did not upload. Try again." };
   }
-  // Every Done stands on a photo of the job fixed (B, Dec 28).
-  if (!photoPath) return { error: "Add a photo of it fixed first." };
+  // Every Done stands on a photo of the job fixed (B, Dec 28). B's own PIN
+  // can close one without, for jobs he saw done himself.
+  if (!photoPath && !(await photoOptional(who))) {
+    return { error: "Add a photo of it fixed first." };
+  }
   const { error } = await db()
     .from("handyman_items")
     .update({
@@ -599,7 +607,9 @@ export async function completeRubenTask(
     active: boolean;
   } | null;
   if (!t || !t.active || t.done_at) return { error: "That task is not open." };
-  if (!photoPath) return { error: "Add a photo of it done first." };
+  if (!photoPath && !(await photoOptional(who))) {
+    return { error: "Add a photo of it done first." };
+  }
   const { error } = await db()
     .from("followups")
     .update({
