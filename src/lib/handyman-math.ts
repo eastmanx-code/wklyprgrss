@@ -79,15 +79,15 @@ export type WorkRow = {
 };
 
 /**
- * Ruben's order: BEAST PRIORITY first, then urgency, then oldest. One list he
- * can work from the top. HANDYMAN shows no due dates, so none sort it.
+ * Ruben's order: BEAST PRIORITY first, then oldest on top (B, Dec 28). Pass
+ * createdAt as the day the job was first listed, not the day it was typed
+ * into HANDYMAN, or a backlog loaded in one go all ties.
  */
 export function workOrder<T extends WorkRow>(rows: T[]): T[] {
-  const rank = (p: Priority) => PRIORITIES.indexOf(p);
   return [...rows].sort(
     (a, b) =>
       Number(b.escalated) - Number(a.escalated) ||
-      rank(a.priority) - rank(b.priority) ||
+      a.createdAt.slice(0, 10).localeCompare(b.createdAt.slice(0, 10)) ||
       a.createdAt.localeCompare(b.createdAt),
   );
 }

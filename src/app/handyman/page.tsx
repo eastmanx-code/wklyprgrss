@@ -137,7 +137,10 @@ export default async function HandymanPage({
     })),
   });
 
-  const all = workOrder(open.map((r) => ({ ...toItem(r), createdAt: r.createdAt })));
+  // Oldest on top, by the day each job was first listed.
+  const all = workOrder(
+    open.map((r) => ({ ...toItem(r), createdAt: r.firstFlagged ?? r.createdAt })),
+  );
   // Handyman work is Ruben's list. The rest stays on record, for B.
   const handy = all.filter((i) => i.trade === "handyman");
   const notHandy = all.filter((i) => i.trade !== "handyman");
