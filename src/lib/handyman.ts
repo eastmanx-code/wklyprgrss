@@ -16,7 +16,8 @@ export type HandymanEvent = {
     | "removed"
     | "answered"
     | "retagged"
-    | "edited";
+    | "edited"
+    | "comment";
   actor: string;
   at: string;
   note: string | null;

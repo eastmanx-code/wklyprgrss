@@ -63,7 +63,7 @@ export function HandymanView({
   );
 
   return (
-    <main className="mx-auto max-w-2xl">
+    <main className="hm mx-auto max-w-2xl">
       <HandymanTop
         viewer={viewer}
         openCount={openCount}
@@ -76,9 +76,12 @@ export function HandymanView({
       />
 
       {notHandymanUrgent > 0 ? (
-        <a href="#not-handyman" className="label text-warn mb-4 block hover:underline">
-          {notHandymanUrgent} urgent {notHandymanUrgent === 1 ? "job" : "jobs"} not
-          handyman work · needs someone else ↓
+        <a
+          href="#not-handyman"
+          className="label text-warn mb-4 block hover:underline"
+        >
+          {notHandymanUrgent} urgent {notHandymanUrgent === 1 ? "job" : "jobs"}{" "}
+          not handyman work · needs someone else ↓
         </a>
       ) : null}
 
@@ -96,7 +99,11 @@ export function HandymanView({
           <summary className="label hover:text-ink cursor-pointer py-3.5">
             Done today · {doneToday.length}
           </summary>
-          <ul>{doneToday.map((item) => <HandymanRow key={item.id} item={item} viewer={viewer} />)}</ul>
+          <ul>
+            {doneToday.map((item) => (
+              <HandymanRow key={item.id} item={item} viewer={viewer} />
+            ))}
+          </ul>
         </details>
       ) : null}
 
@@ -127,7 +134,9 @@ export function HandymanView({
             </span>
             <span className="label shrink-0">{g.items.length}</span>
           </h2>
-          <ul className="border-divider border-0 border-t">{g.items.map(row)}</ul>
+          <ul className="border-divider border-0 border-t">
+            {g.items.map(row)}
+          </ul>
         </section>
       ))}
 
@@ -147,7 +156,11 @@ export function HandymanView({
       ) : null}
 
       {notHandyman.length > 0 ? (
-        <details id="not-handyman" className="panel mb-4 px-4 py-1" open={filters.f === "urgent"}>
+        <details
+          id="not-handyman"
+          className="panel mb-4 px-4 py-1"
+          open={filters.f === "urgent"}
+        >
           <summary className="label text-warn cursor-pointer py-3.5">
             Not handyman work · {notHandyman.length} · needs someone else
           </summary>
@@ -160,7 +173,11 @@ export function HandymanView({
           <summary className="label hover:text-ink cursor-pointer py-3.5">
             Fixed in the last 30 days · {done.length}
           </summary>
-          <ul>{done.map((item) => <HandymanRow key={item.id} item={item} viewer={viewer} />)}</ul>
+          <ul>
+            {done.map((item) => (
+              <HandymanRow key={item.id} item={item} viewer={viewer} />
+            ))}
+          </ul>
         </details>
       ) : null}
     </main>

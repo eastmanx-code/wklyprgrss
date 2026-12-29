@@ -103,6 +103,14 @@ export default async function HandymanPage({
     requestedBy: r.requestedBy,
     createdLabel: shortDate(r.createdAt, thisYear),
     firstFlaggedLabel: r.firstFlagged ? shortDate(r.firstFlagged, thisYear) : null,
+    ageDays: Math.max(
+      0,
+      Math.round(
+        (Date.parse(`${today}T00:00:00Z`) -
+          Date.parse(`${(r.firstFlagged ?? todayOf(r.createdAt)).slice(0, 10)}T00:00:00Z`)) /
+          86_400_000,
+      ),
+    ),
     source: r.source,
     walkLinked: r.source === "walk" && Boolean(r.sourceRef),
     trade: r.trade,

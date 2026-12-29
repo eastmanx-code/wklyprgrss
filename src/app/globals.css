@@ -828,3 +828,47 @@ p {
     box-shadow: inset 0 0 0 1px var(--color-ink);
   }
 }
+
+/* HANDYMAN form system. Every field, label and button on the page is sized
+   here once, so heights, insets and gaps cannot drift screen to screen:
+   fields and buttons are 48px, text inside a field sits 16px from both
+   edges, a label is 8px above its field. Unlayered on purpose so a stray
+   utility class cannot override it. */
+.hm .field {
+  font-size: 16px;
+  padding: 0 16px;
+}
+.hm input.field,
+.hm select.field {
+  height: 48px;
+  min-height: 48px;
+}
+.hm textarea.field {
+  min-height: 96px;
+  padding: 12px 16px;
+}
+.hm select.field {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5 6 8.5 10 4.5' fill='none' stroke='%238a8a8a' stroke-width='1.6' stroke-linecap='square'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 12px 12px;
+}
+.hm label.label,
+.hm legend.label {
+  display: block;
+  margin-bottom: 8px;
+}
+.hm .btn,
+.hm .btn-ghost {
+  min-height: 48px;
+}
+.hm .btn-ghost {
+  padding: 0 16px;
+}
+.hm .btn-ghost {
+  font-size: var(--t-body);
+  letter-spacing: 0;
+}

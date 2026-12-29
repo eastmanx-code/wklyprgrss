@@ -87,7 +87,7 @@ export function PhotoField({
       />
       <button
         type="button"
-        className="btn-ghost min-h-11"
+        className="btn-ghost"
         disabled={uploading}
         onClick={() => input.current?.click()}
       >
@@ -96,7 +96,7 @@ export function PhotoField({
       {path && !uploading ? (
         <button
           type="button"
-          className="btn-ghost min-h-11"
+          className="btn-ghost"
           onClick={() => {
             setPath(null);
             setPreview(null);

@@ -32,12 +32,17 @@ import { todayPacific } from "@/lib/walkthroughs";
 
 export type ActionState = { error: string | null; ok?: boolean };
 
-const UUID =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const MAX_TITLE = 300;
 const MAX_NOTE = 500;
 const MAX_NAME = 80;
-const TRADES = ["handyman", "plumbing", "electrical", "refrigeration", "cleaning"];
+const TRADES = [
+  "handyman",
+  "plumbing",
+  "electrical",
+  "refrigeration",
+  "cleaning",
+];
 
 function clean(value: FormDataEntryValue | null): string {
   return String(value ?? "")
@@ -77,7 +82,8 @@ type EventKind =
   | "bumped"
   | "removed"
   | "answered"
-  | "edited";
+  | "edited"
+  | "comment";
 
 /**
  * The history row. Written after every change and never edited, so a reopen
@@ -90,19 +96,22 @@ async function logEvent(
   note: string | null = null,
   photoPath: string | null = null,
 ) {
-  await db().from("handyman_events").insert({
-    item_id: itemId,
-    kind,
-    actor,
-    note: note || null,
-    photo_path: photoPath || null,
-  });
+  await db()
+    .from("handyman_events")
+    .insert({
+      item_id: itemId,
+      kind,
+      actor,
+      note: note || null,
+      photo_path: photoPath || null,
+    });
 }
 
 /** A name for the history when none was typed: the role, never blank. */
 function actorOf(who: HandymanViewer, given: string): string {
   if (who.viewer === "handyman") return who.name;
-  if (given && given.length <= MAX_NAME && !fullNameProblem(given)) return given;
+  if (given && given.length <= MAX_NAME && !fullNameProblem(given))
+    return given;
   return who.viewer === "admin" ? "CH leader" : "Venue staff";
 }
 
@@ -124,8 +133,11 @@ async function walkPropertyOf(commitmentId: string): Promise<string | null> {
     .select("walkthroughs(property_id)")
     .eq("id", commitmentId)
     .maybeSingle();
-  const w = (data as { walkthroughs: { property_id: string } | { property_id: string }[] | null } | null)
-    ?.walkthroughs;
+  const w = (
+    data as {
+      walkthroughs: { property_id: string } | { property_id: string }[] | null;
+    } | null
+  )?.walkthroughs;
   const one = Array.isArray(w) ? w[0] : w;
   return one?.property_id ?? null;
 }
@@ -136,7 +148,8 @@ async function signWalkFromHandyman(
   note: string | null,
   photoPath: string | null,
 ) {
-  if (row.source !== "walk" || !row.source_ref || !UUID.test(row.source_ref)) return;
+  if (row.source !== "walk" || !row.source_ref || !UUID.test(row.source_ref))
+    return;
   const { data } = await db()
     .from("walk_commitments")
     .update({
@@ -149,27 +162,32 @@ async function signWalkFromHandyman(
     .select("id");
   if (!data || data.length === 0) return;
   if (photoPath) {
-    await db().from("walk_photos").insert({
-      commitment_id: row.source_ref,
-      path: photoPath,
-      uploaded_by: by.slice(0, 80),
-    });
+    await db()
+      .from("walk_photos")
+      .insert({
+        commitment_id: row.source_ref,
+        path: photoPath,
+        uploaded_by: by.slice(0, 80),
+      });
   }
   const propertyId = await walkPropertyOf(row.source_ref);
   if (propertyId) {
-    await db().from("walk_events").insert({
-      property_id: propertyId,
-      commitment_id: row.source_ref,
-      kind: "signed",
-      actor: by.slice(0, 80),
-      detail: "from HANDYMAN",
-    });
+    await db()
+      .from("walk_events")
+      .insert({
+        property_id: propertyId,
+        commitment_id: row.source_ref,
+        kind: "signed",
+        actor: by.slice(0, 80),
+        detail: "from HANDYMAN",
+      });
     revalidatePath("/walkthroughs");
   }
 }
 
 async function reopenWalkFromHandyman(row: Row, by: string) {
-  if (row.source !== "walk" || !row.source_ref || !UUID.test(row.source_ref)) return;
+  if (row.source !== "walk" || !row.source_ref || !UUID.test(row.source_ref))
+    return;
   await db()
     .from("walk_commitments")
     .update({
@@ -181,13 +199,15 @@ async function reopenWalkFromHandyman(row: Row, by: string) {
     .eq("id", row.source_ref);
   const propertyId = await walkPropertyOf(row.source_ref);
   if (propertyId) {
-    await db().from("walk_events").insert({
-      property_id: propertyId,
-      commitment_id: row.source_ref,
-      kind: "reopened",
-      actor: by.slice(0, 80),
-      detail: "from HANDYMAN",
-    });
+    await db()
+      .from("walk_events")
+      .insert({
+        property_id: propertyId,
+        commitment_id: row.source_ref,
+        kind: "reopened",
+        actor: by.slice(0, 80),
+        detail: "from HANDYMAN",
+      });
     revalidatePath("/walkthroughs");
   }
 }
@@ -260,7 +280,8 @@ export async function addHandymanItem(
   const priority = clean(formData.get("priority"));
   const photoPath = clean(formData.get("photoPath"));
   const trade = clean(formData.get("trade")) || "handyman";
-  const locationDetail = clean(formData.get("where")).slice(0, MAX_TITLE) || null;
+  const locationDetail =
+    clean(formData.get("where")).slice(0, MAX_TITLE) || null;
   const requestedBy = doerName(who, clean(formData.get("requestedBy")));
 
   if (!UUID.test(id)) return { error: "Something went wrong. Try again." };
@@ -312,7 +333,8 @@ export async function markHandymanDone(
   const who = await handymanViewer();
   if (!who) return { error: "Sign in first." };
   const doneBy = doerName(who, clean(formData.get("doneBy")));
-  if (!doneBy) return { error: "Your first and last name, so we know who fixed it." };
+  if (!doneBy)
+    return { error: "Your first and last name, so we know who fixed it." };
   const id = clean(formData.get("id"));
   const note = String(formData.get("note") ?? "").trim();
   const photoPath = clean(formData.get("photoPath"));
@@ -367,7 +389,9 @@ export async function reopenHandymanItem(
     row.id,
     "reopened",
     reopenedBy,
-    String(formData.get("note") ?? "").trim().slice(0, MAX_NOTE) || null,
+    String(formData.get("note") ?? "")
+      .trim()
+      .slice(0, MAX_NOTE) || null,
   );
   await reopenWalkFromHandyman(row, reopenedBy);
   refresh();
@@ -402,7 +426,12 @@ export async function escalateHandymanItem(
     })
     .eq("id", row.id);
   if (error) return { error: "Could not save that. Try again." };
-  await logEvent(row.id, "escalated", actorOf(who, clean(formData.get("by"))), note || null);
+  await logEvent(
+    row.id,
+    "escalated",
+    actorOf(who, clean(formData.get("by"))),
+    note || null,
+  );
   refresh();
   return { error: null, ok: true };
 }
@@ -432,6 +461,30 @@ export async function bumpHandymanItem(
     .eq("id", row.id);
   if (error) return { error: "Could not bump that. Try again." };
   await logEvent(row.id, "bumped", actorOf(who, clean(formData.get("by"))));
+  refresh();
+  return { error: null, ok: true };
+}
+
+/** Anyone's note on a job. It changes nothing on the job: it goes in History. */
+export async function addHandymanComment(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const who = await handymanViewer();
+  if (!who) return { error: "Sign in first." };
+  const row = await loadRow(clean(formData.get("id")));
+  if (!row) return { error: "That item is gone." };
+  const note = String(formData.get("note") ?? "").trim();
+  if (note.length < 2) return { error: "Write a comment first." };
+  if (note.length > MAX_NOTE) return { error: "Keep it shorter." };
+  const by = doerName(who, clean(formData.get("by")));
+  if (!by)
+    return { error: "Your first and last name, so we know who wrote it." };
+  await logEvent(row.id, "comment", by, note);
+  await db()
+    .from("handyman_items")
+    .update({ updated_at: new Date().toISOString() })
+    .eq("id", row.id);
   refresh();
   return { error: null, ok: true };
 }
@@ -476,7 +529,12 @@ export async function clearBeastPriority(
     })
     .eq("id", row.id);
   if (error) return { error: "Could not save that. Try again." };
-  await logEvent(row.id, "escalated", actorOf(who, clean(formData.get("by"))), "Taken off BEAST PRIORITY");
+  await logEvent(
+    row.id,
+    "escalated",
+    actorOf(who, clean(formData.get("by"))),
+    "Taken off BEAST PRIORITY",
+  );
   refresh();
   return { error: null, ok: true };
 }
@@ -494,7 +552,8 @@ export async function answerHandymanQuestion(
   if (answer.length < 2) return { error: "Write an answer first." };
   if (answer.length > MAX_NOTE) return { error: "Keep it shorter." };
   const by = doerName(who, clean(formData.get("by")));
-  if (!by) return { error: "Your first and last name, so B knows who answered." };
+  if (!by)
+    return { error: "Your first and last name, so B knows who answered." };
   const { error } = await db()
     .from("handyman_items")
     .update({
@@ -520,8 +579,11 @@ export async function completeRubenTask(
   const id = clean(formData.get("id"));
   if (!UUID.test(id)) return { error: "Something went wrong. Try again." };
   const doneBy = doerName(who, clean(formData.get("doneBy")));
-  if (!doneBy) return { error: "Your first and last name, so we know who did it." };
-  const note = String(formData.get("note") ?? "").trim().slice(0, MAX_NOTE);
+  if (!doneBy)
+    return { error: "Your first and last name, so we know who did it." };
+  const note = String(formData.get("note") ?? "")
+    .trim()
+    .slice(0, MAX_NOTE);
   const photoPath = clean(formData.get("photoPath"));
   if (photoPath && !photoPath.startsWith(`handyman/done/${id}-`)) {
     return { error: "That photo did not upload. Try again." };
@@ -531,7 +593,11 @@ export async function completeRubenTask(
     .select("id, needs_photo, done_at, active")
     .eq("id", id)
     .maybeSingle();
-  const t = task as { needs_photo: boolean; done_at: string | null; active: boolean } | null;
+  const t = task as {
+    needs_photo: boolean;
+    done_at: string | null;
+    active: boolean;
+  } | null;
   if (!t || !t.active || t.done_at) return { error: "That task is not open." };
   if (!photoPath) return { error: "Add a photo of it done first." };
   const { error } = await db()
@@ -565,7 +631,9 @@ export async function editHandymanItem(
   if (!UUID.test(id)) return { error: "Something went wrong. Try again." };
   const { data: current } = await db()
     .from("handyman_items")
-    .select("id, venue_id, title, priority, trade, location_detail, assignee, active")
+    .select(
+      "id, venue_id, title, priority, trade, location_detail, assignee, active",
+    )
     .eq("id", id)
     .maybeSingle();
   const cur = current as {
@@ -592,13 +660,19 @@ export async function editHandymanItem(
   if (!TRADES.includes(trade)) return { error: "Pick what kind of job it is." };
 
   const changes: string[] = [];
-  const update: Record<string, unknown> = { updated_at: new Date().toISOString() };
+  const update: Record<string, unknown> = {
+    updated_at: new Date().toISOString(),
+  };
   if (title !== cur.title) {
     changes.push(`title was "${cur.title}"`);
     update.title = title;
   }
   if (venueId !== cur.venue_id) {
-    const { data: venue } = await db().from("venues").select("code").eq("id", venueId).maybeSingle();
+    const { data: venue } = await db()
+      .from("venues")
+      .select("code")
+      .eq("id", venueId)
+      .maybeSingle();
     if (!venue) return { error: "That venue is not available." };
     changes.push(`moved to ${(venue as { code: string }).code}`);
     update.venue_id = venueId;
@@ -622,9 +696,17 @@ export async function editHandymanItem(
   }
   if (changes.length === 0) return { error: null, ok: true };
 
-  const { error } = await db().from("handyman_items").update(update).eq("id", id);
+  const { error } = await db()
+    .from("handyman_items")
+    .update(update)
+    .eq("id", id);
   if (error) return { error: "Could not save that. Try again." };
-  await logEvent(id, "edited", actorOf(who, clean(formData.get("by"))), changes.join("; "));
+  await logEvent(
+    id,
+    "edited",
+    actorOf(who, clean(formData.get("by"))),
+    changes.join("; "),
+  );
   refresh();
   return { error: null, ok: true };
 }
