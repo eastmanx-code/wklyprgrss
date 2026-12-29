@@ -1,0 +1,48 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Supabase__execute_sql",
+      "mcp__Supabase__list_tables",
+      "mcp__Supabase__get_project",
+      "mcp__Supabase__query_logs",
+      "mcp__Superhuman_Mail__list_accounts",
+      "mcp__Superhuman_Mail__list_threads",
+      "mcp__Superhuman_Mail__get_thread",
+      "mcp__Superhuman_Mail__get_message",
+      "mcp__Superhuman_Mail__get_draft",
+      "mcp__Superhuman_Mail__get_draft_send_status",
+      "mcp__Superhuman_Mail__list_drafts",
+      "mcp__Superhuman_Mail__query_email_and_calendar",
+      "mcp__Superhuman_Mail__list_calendar_events",
+      "mcp__Netlify__netlify-deploy-services-reader",
+      "mcp__Netlify__netlify-project-services-reader",
+      "mcp__Netlify__netlify-observability-services-reader",
+      "mcp__Netlify__netlify-team-services-reader",
+      "mcp__Netlify__netlify-user-services-reader",
+      "mcp__Claude_Code_Remote__read_documentation",
+      "ReadNotifications",
+      "Bash(git status*)",
+      "Bash(git log*)",
+      "Bash(git diff*)",
+      "Bash(git show*)",
+      "Bash(git fetch*)",
+      "Bash(git branch*)",
+      "Bash(gh api repos/eastmanx-code/wklyprgrss/*)",
+      "Bash(npx tsc*)",
+      "Bash(npx eslint*)",
+      "Bash(npm run lint*)",
+      "Bash(npm run check-handyman-layout*)",
+      "Bash(node /tmp/claude-0/*)"
+    ],
+    "ask": [
+      "Bash(gh api -X *)",
+      "Bash(gh api * -X *)",
+      "Bash(gh api * --method *)",
+      "Bash(gh api * -f *)",
+      "Bash(gh api * -F *)",
+      "Bash(gh api * --field *)",
+      "Bash(gh api * --raw-field *)",
+      "Bash(gh api * --input *)"
+    ]
+  }
+}
