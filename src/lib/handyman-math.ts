@@ -74,23 +74,20 @@ export function cleanTitle(raw: string): string {
 export type WorkRow = {
   id: string;
   priority: Priority;
-  due: string;
   escalated: boolean;
   createdAt: string;
 };
 
 /**
- * Ruben's order: escalated first, then most days late, then priority, then
- * soonest due, then oldest. One list he can work from the top.
+ * Ruben's order: BEAST PRIORITY first, then urgency, then oldest. One list he
+ * can work from the top. HANDYMAN shows no due dates, so none sort it.
  */
-export function workOrder<T extends WorkRow>(rows: T[], today: string): T[] {
+export function workOrder<T extends WorkRow>(rows: T[]): T[] {
   const rank = (p: Priority) => PRIORITIES.indexOf(p);
   return [...rows].sort(
     (a, b) =>
       Number(b.escalated) - Number(a.escalated) ||
-      daysLate(b.due, today, false) - daysLate(a.due, today, false) ||
       rank(a.priority) - rank(b.priority) ||
-      a.due.localeCompare(b.due) ||
       a.createdAt.localeCompare(b.createdAt),
   );
 }

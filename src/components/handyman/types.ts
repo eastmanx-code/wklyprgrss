@@ -23,14 +23,9 @@ export type HandymanItem = {
   title: string;
   detail: string | null;
   priority: Priority;
-  due: string;
-  dueLabel: string;
-  daysLate: number;
-  /** Due within three days and not late yet: the due date shows on the line. */
-  dueSoon: boolean;
   photoUrls: string[];
   requestedBy: string | null;
-  /** The day it came onto HANDYMAN. The due date counts from here. */
+  /** The day it came onto HANDYMAN. */
   createdLabel: string;
   /** When the problem was first raised anywhere, shown on its own. */
   firstFlaggedLabel: string | null;
@@ -71,8 +66,6 @@ export type TaskItem = {
   venueCode: string;
   title: string;
   detail: string | null;
-  dueLabel: string;
-  daysLate: number;
   needsPhoto: boolean;
 };
 

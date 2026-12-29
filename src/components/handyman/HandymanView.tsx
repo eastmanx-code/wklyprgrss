@@ -76,14 +76,14 @@ export function HandymanView({
       />
 
       {notHandymanUrgent > 0 ? (
-        <a href="#not-handyman" className="label text-warn mb-6 block hover:underline">
+        <a href="#not-handyman" className="label text-warn mb-4 block hover:underline">
           {notHandymanUrgent} urgent {notHandymanUrgent === 1 ? "job" : "jobs"} not
           handyman work · needs someone else ↓
         </a>
       ) : null}
 
       {pinned.length > 0 ? (
-        <section className="panel ring-warn mb-8 px-4 py-1 ring-1">
+        <section className="panel ring-warn mb-4 px-4 py-1 ring-1">
           <h2 className="label text-warn pt-3">
             BEAST PRIORITY and urgent · {pinned.length}
           </h2>
@@ -92,8 +92,8 @@ export function HandymanView({
       ) : null}
 
       {doneToday.length > 0 ? (
-        <details className="mb-8">
-          <summary className="label hover:text-ink min-h-11 cursor-pointer py-3">
+        <details className="panel mb-4 px-4 py-1">
+          <summary className="label hover:text-ink cursor-pointer py-3.5">
             Done today · {doneToday.length}
           </summary>
           <ul>{doneToday.map((item) => <HandymanRow key={item.id} item={item} viewer={viewer} />)}</ul>
@@ -101,8 +101,8 @@ export function HandymanView({
       ) : null}
 
       {tasks.length > 0 ? (
-        <section className="mb-8">
-          <h2 className="bg-paper sticky top-0 z-10 flex items-baseline justify-between gap-3 py-3 text-[22px] leading-tight font-bold text-ink">
+        <section className="panel mb-4 px-4 pt-0 pb-1">
+          <h2 className="bg-surface sticky top-0 z-10 flex items-baseline justify-between gap-3 pt-4 pb-3 text-[22px] leading-tight font-bold text-ink">
             <span>CH Tasks for Ruben</span>
             <span className="label">{tasks.length}</span>
           </h2>
@@ -115,12 +115,15 @@ export function HandymanView({
       ) : null}
 
       {groups.map((g) => (
-        <section key={g.code} className="mb-8">
-          {/* The venue's full name, big, sticking to the top while its jobs
-              scroll under it. */}
-          <h2 className="bg-paper sticky top-0 z-10 flex items-baseline justify-between gap-3 pt-2 pb-3 text-[22px] leading-tight font-bold text-ink">
+        <section key={g.code} className="panel mb-4 px-4 pt-0 pb-1">
+          {/* Each venue in its own card. Its full name, big, sticks to the
+              top while its jobs scroll under it. */}
+          <h2 className="bg-surface sticky top-0 z-10 flex items-baseline justify-between gap-3 pt-4 pb-3 text-[22px] leading-tight font-bold text-ink">
             <span className="min-w-0 truncate">
-              {g.name && g.name !== g.code ? g.name : g.code}
+              {g.code}
+              {g.name && g.name !== g.code ? (
+                <span className="text-muted font-semibold"> · {g.name}</span>
+              ) : null}
             </span>
             <span className="label shrink-0">{g.items.length}</span>
           </h2>
@@ -144,8 +147,8 @@ export function HandymanView({
       ) : null}
 
       {notHandyman.length > 0 ? (
-        <details id="not-handyman" className="panel mb-8 px-4 py-1" open={filters.f === "urgent"}>
-          <summary className="label text-warn min-h-11 cursor-pointer py-3">
+        <details id="not-handyman" className="panel mb-4 px-4 py-1" open={filters.f === "urgent"}>
+          <summary className="label text-warn cursor-pointer py-3.5">
             Not handyman work · {notHandyman.length} · needs someone else
           </summary>
           <ul>{notHandyman.map(row)}</ul>
@@ -153,8 +156,8 @@ export function HandymanView({
       ) : null}
 
       {done.length > 0 ? (
-        <details className="mb-8">
-          <summary className="label hover:text-ink min-h-11 cursor-pointer py-3">
+        <details className="panel mb-4 px-4 py-1">
+          <summary className="label hover:text-ink cursor-pointer py-3.5">
             Fixed in the last 30 days · {done.length}
           </summary>
           <ul>{done.map((item) => <HandymanRow key={item.id} item={item} viewer={viewer} />)}</ul>

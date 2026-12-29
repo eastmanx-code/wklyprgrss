@@ -50,7 +50,7 @@ export function HandymanTop({
   const go = (change: Partial<Filters>) => router.push(hrefWith(filters, change));
 
   return (
-    <div className="mb-6">
+    <div className="mb-4">
       {/* Left-aligned: the menu disc sits at the top right on a phone. */}
       <div className="flex min-h-11 items-center gap-x-4 pr-16 sm:pr-0">
         {viewer === "handyman" ? (
@@ -94,7 +94,7 @@ export function HandymanTop({
         </section>
       ) : null}
 
-      <div className="mt-4 grid grid-cols-2 gap-2">
+      <div className="mt-4 grid grid-cols-2 gap-3">
         <select
           aria-label="Location"
           className="field min-h-11 min-w-0"
