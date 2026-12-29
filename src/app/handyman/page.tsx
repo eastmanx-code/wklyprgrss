@@ -10,9 +10,9 @@ import {
   rubenTasks,
   type HandymanRow,
 } from "@/lib/handyman";
-import { byVenueOrder, daysLate, workOrder } from "@/lib/handyman-math";
+import { byVenueOrder, workOrder } from "@/lib/handyman-math";
 import { handymanViewer, mayBeast } from "@/lib/handyman-session";
-import { dueLabel, todayPacific } from "@/lib/walkthroughs";
+import { todayPacific } from "@/lib/walkthroughs";
 
 export const dynamic = "force-dynamic";
 
@@ -97,14 +97,6 @@ export default async function HandymanPage({
     title: r.title,
     detail: r.detail,
     priority: r.priority,
-    due: r.due,
-    dueLabel: dueLabel(r.due),
-    daysLate: daysLate(r.due, today, Boolean(r.doneAt)),
-    dueSoon:
-      !r.doneAt &&
-      daysLate(r.due, today, false) === 0 &&
-      Date.parse(`${r.due}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`) <=
-        3 * 86_400_000,
     photoUrls: r.photoPaths
       .map((p) => photoUrl.get(p))
       .filter((u): u is string => Boolean(u)),
@@ -137,10 +129,7 @@ export default async function HandymanPage({
     })),
   });
 
-  const all = workOrder(
-    open.map((r) => ({ ...toItem(r), createdAt: r.createdAt })),
-    today,
-  );
+  const all = workOrder(open.map((r) => ({ ...toItem(r), createdAt: r.createdAt })));
   // Handyman work is Ruben's list. The rest stays on record, for B.
   const handy = all.filter((i) => i.trade === "handyman");
   const notHandy = all.filter((i) => i.trade !== "handyman");
@@ -193,8 +182,6 @@ export default async function HandymanPage({
           venueCode: codeOf(t.venueId),
           title: t.title,
           detail: t.detail,
-          dueLabel: dueLabel(t.due),
-          daysLate: daysLate(t.due, today, false),
           needsPhoto: t.needsPhoto,
         }));
 

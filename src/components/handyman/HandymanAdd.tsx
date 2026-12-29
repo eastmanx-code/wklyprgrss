@@ -13,13 +13,6 @@ import { PRIORITIES, PRIORITY_LABEL, byVenueOrder, type Priority } from "@/lib/h
 import { PhotoField } from "./PhotoField";
 import type { VenueOption, Viewer } from "./types";
 
-const WHEN: Record<Priority, string> = {
-  urgent: "by tomorrow",
-  high: "within 3 days",
-  normal: "within a week",
-  low: "within 2 weeks",
-};
-
 function newId(): string {
   return crypto.randomUUID();
 }
@@ -191,11 +184,6 @@ export function HandymanAdd({
             >
               <span className="text-body block font-medium">
                 {PRIORITY_LABEL[p].en}
-              </span>
-              <span
-                className={`label block ${priority === p ? "text-current opacity-80" : ""}`}
-              >
-                {WHEN[p]}
               </span>
             </button>
           ))}

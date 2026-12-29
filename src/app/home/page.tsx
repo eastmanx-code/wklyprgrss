@@ -120,7 +120,7 @@ export default async function Home() {
     : null;
 
   // HANDYMAN: what this venue has waiting on Ruben. Every role can add to it.
-  const fix = await handymanCounts(venue.id, todayPacific());
+  const fix = await handymanCounts(venue.id);
 
   return (
     <main className="rise mx-auto flex min-h-[calc(100dvh-9rem)] max-w-md flex-col justify-center">
@@ -237,17 +237,17 @@ export default async function Home() {
         <Card
           href="/handyman"
           title={<T en="Handyman" es="Mantenimiento" />}
-          lit={fix.overdue > 0}
+          lit={fix.urgent > 0}
           note={
             fix.open === 0 ? (
               <T
                 en="Nothing waiting · add something to fix"
                 es="Nada pendiente · agrega algo para arreglar"
               />
-            ) : fix.overdue > 0 ? (
+            ) : fix.urgent > 0 ? (
               <T
-                en={`${fix.open} waiting · ${fix.overdue} overdue`}
-                es={`${fix.open} pendientes · ${fix.overdue} vencidas`}
+                en={`${fix.open} waiting · ${fix.urgent} urgent`}
+                es={`${fix.open} pendientes · ${fix.urgent} urgentes`}
               />
             ) : (
               <T en={`${fix.open} waiting`} es={`${fix.open} pendientes`} />
@@ -301,7 +301,7 @@ async function AdminHome() {
   const { properties } = await loadPortfolio();
   const walk = portfolioTotals(properties);
   const tasks = await openFollowupCounts(null, todayPacific());
-  const fix = await handymanCounts(null, todayPacific());
+  const fix = await handymanCounts(null);
 
   return (
     <main className="rise mx-auto flex min-h-[calc(100dvh-9rem)] max-w-md flex-col justify-center">
@@ -405,18 +405,18 @@ async function AdminHome() {
           }
         />
 
-        {/* Ruben's list across every venue. Lit when anything is overdue. */}
+        {/* Ruben's list across every venue. Lit when anything is urgent. */}
         <Card
           href="/handyman"
           title={<T en="Handyman" es="Mantenimiento" />}
-          lit={fix.overdue > 0}
+          lit={fix.urgent > 0}
           note={
             fix.open === 0 ? (
               <T en="Nothing open" es="Nada pendiente" />
-            ) : fix.overdue > 0 ? (
+            ) : fix.urgent > 0 ? (
               <T
-                en={`${fix.open} open · ${fix.overdue} overdue`}
-                es={`${fix.open} abiertas · ${fix.overdue} vencidas`}
+                en={`${fix.open} open · ${fix.urgent} urgent`}
+                es={`${fix.open} abiertas · ${fix.urgent} urgentes`}
               />
             ) : (
               <T en={`${fix.open} open`} es={`${fix.open} abiertas`} />

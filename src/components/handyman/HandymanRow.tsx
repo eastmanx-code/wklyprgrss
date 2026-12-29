@@ -23,7 +23,6 @@ import {
   PRIORITIES,
   PRIORITY_LABEL,
   byVenueOrder,
-  lateLabel,
 } from "@/lib/handyman-math";
 
 import { PhotoField } from "./PhotoField";
@@ -423,20 +422,12 @@ export function HandymanRow({
           {item.locationDetail ? (
             <p className="note text-muted mt-1 break-words">{item.locationDetail}</p>
           ) : null}
-          {/* Every job carries its date on the line: the day it was first
-              listed, or when it was done. The due date shows only once it is
-              close: three days out, or late. */}
+          {/* Every job carries one date on the line: the day it was first
+              listed, or when it was done. HANDYMAN has no due dates. */}
           <span className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5">
             {open ? (
               <>
                 <Flag>Listed {item.firstFlaggedLabel ?? item.createdLabel}</Flag>
-                {item.daysLate > 0 ? (
-                  <Flag warn>
-                    Due {item.dueLabel} · {lateLabel(item.daysLate)}
-                  </Flag>
-                ) : item.dueSoon ? (
-                  <Flag warn>Due {item.dueLabel}</Flag>
-                ) : null}
               </>
             ) : (
               <Flag>
@@ -465,15 +456,19 @@ export function HandymanRow({
           <button
             type="button"
             className="btn-ghost text-warn min-h-12 shrink-0"
-            // Narrow on purpose, so the job keeps the width. Inline because the
-            // button class sets its own padding.
+            // A yellow outline so it reads as a live button, not a greyed one,
+            // and the same size as Done so the pair lines up down the list.
             // Two short lines so the full words fit beside Done on a phone.
+            // Inline because the button class sets its own padding and fill.
             style={{
-              padding: "0 8px",
-              minWidth: 72,
+              padding: "0 6px",
+              width: 80,
               whiteSpace: "normal",
-              lineHeight: 1.15,
+              lineHeight: 1.2,
               textAlign: "center",
+              fontWeight: 600,
+              background: "transparent",
+              boxShadow: "inset 0 0 0 1.5px var(--color-warn)",
             }}
             disabled={busy}
             aria-label="Make it BEAST PRIORITY"
@@ -491,7 +486,7 @@ export function HandymanRow({
             className={`min-h-12 shrink-0 ${
               doneOpen ? "btn-ghost bg-ink text-paper hover:bg-ink" : "btn"
             }`}
-            style={{ padding: "0 14px" }}
+            style={{ padding: 0, width: 80 }}
             onClick={() => setDoneOpen(!doneOpen)}
           >
             Done
@@ -577,15 +572,6 @@ export function HandymanRow({
           ) : null}
 
           <dl className="label grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[11px]">
-            {open ? (
-              <>
-                <dt>Due</dt>
-                <dd className={item.daysLate > 0 ? "text-warn" : "text-ink"}>
-                  {item.dueLabel}
-                  {item.daysLate > 0 ? ` · ${lateLabel(item.daysLate)}` : ""}
-                </dd>
-              </>
-            ) : null}
             <dt>Urgency</dt>
             <dd className="text-ink">{PRIORITY_LABEL[item.priority].en}</dd>
             <dt>Added</dt>
@@ -755,21 +741,15 @@ export function TaskRow({ task, viewer }: { task: TaskItem; viewer: Viewer }) {
         >
           <Line code={task.venueCode} title={task.title} />
           <span className="mt-1 flex flex-wrap gap-x-3">
-            {task.daysLate > 0 ? (
-              <Flag warn>
-                Due {task.dueLabel} · {lateLabel(task.daysLate)}
-              </Flag>
-            ) : (
-              <Flag>Due {task.dueLabel}</Flag>
-            )}
             <Flag>CH Task</Flag>
           </span>
         </button>
         <button
           type="button"
-          className={`min-h-12 shrink-0 px-4 ${
+          className={`min-h-12 shrink-0 ${
             doneOpen ? "btn-ghost bg-ink text-paper hover:bg-ink" : "btn"
           }`}
+          style={{ padding: 0, width: 80 }}
           onClick={() => setDoneOpen(!doneOpen)}
         >
           Done
@@ -793,7 +773,6 @@ export function TaskRow({ task, viewer }: { task: TaskItem; viewer: Viewer }) {
           {task.detail ? (
             <p className="note whitespace-pre-line break-words">{task.detail}</p>
           ) : null}
-          <p className="label text-[11px]">Due {task.dueLabel}</p>
         </div>
       ) : null}
       {error ? (

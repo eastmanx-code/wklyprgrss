@@ -1,6 +1,6 @@
 import "server-only";
 
-import { daysLate, isPriority, type Priority } from "./handyman-math";
+import { isPriority, type Priority } from "./handyman-math";
 import { signedUrls } from "./photos";
 import { db } from "./supabase";
 
@@ -183,23 +183,22 @@ export async function loadHandyman(venueId: string | null): Promise<{
   return { open, done, photoUrl: await signedUrls(paths) };
 }
 
-/** Open and overdue handyman jobs, for a home screen card. */
+/** Open and urgent handyman jobs, for a home screen card. No due dates. */
 export async function handymanCounts(
   venueId: string | null,
-  today: string,
-): Promise<{ open: number; overdue: number }> {
+): Promise<{ open: number; urgent: number }> {
   let q = db()
     .from("handyman_items")
-    .select("due")
+    .select("priority")
     .eq("active", true)
     .eq("trade", "handyman")
     .is("done_at", null);
   if (venueId) q = q.eq("venue_id", venueId);
   const { data } = await q;
-  const rows = (data ?? []) as { due: string }[];
+  const rows = (data ?? []) as { priority: string }[];
   return {
     open: rows.length,
-    overdue: rows.filter((r) => daysLate(r.due, today, false) > 0).length,
+    urgent: rows.filter((r) => r.priority === "urgent").length,
   };
 }
 
