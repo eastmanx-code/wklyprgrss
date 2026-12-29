@@ -48,5 +48,14 @@ minutes. That is the thing this rule stops.
   and look at its screenshots. Fix every miss it lists, run it again until it
   says "All clean", then show the screens.
 
+## HANDYMAN scans: WhatsApp asks only
+- A scan for new HANDYMAN jobs reads WhatsApp only, and only messages that
+  ask for the handyman or Ruben by name.
+- Shift notes and recaps in WhatsApp do not count, even when they mention
+  something broken. Neither do emails, walkthroughs or B's own priorities
+  emails. Those belong to the venue.
+- Crew adds in the app go on by themselves. Anything else goes on only when B
+  says so.
+
 ## Style
 - Never use em dashes.
