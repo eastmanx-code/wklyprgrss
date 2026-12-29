@@ -14,7 +14,8 @@ export type HistoryKind =
   | "removed"
   | "answered"
   | "retagged"
-  | "edited";
+  | "edited"
+  | "comment";
 
 export type HandymanItem = {
   id: string;
@@ -29,6 +30,8 @@ export type HandymanItem = {
   createdLabel: string;
   /** When the problem was first raised anywhere, shown on its own. */
   firstFlaggedLabel: string | null;
+  /** Whole days since it was first listed, shown on the line so age is plain. */
+  ageDays: number;
   /** app: staff added it. whatsapp: Cal picked it up from the chat. email: from an open list B sent Ruben. walk: a walkthrough item. */
   source: "app" | "whatsapp" | "email" | "walk";
   /** A walkthrough item too: one sign-off closes both. */

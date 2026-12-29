@@ -3,7 +3,7 @@
 import { useEffect, useId, useState } from "react";
 
 import {
-  answerHandymanQuestion,
+  addHandymanComment,
   editHandymanItem,
   bumpHandymanItem,
   clearBeastPriority,
@@ -19,11 +19,7 @@ import {
   rememberName,
   SignedAs,
 } from "@/components/tasks/SignedAs";
-import {
-  PRIORITIES,
-  PRIORITY_LABEL,
-  byVenueOrder,
-} from "@/lib/handyman-math";
+import { PRIORITIES, PRIORITY_LABEL, byVenueOrder } from "@/lib/handyman-math";
 
 import { PhotoField } from "./PhotoField";
 import type {
@@ -45,6 +41,7 @@ const KIND: Record<HistoryKind, string> = {
   answered: "Answered",
   retagged: "Retagged",
   edited: "Edited",
+  comment: "Comment",
 };
 
 const TRADE: Record<HandymanItem["trade"], string> = {
@@ -97,26 +94,55 @@ function useRun(id: string, onDone: () => void) {
 }
 
 /** The one line: VENUE > TASK. Big enough to read at arm's length. */
-function Line({ code, title, done }: { code: string; title: string; done?: boolean }) {
+function Line({
+  code,
+  title,
+  done,
+}: {
+  code: string;
+  title: string;
+  done?: boolean;
+}) {
   return (
     <p
       className={`text-[15px] leading-snug font-medium break-words ${
         done ? "text-muted line-through" : "text-ink"
       }`}
     >
-      <span className="text-muted">{code} &gt; </span>
-      {title}
+      <span className="hm-caps">
+        <span className="text-muted">{code} &gt; </span>
+        {title}
+      </span>
     </p>
   );
 }
 
-function Flag({ children, warn }: { children: React.ReactNode; warn?: boolean }) {
+function Flag({
+  children,
+  warn,
+}: {
+  children: React.ReactNode;
+  warn?: boolean;
+}) {
   return (
     <span
       className={`label text-[11px] font-medium ${warn ? "text-warn" : "text-ink"}`}
     >
       {children}
     </span>
+  );
+}
+
+/** Days since first listed. A yellow box once a job has waited 4 days. */
+export const AGING_DAYS = 4;
+function Age({ days }: { days: number }) {
+  const text = days === 1 ? "1 day" : `${days} days`;
+  return days >= AGING_DAYS ? (
+    <span className="label bg-warn text-on-warn rounded-sm px-1.5 text-[11px] font-semibold">
+      {text}
+    </span>
+  ) : (
+    <Flag>{text}</Flag>
   );
 }
 
@@ -139,7 +165,7 @@ function DonePanel({
   const { name, setName, remembered } = useName(viewer !== "handyman");
   const nameId = useId();
   return (
-    <div className="space-y-3 pb-4">
+    <div className="space-y-5 pb-6">
       <PhotoField
         itemId={itemId}
         kind="done"
@@ -171,7 +197,7 @@ function DonePanel({
       {/* Every Done needs a photo, so the button waits for one. */}
       <button
         type="button"
-        className="btn min-h-12 w-full"
+        className="btn w-full"
         disabled={busy || !photoPath}
         onClick={() => {
           const data = new FormData();
@@ -187,59 +213,72 @@ function DonePanel({
   );
 }
 
-/** The reply to a question B asked on an item. */
-function AnswerBox({
+/** A note anyone leaves on a job. It lands in History with their name. */
+function CommentBox({
   viewer,
   busy,
   onSubmit,
 }: {
   viewer: Viewer;
   busy: boolean;
-  onSubmit: (data: FormData, name: string) => void;
+  onSubmit: (data: FormData, name: string, clear: () => void) => void;
 }) {
-  const [answer, setAnswer] = useState("");
+  const [note, setNote] = useState("");
   const { name, setName, remembered } = useName(viewer !== "handyman");
-  const nameId = useId();
+  const ids = useId();
   return (
-    <div className="mt-2 space-y-3">
-      <textarea
-        className="field resize-y"
-        rows={2}
-        maxLength={500}
-        placeholder="Your answer"
-        aria-label="Your answer"
-        value={answer}
-        onChange={(e) => setAnswer(e.target.value)}
-      />
-      {viewer !== "handyman" ? (
+    <div className="space-y-5">
+      <div>
+        <label className="label" htmlFor={`${ids}-c`}>
+          Comment
+        </label>
+        <textarea
+          id={`${ids}-c`}
+          className="field resize-y"
+          rows={2}
+          maxLength={500}
+          placeholder="Parts on order or need access first"
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+        />
+      </div>
+      {viewer !== "handyman" && note.trim() ? (
         <SignedAs
           key={remembered ?? ""}
-          id={nameId}
-          verb="Answering"
+          id={`${ids}-n`}
+          verb="Commenting"
           label="Your name"
           name={name}
           setName={setName}
           remembered={remembered}
         />
       ) : null}
-      <button
-        type="button"
-        className="btn min-h-12 w-full sm:w-auto"
-        disabled={busy || answer.trim().length < 2}
-        onClick={() => {
-          const data = new FormData();
-          data.set("answer", answer);
-          data.set("by", name);
-          onSubmit(data, name);
-        }}
-      >
-        {busy ? "Saving…" : "Send answer"}
-      </button>
+      {note.trim() ? (
+        <button
+          type="button"
+          className="btn w-full sm:w-auto"
+          disabled={busy || note.trim().length < 2}
+          onClick={() => {
+            const data = new FormData();
+            data.set("note", note);
+            data.set("by", name);
+            onSubmit(data, name, () => setNote(""));
+          }}
+        >
+          {busy ? "Saving…" : "Add comment"}
+        </button>
+      ) : null}
     </div>
   );
 }
 
-const TRADES: Trade[] = ["handyman", "plumbing", "electrical", "refrigeration", "cleaning"];
+const TRADES: Trade[] = [
+  "handyman",
+  "plumbing",
+  "electrical",
+  "refrigeration",
+  "cleaning",
+];
 
 /** Fix what a job says: title, venue, urgency, trade, where, who is on it. */
 function EditPanel({
@@ -248,12 +287,15 @@ function EditPanel({
   busy,
   onCancel,
   onSubmit,
+  onRemove,
 }: {
   item: HandymanItem;
   venues: VenueOption[];
   busy: boolean;
   onCancel: () => void;
   onSubmit: (data: FormData) => void;
+  /** Admins only: take the job off the list. */
+  onRemove?: () => void;
 }) {
   const [title, setTitle] = useState(item.title);
   const [venueId, setVenueId] = useState(item.venueId);
@@ -263,36 +305,40 @@ function EditPanel({
   const [assignee, setAssignee] = useState(item.assignee ?? "");
   const ids = useId();
   return (
-    <div className="bg-inset space-y-3 rounded-[6px] p-3">
-      <label className="label block" htmlFor={`${ids}-t`}>
-        The job
-      </label>
-      <input
-        id={`${ids}-t`}
-        className="field min-h-12"
-        maxLength={120}
-        value={title}
-        onChange={(e) => setTitle(e.target.value.replace(/,/g, " "))}
-      />
-      <label className="label block" htmlFor={`${ids}-w`}>
-        Where exactly
-      </label>
-      <input
-        id={`${ids}-w`}
-        className="field min-h-12"
-        maxLength={120}
-        placeholder="Back hallway, left of the walk-in"
-        value={where}
-        onChange={(e) => setWhere(e.target.value)}
-      />
-      <div className="grid grid-cols-2 gap-2">
-        <div>
-          <label className="label block" htmlFor={`${ids}-v`}>
+    <div className="space-y-5">
+      <div>
+        <label className="label" htmlFor={`${ids}-t`}>
+          The job
+        </label>
+        <input
+          id={`${ids}-t`}
+          className="field"
+          maxLength={120}
+          value={title}
+          onChange={(e) => setTitle(e.target.value.replace(/,/g, " "))}
+        />
+      </div>
+      <div>
+        <label className="label" htmlFor={`${ids}-w`}>
+          Where exactly
+        </label>
+        <input
+          id={`${ids}-w`}
+          className="field"
+          maxLength={120}
+          placeholder="Back hallway left of the walk-in"
+          value={where}
+          onChange={(e) => setWhere(e.target.value)}
+        />
+      </div>
+      <div className="grid grid-cols-2 gap-3">
+        <div className="min-w-0">
+          <label className="label" htmlFor={`${ids}-v`}>
             Location
           </label>
           <select
             id={`${ids}-v`}
-            className="field min-h-12"
+            className="field"
             value={venueId}
             onChange={(e) => setVenueId(e.target.value)}
           >
@@ -305,15 +351,17 @@ function EditPanel({
               ))}
           </select>
         </div>
-        <div>
-          <label className="label block" htmlFor={`${ids}-p`}>
+        <div className="min-w-0">
+          <label className="label" htmlFor={`${ids}-p`}>
             Urgency
           </label>
           <select
             id={`${ids}-p`}
-            className="field min-h-12"
+            className="field"
             value={priority}
-            onChange={(e) => setPriority(e.target.value as HandymanItem["priority"])}
+            onChange={(e) =>
+              setPriority(e.target.value as HandymanItem["priority"])
+            }
           >
             {PRIORITIES.map((p) => (
               <option key={p} value={p}>
@@ -323,40 +371,42 @@ function EditPanel({
           </select>
         </div>
       </div>
-      <label className="label block" htmlFor={`${ids}-k`}>
-        Kind of job
-      </label>
-      <select
-        id={`${ids}-k`}
-        className="field min-h-12"
-        value={trade}
-        onChange={(e) => setTrade(e.target.value as Trade)}
-      >
-        {TRADES.map((t) => (
-          <option key={t} value={t}>
-            {TRADE[t]}
-          </option>
-        ))}
-      </select>
+      <div>
+        <label className="label" htmlFor={`${ids}-k`}>
+          Kind of job
+        </label>
+        <select
+          id={`${ids}-k`}
+          className="field"
+          value={trade}
+          onChange={(e) => setTrade(e.target.value as Trade)}
+        >
+          {TRADES.map((t) => (
+            <option key={t} value={t}>
+              {TRADE[t]}
+            </option>
+          ))}
+        </select>
+      </div>
       {trade !== "handyman" ? (
-        <>
-          <label className="label block" htmlFor={`${ids}-a`}>
+        <div>
+          <label className="label" htmlFor={`${ids}-a`}>
             Who is on it
           </label>
           <input
             id={`${ids}-a`}
-            className="field min-h-12"
+            className="field"
             maxLength={80}
             placeholder="Plumber or company"
             value={assignee}
             onChange={(e) => setAssignee(e.target.value)}
           />
-        </>
+        </div>
       ) : null}
-      <div className="flex gap-2">
+      <div className="flex gap-3">
         <button
           type="button"
-          className="btn min-h-12 flex-1"
+          className="btn flex-1"
           disabled={busy || !title.trim()}
           onClick={() => {
             const data = new FormData();
@@ -371,10 +421,20 @@ function EditPanel({
         >
           {busy ? "Saving…" : "Save"}
         </button>
-        <button type="button" className="btn-ghost min-h-12" onClick={onCancel}>
+        <button type="button" className="btn-ghost flex-1" onClick={onCancel}>
           Cancel
         </button>
       </div>
+      {onRemove ? (
+        <button
+          type="button"
+          className="hm-danger"
+          disabled={busy}
+          onClick={onRemove}
+        >
+          Remove from the list
+        </button>
+      ) : null}
     </div>
   );
 }
@@ -406,7 +466,6 @@ export function HandymanRow({
     setEditing(false);
   });
   const open = !item.doneAt;
-  const needsAnswer = Boolean(item.question && !item.answer);
   const urgent = open && item.priority === "urgent";
 
   return (
@@ -420,14 +479,20 @@ export function HandymanRow({
         >
           <Line code={item.venueCode} title={item.title} done={!open} />
           {item.locationDetail ? (
-            <p className="note text-muted mt-1 break-words">{item.locationDetail}</p>
+            <p className="note text-muted mt-1 break-words">
+              {item.locationDetail}
+            </p>
           ) : null}
           {/* Every job carries one date on the line: the day it was first
-              listed, or when it was done. HANDYMAN has no due dates. */}
+              listed and how many days it has waited, or when it was done.
+              HANDYMAN has no due dates. */}
           <span className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5">
             {open ? (
               <>
-                <Flag>Listed {item.firstFlaggedLabel ?? item.createdLabel}</Flag>
+                <Flag>
+                  Listed {item.firstFlaggedLabel ?? item.createdLabel}
+                </Flag>
+                <Age days={item.ageDays} />
               </>
             ) : (
               <Flag>
@@ -439,7 +504,6 @@ export function HandymanRow({
               <Flag warn>BEAST PRIORITY</Flag>
             ) : null}
             {urgent ? <Flag warn>Urgent</Flag> : null}
-            {needsAnswer ? <Flag warn>Needs answer</Flag> : null}
             {item.trade !== "handyman" ? (
               <Flag warn>{TRADE[item.trade]} · not handyman</Flag>
             ) : null}
@@ -453,37 +517,33 @@ export function HandymanRow({
           </span>
         </button>
         {open && canBeast && !item.escalated ? (
+          // A small flag, not a second button: Done is the only solid
+          // button on a job. 44px tap area around an 18px mark.
           <button
             type="button"
-            className="btn-ghost text-warn min-h-12 shrink-0"
-            // A yellow outline so it reads as a live button, not a greyed one,
-            // and the same size as Done so the pair lines up down the list.
-            // Two short lines so the full words fit beside Done on a phone.
-            // Inline because the button class sets its own padding and fill.
-            style={{
-              padding: "0 6px",
-              width: 80,
-              whiteSpace: "normal",
-              lineHeight: 1.2,
-              textAlign: "center",
-              fontWeight: 600,
-              background: "transparent",
-              boxShadow: "inset 0 0 0 1.5px var(--color-warn)",
-            }}
+            className="text-warn hover:text-ink flex h-11 w-11 shrink-0 items-center justify-center"
             disabled={busy}
             aria-label="Make it BEAST PRIORITY"
-            title="BEAST PRIORITY"
+            title="Make it BEAST PRIORITY"
             onClick={() => void run(escalateHandymanItem)}
           >
-            Beast
-            <br />
-            priority
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 18 18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              aria-hidden="true"
+            >
+              <path d="M4 16V2.5M4 3h9.5l-2 3.5 2 3.5H4" strokeLinejoin="round" />
+            </svg>
           </button>
         ) : null}
         {open ? (
           <button
             type="button"
-            className={`min-h-12 shrink-0 ${
+            className={`shrink-0 ${
               doneOpen ? "btn-ghost bg-ink text-paper hover:bg-ink" : "btn"
             }`}
             style={{ padding: 0, width: 80 }}
@@ -502,14 +562,36 @@ export function HandymanRow({
           setError={setError}
           onSubmit={(data, name) =>
             void run(markHandymanDone, data).then((ok) => {
-              if (ok && viewer !== "handyman" && name.trim()) rememberName(name);
+              if (ok && viewer !== "handyman" && name.trim())
+                rememberName(name);
             })
           }
         />
       ) : null}
 
-      {expanded ? (
-        <div className="space-y-3 pb-4">
+      {expanded && editing ? (
+        <div className="pt-2 pb-6">
+          <EditPanel
+            item={item}
+            venues={venues}
+            busy={busy}
+            onCancel={() => setEditing(false)}
+            onSubmit={(data) => void run(editHandymanItem, data)}
+            onRemove={
+              viewer === "admin"
+                ? () => {
+                    if (window.confirm("Take this off the list?")) {
+                      void run(removeHandymanItem);
+                    }
+                  }
+                : undefined
+            }
+          />
+        </div>
+      ) : null}
+
+      {expanded && !editing ? (
+        <div className="space-y-6 pt-2 pb-6">
           {item.photoUrls.length > 0 ? (
             <div className="flex flex-wrap gap-2">
               {item.photoUrls.map((url, i) => (
@@ -521,19 +603,25 @@ export function HandymanRow({
                   aria-label={`Open photo ${i + 1}`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={url} alt="" className="h-24 w-24 rounded object-cover" />
+                  <img
+                    src={url}
+                    alt=""
+                    className="h-24 w-24 rounded object-cover"
+                  />
                 </a>
               ))}
             </div>
           ) : null}
           {item.detail ? (
-            <p className="note whitespace-pre-line break-words">{item.detail}</p>
+            <p className="note whitespace-pre-line break-words">
+              {item.detail}
+            </p>
           ) : null}
 
           {item.question ? (
-            <div className="bg-inset rounded-[6px] p-3">
+            <div>
               <p className="note break-words">
-                <span className="text-warn font-medium">B asked: </span>
+                <span className="text-muted font-medium">B asked: </span>
                 {item.question}
               </p>
               {item.answer ? (
@@ -543,48 +631,23 @@ export function HandymanRow({
                   </span>
                   {item.answer}
                 </p>
-              ) : (
-                <AnswerBox
-                  viewer={viewer}
-                  busy={busy}
-                  onSubmit={(data, name) =>
-                    void run(answerHandymanQuestion, data).then((ok) => {
-                      if (ok && viewer !== "handyman" && name.trim()) rememberName(name);
-                    })
-                  }
-                />
-              )}
+              ) : null}
             </div>
           ) : null}
 
-          {item.trade !== "handyman" ? (
+          {item.escalated && open && item.escalationNote ? (
             <p className="note text-warn break-words">
-              Not handyman work: {TRADE[item.trade].toLowerCase()}. This one needs
-              someone else. Kept here so it is not lost.
-            </p>
-          ) : null}
-
-          {item.escalated && open ? (
-            <p className="note text-warn break-words">
-              <span className="font-medium">BEAST PRIORITY</span>
-              {item.escalationNote ? `: ${item.escalationNote}` : ""}
+              <span className="font-medium">BEAST PRIORITY: </span>
+              {item.escalationNote}
             </p>
           ) : null}
 
           <dl className="label grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[11px]">
-            <dt>Urgency</dt>
-            <dd className="text-ink">{PRIORITY_LABEL[item.priority].en}</dd>
             <dt>Added</dt>
             <dd className="text-ink">
               {item.createdLabel}
               {item.requestedBy ? ` · ${item.requestedBy}` : ""}
             </dd>
-            {item.firstFlaggedLabel ? (
-              <>
-                <dt>First flagged</dt>
-                <dd className="text-ink">{item.firstFlaggedLabel}</dd>
-              </>
-            ) : null}
             {item.walkLinked ? (
               <>
                 <dt>Walkthrough</dt>
@@ -611,7 +674,9 @@ export function HandymanRow({
                   />
                 </a>
               ) : null}
-              {item.doneNote ? <p className="note break-words">{item.doneNote}</p> : null}
+              {item.doneNote ? (
+                <p className="note break-words">{item.doneNote}</p>
+              ) : null}
             </div>
           ) : null}
 
@@ -646,21 +711,25 @@ export function HandymanRow({
             </details>
           ) : null}
 
-          {editing ? (
-            <EditPanel
-              item={item}
-              venues={venues}
+          {open ? (
+            <CommentBox
+              viewer={viewer}
               busy={busy}
-              onCancel={() => setEditing(false)}
-              onSubmit={(data) => void run(editHandymanItem, data)}
+              onSubmit={(data, name, clear) =>
+                void run(addHandymanComment, data).then((ok) => {
+                  if (!ok) return;
+                  clear();
+                  if (viewer !== "handyman" && name.trim()) rememberName(name);
+                })
+              }
             />
           ) : null}
 
-          <div className="flex flex-wrap gap-2">
-            {open && !editing ? (
+          <div className="flex flex-wrap gap-3">
+            {open ? (
               <button
                 type="button"
-                className="btn-ghost min-h-11"
+                className="btn-ghost"
                 onClick={() => setEditing(true)}
               >
                 Edit
@@ -669,7 +738,7 @@ export function HandymanRow({
             {open && viewer === "staff" ? (
               <button
                 type="button"
-                className="btn-ghost min-h-11"
+                className="btn-ghost"
                 disabled={busy || bumped}
                 onClick={() =>
                   void run(bumpHandymanItem).then((ok) => ok && setBumped(true))
@@ -681,7 +750,7 @@ export function HandymanRow({
             {open && canBeast && item.escalated ? (
               <button
                 type="button"
-                className="btn-ghost min-h-11"
+                className="btn-ghost"
                 disabled={busy}
                 onClick={() => void run(clearBeastPriority)}
               >
@@ -691,17 +760,17 @@ export function HandymanRow({
             {!open ? (
               <button
                 type="button"
-                className="btn-ghost min-h-11"
+                className="btn-ghost"
                 disabled={busy}
                 onClick={() => void run(reopenHandymanItem)}
               >
                 Not fixed, reopen
               </button>
             ) : null}
-            {viewer === "admin" ? (
+            {viewer === "admin" && !open ? (
               <button
                 type="button"
-                className="btn-ghost text-muted min-h-11"
+                className="hm-danger"
                 disabled={busy}
                 onClick={() => {
                   if (window.confirm("Take this off the list?")) {
@@ -709,7 +778,7 @@ export function HandymanRow({
                   }
                 }}
               >
-                Remove
+                Remove from the list
               </button>
             ) : null}
           </div>
@@ -729,7 +798,9 @@ export function HandymanRow({
 export function TaskRow({ task, viewer }: { task: TaskItem; viewer: Viewer }) {
   const [expanded, setExpanded] = useState(false);
   const [doneOpen, setDoneOpen] = useState(false);
-  const { run, error, setError, busy } = useRun(task.id, () => setDoneOpen(false));
+  const { run, error, setError, busy } = useRun(task.id, () =>
+    setDoneOpen(false),
+  );
   return (
     <li className="border-divider border-0 border-b last:border-b-0">
       <div className="flex items-center gap-2 py-2">
@@ -763,7 +834,8 @@ export function TaskRow({ task, viewer }: { task: TaskItem; viewer: Viewer }) {
           setError={setError}
           onSubmit={(data, name) =>
             void run(completeRubenTask, data).then((ok) => {
-              if (ok && viewer !== "handyman" && name.trim()) rememberName(name);
+              if (ok && viewer !== "handyman" && name.trim())
+                rememberName(name);
             })
           }
         />
@@ -771,7 +843,9 @@ export function TaskRow({ task, viewer }: { task: TaskItem; viewer: Viewer }) {
       {expanded ? (
         <div className="space-y-2 pb-4">
           {task.detail ? (
-            <p className="note whitespace-pre-line break-words">{task.detail}</p>
+            <p className="note whitespace-pre-line break-words">
+              {task.detail}
+            </p>
           ) : null}
         </div>
       ) : null}

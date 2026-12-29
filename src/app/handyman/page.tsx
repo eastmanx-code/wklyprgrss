@@ -76,7 +76,7 @@ export default async function HandymanPage({
   const f = raw.f ?? (raw.u === "1" ? "urgent" : undefined);
   const filters: Filters = {
     v: raw.v && UUID.test(raw.v) ? raw.v : undefined,
-    f: f === "urgent" || f === "beast" || f === "answer" ? (f as Filter) : undefined,
+    f: f === "urgent" || f === "beast" ? (f as Filter) : undefined,
   };
 
   const today = todayPacific();
@@ -103,6 +103,14 @@ export default async function HandymanPage({
     requestedBy: r.requestedBy,
     createdLabel: shortDate(r.createdAt, thisYear),
     firstFlaggedLabel: r.firstFlagged ? shortDate(r.firstFlagged, thisYear) : null,
+    ageDays: Math.max(
+      0,
+      Math.round(
+        (Date.parse(`${today}T00:00:00Z`) -
+          Date.parse(`${(r.firstFlagged ?? todayOf(r.createdAt)).slice(0, 10)}T00:00:00Z`)) /
+          86_400_000,
+      ),
+    ),
     source: r.source,
     walkLinked: r.source === "walk" && Boolean(r.sourceRef),
     trade: r.trade,
@@ -136,12 +144,10 @@ export default async function HandymanPage({
   const isPinned = (i: HandymanItem) => i.escalated || i.priority === "urgent";
 
   const inVenue = (i: { venueId: string }) => !filters.v || i.venueId === filters.v;
-  const needsAnswer = (i: HandymanItem) => Boolean(i.question && !i.answer);
   const matches = (i: HandymanItem) =>
     !filters.f ||
     (filters.f === "urgent" && isPinned(i)) ||
-    (filters.f === "beast" && i.escalated) ||
-    (filters.f === "answer" && needsAnswer(i));
+    (filters.f === "beast" && i.escalated);
   const scoped = handy.filter(inVenue).filter(matches);
   const pinned = scoped.filter(isPinned);
   const rest = scoped.filter((i) => !isPinned(i));
@@ -170,7 +176,6 @@ export default async function HandymanPage({
   const filterCounts: Record<Filter, number> = {
     urgent: inScope.filter(isPinned).length,
     beast: inScope.filter((i) => i.escalated).length,
-    answer: inScope.filter(needsAnswer).length,
   };
 
   const taskItems: TaskItem[] = filters.f

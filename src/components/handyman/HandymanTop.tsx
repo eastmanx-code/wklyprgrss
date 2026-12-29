@@ -8,7 +8,7 @@ import Link from "@/components/Link";
 import { HandymanAdd } from "./HandymanAdd";
 import type { VenueOption, Viewer } from "./types";
 
-export type Filter = "urgent" | "beast" | "answer";
+export type Filter = "urgent" | "beast";
 
 export type Filters = { v?: string; f?: Filter };
 
@@ -47,7 +47,8 @@ export function HandymanTop({
 }) {
   const router = useRouter();
   const [adding, setAdding] = useState(false);
-  const go = (change: Partial<Filters>) => router.push(hrefWith(filters, change));
+  const go = (change: Partial<Filters>) =>
+    router.push(hrefWith(filters, change));
 
   return (
     <div className="mb-4">
@@ -78,7 +79,7 @@ export function HandymanTop({
         <button
           type="button"
           aria-expanded={adding}
-          className={`min-h-11 shrink-0 ${adding ? "btn-ghost" : "btn"}`}
+          className={`shrink-0 ${adding ? "btn-ghost" : "btn"}`}
           style={{ padding: "0 16px" }}
           onClick={() => setAdding(!adding)}
         >
@@ -87,17 +88,17 @@ export function HandymanTop({
       </div>
 
       {adding ? (
-        <section className="panel mt-4">
+        <section className="panel mt-6">
           <h2 className="card-title">Add a job</h2>
           <hr className="border-divider my-4 border-0 border-t" />
           <HandymanAdd viewer={viewer} venues={venues} defaultVenueId="" />
         </section>
       ) : null}
 
-      <div className="mt-4 grid grid-cols-2 gap-3">
+      <div className="mt-6 grid grid-cols-2 gap-3">
         <select
           aria-label="Location"
-          className="field min-h-11 min-w-0"
+          className="field min-w-0"
           value={filters.v ?? ""}
           onChange={(e) => go({ v: e.target.value || undefined })}
         >
@@ -110,14 +111,15 @@ export function HandymanTop({
         </select>
         <select
           aria-label="Show"
-          className="field min-h-11 min-w-0"
+          className="field min-w-0"
           value={filters.f ?? ""}
-          onChange={(e) => go({ f: (e.target.value || undefined) as Filter | undefined })}
+          onChange={(e) =>
+            go({ f: (e.target.value || undefined) as Filter | undefined })
+          }
         >
           <option value="">All jobs</option>
           <option value="urgent">Urgent · {filterCounts.urgent}</option>
           <option value="beast">BEAST PRIORITY · {filterCounts.beast}</option>
-          <option value="answer">Needs answer · {filterCounts.answer}</option>
         </select>
       </div>
     </div>

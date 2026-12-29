@@ -8,7 +8,12 @@ import {
   rememberName,
   SignedAs,
 } from "@/components/tasks/SignedAs";
-import { PRIORITIES, PRIORITY_LABEL, byVenueOrder, type Priority } from "@/lib/handyman-math";
+import {
+  PRIORITIES,
+  PRIORITY_LABEL,
+  byVenueOrder,
+  type Priority,
+} from "@/lib/handyman-math";
 
 import { PhotoField } from "./PhotoField";
 import type { VenueOption, Viewer } from "./types";
@@ -92,7 +97,7 @@ export function HandymanAdd({
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {venues.length > 0 ? (
         <div className="space-y-2">
           <label className="label" htmlFor={venueFieldId}>
@@ -107,12 +112,14 @@ export function HandymanAdd({
             <option value="" disabled>
               Pick a location
             </option>
-            {[...venues].sort((a, b) => byVenueOrder(a.code, b.code)).map((v) => (
-              <option key={v.id} value={v.id}>
-                {v.code}
-                {v.name && v.name !== v.code ? ` · ${v.name}` : ""}
-              </option>
-            ))}
+            {[...venues]
+              .sort((a, b) => byVenueOrder(a.code, b.code))
+              .map((v) => (
+                <option key={v.id} value={v.id}>
+                  {v.code}
+                  {v.name && v.name !== v.code ? ` · ${v.name}` : ""}
+                </option>
+              ))}
           </select>
         </div>
       ) : null}
@@ -141,7 +148,7 @@ export function HandymanAdd({
           id={whereId}
           className="field min-h-12"
           maxLength={120}
-          placeholder="Back hallway, left of the walk-in"
+          placeholder="Back hallway left of the walk-in"
           value={where}
           onChange={(e) => setWhere(e.target.value)}
         />
@@ -165,16 +172,16 @@ export function HandymanAdd({
         </select>
       </div>
 
-      <fieldset className="space-y-2">
-        <legend className="label mb-2">How urgent</legend>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <fieldset>
+        <legend className="label">How urgent</legend>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {PRIORITIES.map((p) => (
             <button
               key={p}
               type="button"
               aria-pressed={priority === p}
               onClick={() => setPriority(p)}
-              className={`min-h-11 rounded-[6px] px-3 py-2 text-left ring-1 ring-inset ${
+              className={`min-h-11 rounded-[4px] px-4 text-center ring-1 ring-inset ${
                 priority === p
                   ? p === "urgent"
                     ? "bg-warn text-on-warn ring-warn"
