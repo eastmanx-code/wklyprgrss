@@ -32,6 +32,7 @@
     "check-reset": "tsc src/lib/reset-gate.ts --outDir .reset-check --module esnext --target es2022 --moduleResolution bundler && node scripts/check-reset.mjs",
     "check-followups": "tsc src/lib/followups-math.ts --outDir .followups-check --module esnext --target es2022 --moduleResolution bundler && node scripts/check-followups.mjs",
     "check-recap": "tsc src/lib/night-recap.ts --outDir .recap-check --module esnext --target es2022 --moduleResolution bundler && node scripts/check-recap.mjs",
+    "check-handyman-layout": "node scripts/check-handyman-layout.mjs",
     "test-venue": "node --env-file=.env.local scripts/test-venue.mjs",
     "cleared": "node --env-file=.env.local scripts/cleared.mjs"
   },

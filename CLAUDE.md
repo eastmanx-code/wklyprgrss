@@ -43,5 +43,10 @@ minutes. That is the thing this rule stops.
 - When a change is approved, say which release it is waiting in and when that
   release ships.
 
+## HANDYMAN screens: check before showing
+- Before showing any HANDYMAN screen change, run `npm run check-handyman-layout`
+  and look at its screenshots. Fix every miss it lists, run it again until it
+  says "All clean", then show the screens.
+
 ## Style
 - Never use em dashes.
