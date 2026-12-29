@@ -150,12 +150,15 @@ function Age({ days }: { days: number }) {
 function DonePanel({
   itemId,
   viewer,
+  photoOptional = false,
   busy,
   setError,
   onSubmit,
 }: {
   itemId: string;
   viewer: Viewer;
+  /** B's PIN: a photo is welcome but not needed. */
+  photoOptional?: boolean;
   busy: boolean;
   setError: (e: string | null) => void;
   onSubmit: (data: FormData, name: string) => void;
@@ -169,7 +172,9 @@ function DonePanel({
       <PhotoField
         itemId={itemId}
         kind="done"
-        label="Photo of it fixed (needed)"
+        label={
+          photoOptional ? "Photo of it fixed" : "Photo of it fixed (needed)"
+        }
         path={photoPath}
         setPath={setPhotoPath}
         setError={setError}
@@ -194,11 +199,11 @@ function DonePanel({
           remembered={remembered}
         />
       ) : null}
-      {/* Every Done needs a photo, so the button waits for one. */}
+      {/* Every Done needs a photo, so the button waits for one. B's PIN may skip it. */}
       <button
         type="button"
         className="btn w-full"
-        disabled={busy || !photoPath}
+        disabled={busy || (!photoPath && !photoOptional)}
         onClick={() => {
           const data = new FormData();
           data.set("note", note);
@@ -536,7 +541,10 @@ export function HandymanRow({
               strokeWidth="1.6"
               aria-hidden="true"
             >
-              <path d="M4 16V2.5M4 3h9.5l-2 3.5 2 3.5H4" strokeLinejoin="round" />
+              <path
+                d="M4 16V2.5M4 3h9.5l-2 3.5 2 3.5H4"
+                strokeLinejoin="round"
+              />
             </svg>
           </button>
         ) : null}
@@ -558,6 +566,7 @@ export function HandymanRow({
         <DonePanel
           itemId={item.id}
           viewer={viewer}
+          photoOptional={canBeast}
           busy={busy}
           setError={setError}
           onSubmit={(data, name) =>
@@ -795,7 +804,15 @@ export function HandymanRow({
 }
 
 /** A CH Task assigned to Ruben: the same one line, and Done. */
-export function TaskRow({ task, viewer }: { task: TaskItem; viewer: Viewer }) {
+export function TaskRow({
+  task,
+  viewer,
+  canBeast = false,
+}: {
+  task: TaskItem;
+  viewer: Viewer;
+  canBeast?: boolean;
+}) {
   const [expanded, setExpanded] = useState(false);
   const [doneOpen, setDoneOpen] = useState(false);
   const { run, error, setError, busy } = useRun(task.id, () =>
@@ -830,6 +847,7 @@ export function TaskRow({ task, viewer }: { task: TaskItem; viewer: Viewer }) {
         <DonePanel
           itemId={task.id}
           viewer={viewer}
+          photoOptional={canBeast}
           busy={busy}
           setError={setError}
           onSubmit={(data, name) =>

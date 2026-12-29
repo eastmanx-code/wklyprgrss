@@ -115,7 +115,7 @@ export function HandymanView({
           </h2>
           <ul className="border-divider border-0 border-t">
             {tasks.map((t) => (
-              <TaskRow key={t.id} task={t} viewer={viewer} />
+              <TaskRow key={t.id} task={t} viewer={viewer} canBeast={canBeast} />
             ))}
           </ul>
         </section>
