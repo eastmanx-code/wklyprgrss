@@ -120,6 +120,19 @@ async function photoOptional(who: HandymanViewer): Promise<boolean> {
   return who.viewer === "admin" && (await mayBeast());
 }
 
+/** B, when his own PIN closes a job in one tap without typing his name. */
+const B_NAME = "Brian Eastman";
+
+/** Who marked it done: a typed name if there is one, else B on his own PIN. */
+async function doneByName(
+  who: HandymanViewer,
+  given: string,
+): Promise<string | null> {
+  const named = doerName(who, given);
+  if (named) return named;
+  return (await photoOptional(who)) ? B_NAME : null;
+}
+
 /** Who did it: Ruben by his PIN, anyone else by the full name they give. */
 function doerName(who: HandymanViewer, given: string): string | null {
   if (who.viewer === "handyman") return who.name;
@@ -337,7 +350,7 @@ export async function markHandymanDone(
 ): Promise<ActionState> {
   const who = await handymanViewer();
   if (!who) return { error: "Sign in first." };
-  const doneBy = doerName(who, clean(formData.get("doneBy")));
+  const doneBy = await doneByName(who, clean(formData.get("doneBy")));
   if (!doneBy)
     return { error: "Your first and last name, so we know who fixed it." };
   const id = clean(formData.get("id"));
@@ -586,7 +599,7 @@ export async function completeRubenTask(
   if (!who) return { error: "Sign in first." };
   const id = clean(formData.get("id"));
   if (!UUID.test(id)) return { error: "Something went wrong. Try again." };
-  const doneBy = doerName(who, clean(formData.get("doneBy")));
+  const doneBy = await doneByName(who, clean(formData.get("doneBy")));
   if (!doneBy)
     return { error: "Your first and last name, so we know who did it." };
   const note = String(formData.get("note") ?? "")

@@ -3,7 +3,7 @@
 //   npm run check-handyman-layout
 //
 // It starts the app locally on port 3999 (or uses one already running there),
-// opens /dev/handyman-layout (made-up jobs, no real data), and walks each state
+// opens /dev/handyman-layout as Ruben (made-up jobs, no real data), and walks each state
 // on a phone and a desktop: the list, an open job, a comment, Edit, Done and
 // Add. In each it measures the rules set in the HANDYMAN block of globals.css:
 //
@@ -35,7 +35,7 @@ const { chromium, devices } = playwright;
 
 const argUrl = process.argv.find((a) => a.startsWith("--url="))?.slice(6);
 const PORT = 3999;
-const URL = argUrl ?? `http://localhost:${PORT}/dev/handyman-layout`;
+const URL = argUrl ?? `http://localhost:${PORT}/dev/handyman-layout?as=handyman`;
 const OUT = join(tmpdir(), "handyman-layout");
 mkdirSync(OUT, { recursive: true });
 

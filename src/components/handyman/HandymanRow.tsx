@@ -552,9 +552,13 @@ export function HandymanRow({
               doneOpen ? "btn-ghost bg-ink text-paper hover:bg-ink" : "btn"
             }`}
             style={{ padding: 0, width: 80 }}
-            onClick={() => setDoneOpen(!doneOpen)}
+            disabled={busy}
+            onClick={() =>
+              // B's PIN: one tap closes it, signed as him, no photo asked.
+              canBeast ? void run(markHandymanDone) : setDoneOpen(!doneOpen)
+            }
           >
-            Done
+            {busy && canBeast ? "…" : "Done"}
           </button>
         ) : null}
       </div>
@@ -835,9 +839,12 @@ export function TaskRow({
             doneOpen ? "btn-ghost bg-ink text-paper hover:bg-ink" : "btn"
           }`}
           style={{ padding: 0, width: 80 }}
-          onClick={() => setDoneOpen(!doneOpen)}
+          disabled={busy}
+          onClick={() =>
+            canBeast ? void run(completeRubenTask) : setDoneOpen(!doneOpen)
+          }
         >
-          Done
+          {busy && canBeast ? "…" : "Done"}
         </button>
       </div>
       {doneOpen ? (

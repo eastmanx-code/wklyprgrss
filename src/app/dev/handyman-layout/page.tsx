@@ -98,11 +98,17 @@ const notHandyman = [
   }),
 ];
 
-export default async function HandymanLayoutFixture() {
+/** ?as=handyman shows Ruben's view; the default is B's (flag, one-tap Done). */
+export default async function HandymanLayoutFixture({
+  searchParams,
+}: {
+  searchParams: Promise<{ as?: string }>;
+}) {
   if (process.env.NODE_ENV === "production") notFound();
+  const ruben = (await searchParams).as === "handyman";
   return (
     <HandymanView
-      viewer="admin"
+      viewer={ruben ? "handyman" : "admin"}
       openCount={74}
       urgentCount={0}
       pinned={[]}
@@ -119,7 +125,7 @@ export default async function HandymanLayoutFixture() {
         { id: "v-BORN", code: "BORN", name: "Born & Raised" },
       ]}
       filters={{}}
-      canBeast
+      canBeast={!ruben}
     />
   );
 }
