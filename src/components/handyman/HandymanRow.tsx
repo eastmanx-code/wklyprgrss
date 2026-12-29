@@ -242,7 +242,6 @@ function CommentBox({
           className="field resize-y"
           rows={2}
           maxLength={500}
-          placeholder="Parts on order or need access first"
           value={note}
           onChange={(e) => setNote(e.target.value)}
         />
@@ -331,7 +330,6 @@ function EditPanel({
           id={`${ids}-w`}
           className="field"
           maxLength={120}
-          placeholder="Back hallway left of the walk-in"
           value={where}
           onChange={(e) => setWhere(e.target.value)}
         />
@@ -402,7 +400,6 @@ function EditPanel({
             id={`${ids}-a`}
             className="field"
             maxLength={80}
-            placeholder="Plumber or company"
             value={assignee}
             onChange={(e) => setAssignee(e.target.value)}
           />

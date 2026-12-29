@@ -134,7 +134,6 @@ export function HandymanAdd({
           id={titleId}
           className="field min-h-12"
           maxLength={120}
-          placeholder="Repair back door"
           value={title}
           onChange={(e) => setTitle(e.target.value.replace(/,/g, " "))}
         />
@@ -148,7 +147,6 @@ export function HandymanAdd({
           id={whereId}
           className="field min-h-12"
           maxLength={120}
-          placeholder="Back hallway left of the walk-in"
           value={where}
           onChange={(e) => setWhere(e.target.value)}
         />
