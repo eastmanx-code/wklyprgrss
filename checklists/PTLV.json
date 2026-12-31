@@ -114,6 +114,15 @@
         },
         {
           "title": "I CONNECTED WITH MY FLOOR TEAM AND MOD TO ASSIST WITH ANY ADDITIONAL OPENING NEEDS."
+        },
+        {
+          "title": "NO BAR ITEMS ARE IN THE DJ BOOTH OR ON ITS SHELVES",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The DJ booth and its shelves, no bar items"
+            }
+          ]
         }
       ]
     },
@@ -230,6 +239,30 @@
         },
         {
           "title": "I ENSURED FREEZERS ARE ORGANIZED AND TIDY"
+        },
+        {
+          "title": "I WIPED THE BEER COOLER GASKETS WITH A WARM WET TOWEL AND SANI"
+        },
+        {
+          "title": "I WIPED DOWN THE MIXER"
+        },
+        {
+          "title": "I CHECKED EVERY WELL DRAIN FOR SMELL AND BUILDUP",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Every well drain, clear and clean"
+            }
+          ]
+        },
+        {
+          "title": "NO BAR ITEMS ARE IN THE DJ BOOTH OR ON ITS SHELVES",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The DJ booth and its shelves, no bar items"
+            }
+          ]
         }
       ]
     },
@@ -344,6 +377,15 @@
             {
               "kind": "photo",
               "prompt": "The inside of the ice machine door, no mold"
+            }
+          ]
+        },
+        {
+          "title": "I CLEANED AND RESET THE BACKYARD",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The backyard, clean and reset"
             }
           ]
         }
@@ -492,6 +534,12 @@
         },
         {
           "title": "I CHECKED OUT WITH MOD, OR CLOSING BARTENDERS IF MOD WAS NOT PRESENT, AND OFFERED A HELPING HAND BEFORE DEPARTING."
+        },
+        {
+          "title": "I MOPPED THE FLOOR, NOT JUST THE MIDDLE, INCLUDING THE SIDES OF THE CONSOLE"
+        },
+        {
+          "title": "I PUT THE STANCHIONS AWAY"
         }
       ]
     },
@@ -824,6 +872,16 @@
         {
           "title": "TAKE A GENUINE LOOK AROUND, LEAVE THE SPACE AS YOU'D LIKE TO RECEIVE. CLOCK OUT, LIVE THE DREAM.",
           "section": "CLOSE OUT DAY"
+        },
+        {
+          "section": "CLOSE OUT DAY",
+          "title": "THE BACK SHELF IS CLEAR. IT IS NOT OFFICE SPACE",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The back shelf, no office items"
+            }
+          ]
         }
       ]
     },
@@ -844,6 +902,16 @@
             {
               "kind": "photo",
               "prompt": "The floor drains, clean"
+            }
+          ]
+        },
+        {
+          "section": "MONDAY",
+          "title": "I TREATED EVERY WELL DRAIN WITH DRAIN TREATMENT",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Every well drain, treated and clean"
             }
           ]
         },
@@ -920,7 +988,7 @@
             "SUNDAY"
           ],
           "detail": [
-            "Tuesday PM, Sunday AM"
+            "Tuesday PM"
           ],
           "proof": [
             {
@@ -1034,6 +1102,16 @@
           ]
         },
         {
+          "section": "WEDNESDAY",
+          "title": "I DUSTED AND DETAILED ALL COOLER VENTS AND FILTERS",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The cooler vents and filters, no dust"
+            }
+          ]
+        },
+        {
           "title": "I HIT THE AREA ABOVE THE REEL TO REELS WITH FURNITURE POLISH",
           "section": "THURSDAY",
           "detail": [
@@ -1056,6 +1134,16 @@
             {
               "kind": "photo",
               "prompt": "Under the bar top, no gum"
+            }
+          ]
+        },
+        {
+          "section": "THURSDAY",
+          "title": "I DETAILED THE FLOOR, LINES AND EQUIPMENT SIDES UNDER THE BAR",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Under the bar: floor, lines and equipment sides clean, nothing on the floor"
             }
           ]
         },
@@ -1125,6 +1213,16 @@
           ]
         },
         {
+          "section": "SUNDAY",
+          "title": "I WIPED THE EXTERIOR, BACK AND LINES OF THE GLASSWASHER",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The glasswasher sides, back and lines, no scale or grime"
+            }
+          ]
+        },
+        {
           "title": "I CLEANED AND ORGANIZED THE DOGHOUSE MAKING SURE IT IS NOT STICKY :)",
           "section": "SUNDAY",
           "detail": [
@@ -1138,7 +1236,7 @@
           ]
         },
         {
-          "title": "WITH THE DUSTER, I DUSTED THE TOPS AND SURROUNDING AREAS OF ALL SPEAKERS AROUND THE BAR.",
+          "title": "WITH THE DUSTER, I DUSTED THE TOPS, GRILLS, SIDES AND SURROUNDING AREAS OF ALL SPEAKERS AROUND THE BAR.",
           "section": "SUNDAY",
           "detail": [
             "AM"
@@ -1146,7 +1244,7 @@
           "proof": [
             {
               "kind": "photo",
-              "prompt": "The speaker tops, dusted"
+              "prompt": "The speaker tops, grills and sides, dusted"
             }
           ]
         },
@@ -1186,6 +1284,32 @@
             {
               "kind": "photo",
               "prompt": "The back bar bottles, wiped"
+            }
+          ]
+        },
+        {
+          "section": "SUNDAY",
+          "detail": [
+            "AM"
+          ],
+          "title": "CLEAN OUT FREEZER BY WELL 3",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "Inside the freezer by well 3, clean"
+            }
+          ]
+        },
+        {
+          "section": "SUNDAY",
+          "detail": [
+            "AM"
+          ],
+          "title": "I HIT THE CONSOLE SURFACE WITH FURNITURE POLISH",
+          "proof": [
+            {
+              "kind": "photo",
+              "prompt": "The console surface, polished"
             }
           ]
         }
